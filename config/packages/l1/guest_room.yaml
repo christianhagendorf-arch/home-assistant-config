@@ -1,0 +1,130 @@
+input_boolean:
+  guest_room_remote_enabled:
+    name: Neue Gästezimmer-Fernbedienungslogik
+    initial: false
+
+mqtt:
+  sensor:
+    - name: Guest room temperature MQTT
+      default_entity_id: sensor.guest_room_temperature_mqtt
+      unique_id: ha_test_guest_room_temperature_mqtt
+      state_topic: zigbee2mqtt/temp_gaeste
+      value_template: "{{ value_json.temperature | float(none) }}"
+      availability:
+        - topic: zigbee2mqtt/bridge/state
+          value_template: "{ value_json.state }"
+        - topic: zigbee2mqtt/temp_gaeste/availability
+          value_template: "{ value_json.state }"
+      availability_mode: all
+      payload_available: online
+      payload_not_available: offline
+      device_class: temperature
+      state_class: measurement
+      unit_of_measurement: "°C"
+
+    - name: Guest room humidity MQTT
+      default_entity_id: sensor.guest_room_humidity_mqtt
+      unique_id: ha_test_guest_room_humidity_mqtt
+      state_topic: zigbee2mqtt/temp_gaeste
+      value_template: "{{ value_json.humidity | float(none) }}"
+      availability:
+        - topic: zigbee2mqtt/bridge/state
+          value_template: "{ value_json.state }"
+        - topic: zigbee2mqtt/temp_gaeste/availability
+          value_template: "{ value_json.state }"
+      availability_mode: all
+      payload_available: online
+      payload_not_available: offline
+      device_class: humidity
+      state_class: measurement
+      unit_of_measurement: "%"
+
+    - name: Guest room heating setpoint MQTT
+      default_entity_id: sensor.guest_room_heating_setpoint_mqtt
+      unique_id: ha_test_guest_room_heating_setpoint_mqtt
+      state_topic: zigbee2mqtt/thermostat_gaeste
+      value_template: "{{ value_json.current_heating_setpoint | float(none) }}"
+      availability:
+        - topic: zigbee2mqtt/bridge/state
+          value_template: "{ value_json.state }"
+        - topic: zigbee2mqtt/thermostat_gaeste/availability
+          value_template: "{ value_json.state }"
+      availability_mode: all
+      payload_available: online
+      payload_not_available: offline
+      device_class: temperature
+      state_class: measurement
+      unit_of_measurement: "°C"
+
+    - name: Guest room heating mode MQTT
+      default_entity_id: sensor.guest_room_heating_mode_mqtt
+      unique_id: ha_test_guest_room_heating_mode_mqtt
+      state_topic: zigbee2mqtt/thermostat_gaeste
+      value_template: "{{ value_json.system_mode | default('unknown', true) }}"
+      availability:
+        - topic: zigbee2mqtt/bridge/state
+          value_template: "{ value_json.state }"
+        - topic: zigbee2mqtt/thermostat_gaeste/availability
+          value_template: "{ value_json.state }"
+      availability_mode: all
+      payload_available: online
+      payload_not_available: offline
+
+    - name: Guest room remote action MQTT
+      default_entity_id: sensor.guest_room_remote_action_mqtt
+      unique_id: ha_test_guest_room_remote_action_mqtt
+      state_topic: zigbee2mqtt/ikea_switch_2/action
+      availability:
+        - topic: zigbee2mqtt/bridge/state
+          value_template: "{ value_json.state }"
+        - topic: zigbee2mqtt/ikea_switch_2/availability
+          value_template: "{ value_json.state }"
+      availability_mode: all
+      payload_available: online
+      payload_not_available: offline
+      entity_category: diagnostic
+
+automation:
+  - id: guest_room_remote_light_control
+    alias: Guest room remote light control
+    mode: queued
+    triggers:
+      - trigger: mqtt
+        topic: zigbee2mqtt/ikea_switch_2/action
+        payload: "on"
+        id: toggle
+      - trigger: mqtt
+        topic: zigbee2mqtt/ikea_switch_2/action
+        payload: "off"
+        id: toggle
+      - trigger: mqtt
+        topic: zigbee2mqtt/ikea_switch_2/action
+        payload: "brightness_move_up"
+        id: brighter
+      - trigger: mqtt
+        topic: zigbee2mqtt/ikea_switch_2/action
+        payload: "brightness_move_down"
+        id: darker
+    conditions:
+      - condition: state
+        entity_id: input_boolean.guest_room_remote_enabled
+        state: "on"
+    actions:
+      - choose:
+          - conditions: "{{ trigger.id == 'toggle' }}"
+            sequence:
+              - action: light.toggle
+                target:
+                  entity_id: light.guest_room_table_lamp
+          - conditions: "{{ trigger.id == 'brighter' }}"
+            sequence:
+              - action: script.light_brightness_step
+                data:
+                  entity_id: light.guest_room_table_lamp
+                  step: 10
+          - conditions: "{{ trigger.id == 'darker' }}"
+            sequence:
+              - action: script.light_brightness_step
+                data:
+                  entity_id: light.guest_room_table_lamp
+                  step: -10

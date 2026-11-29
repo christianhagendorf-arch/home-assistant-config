@@ -68,10 +68,10 @@ Tasmota devices: **31**
 - FullTopic: `%topic%/%prefix%/`
 - Observed responses: `stat/POWER; stat/RESULT; stat/STATUS; tele/LWT; tele/STATE`
 - Command topics (documented, not used): `led-ww-2/cmnd/POWER`
-- Room: unknown
-- Function: unknown
+- Room: L1 hall
+- Function: dimmable sideboard light
 - Migration owner: production
-- ha-test status: inventory only
+- ha-test status: writable hall light
 - Review notes:
 
 ## gosund-2
@@ -320,10 +320,10 @@ Tasmota devices: **31**
 - FullTopic: `%topic%/%prefix%/`
 - Observed responses: `stat/POWER; stat/RESULT; stat/STATUS; tele/LWT; tele/SENSOR; tele/STATE`
 - Command topics (documented, not used): `sonoff-10/cmnd/POWER`
-- Room: unknown
-- Function: unknown
+- Room: L1 hall
+- Function: physical wall-switch input
 - Migration owner: production
-- ha-test status: inventory only
+- ha-test status: gated physical input
 - Review notes:
 
 ## Sonoff-11

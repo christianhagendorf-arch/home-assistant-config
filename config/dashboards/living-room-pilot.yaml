@@ -427,7 +427,7 @@ views:
             style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; min-height: 42px; }'
           cards:
           - type: custom:mushroom-template-card
-            entity: light.first_floor_hall_sideboard_sim
+            entity: light.l1_hall_sideboard_light
             primary: Kommode
             secondary: '{{ ''Aus'' if is_state(entity, ''off'') else ((state_attr(entity, ''brightness'') | int(0) * 100 / 255) | round(0) ~ '' %'') }}'
             icon: mdi:led-strip-variant
@@ -445,18 +445,14 @@ views:
               icon: mdi:minus
               tap_action:
                 action: perform-action
-                perform_action: script.light_brightness_step_sim
-                data:
-                  entity_id: light.first_floor_hall_sideboard_sim
-                  step: -10
+                perform_action: script.light_brightness_step
+                data: {entity_id: light.l1_hall_sideboard_light, step: -10}
             - type: template
               icon: mdi:plus
               tap_action:
                 action: perform-action
-                perform_action: script.light_brightness_step_sim
-                data:
-                  entity_id: light.first_floor_hall_sideboard_sim
-                  step: 10
+                perform_action: script.light_brightness_step
+                data: {entity_id: light.l1_hall_sideboard_light, step: 10}
             card_mod:
               style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 6px 8px 0 0 !important; --chip-height: 28px; --chip-icon-size: 14px; --chip-border-radius: 6px; --chip-spacing: 3px; }'
         - type: custom:stack-in-card
@@ -465,27 +461,26 @@ views:
             style: 'ha-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: rgba(var(--rgb-primary-text-color), 0.035) !important; }'
           cards:
           - type: custom:mushroom-entity-card
-            entity: sensor.first_floor_hall_temperature_sim
+            entity: sensor.l1_hall_temperature_mqtt
+            name: Temperatur
             icon: mdi:thermometer
-            layout: horizontal
             primary_info: state
-            secondary_info: none
-            card_mod:
-              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; }'
-          - type: custom:mushroom-climate-card
-            entity: climate.first_floor_hall_sim
-            layout: horizontal
+            secondary_info: name
+            card_mod: {style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; }'}
+          - type: custom:mushroom-entity-card
+            entity: sensor.l1_hall_humidity_mqtt
+            name: Luftfeuchte
+            icon: mdi:water-percent
+            primary_info: state
+            secondary_info: name
+            card_mod: {style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; }'}
+          - type: custom:mushroom-template-card
+            entity: sensor.l1_hall_heating_setpoint_mqtt
+            primary: '{{ states(entity) }} °C'
+            secondary: Heizung
             icon: mdi:radiator
-            show_temperature_control: true
-            primary_info: none
-            secondary_info: none
-            tap_action:
-              action: perform-action
-              perform_action: script.first_floor_hall_heat_toggle_sim
-            hold_action:
-              action: more-info
-            card_mod:
-              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; }'
+            tap_action: {action: more-info}
+            card_mod: {style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; }'}
       - type: custom:stack-in-card
         grid_options:
           columns: 12
@@ -692,27 +687,22 @@ views:
         cards:
         - type: custom:mushroom-template-card
           primary: Gästezimmer
-          tap_action:
-            action: none
+          tap_action: {action: none}
           card_mod:
             style: 'ha-card { border: 0 !important; border-bottom: 1px solid var(--divider-color) !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; --card-primary-font-size: 13px; --card-primary-line-height: 17px; } mushroom-state-item { min-height: 28px; padding: 3px 10px 1px !important; }'
         - type: custom:stack-in-card
           mode: horizontal
-          card_mod:
-            style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; min-height: 42px; }'
+          card_mod: {style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; min-height: 42px; }'}
           cards:
           - type: custom:mushroom-template-card
-            entity: light.guest_room_table_lamp_sim
+            entity: light.guest_room_table_lamp
             primary: Tischlampe
             secondary: '{{ ''Aus'' if is_state(entity, ''off'') else ((state_attr(entity, ''brightness'') | int(0) * 100 / 255) | round(0) ~ '' %'') }}'
             icon: mdi:desk-lamp
             icon_color: '{{ ''var(--state-light-active-color)'' if is_state(entity, ''on'') else ''grey'' }}'
-            tap_action:
-              action: toggle
-            hold_action:
-              action: more-info
-            card_mod:
-              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; min-width: 0; --card-primary-font-size: 13px; --card-secondary-font-size: 11px; } mushroom-state-item { min-height: 42px; }'
+            tap_action: {action: toggle}
+            hold_action: {action: more-info}
+            card_mod: {style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; min-width: 0; --card-primary-font-size: 13px; --card-secondary-font-size: 11px; } mushroom-state-item { min-height: 42px; }'}
           - type: custom:mushroom-chips-card
             alignment: end
             chips:
@@ -720,47 +710,40 @@ views:
               icon: mdi:minus
               tap_action:
                 action: perform-action
-                perform_action: script.light_brightness_step_sim
-                data:
-                  entity_id: light.guest_room_table_lamp_sim
-                  step: -10
+                perform_action: script.light_brightness_step
+                data: {entity_id: light.guest_room_table_lamp, step: -10}
             - type: template
               icon: mdi:plus
               tap_action:
                 action: perform-action
-                perform_action: script.light_brightness_step_sim
-                data:
-                  entity_id: light.guest_room_table_lamp_sim
-                  step: 10
-            card_mod:
-              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 6px 8px 0 0 !important; --chip-height: 28px; --chip-icon-size: 14px; --chip-border-radius: 6px; --chip-spacing: 3px; }'
+                perform_action: script.light_brightness_step
+                data: {entity_id: light.guest_room_table_lamp, step: 10}
+            card_mod: {style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 6px 8px 0 0 !important; --chip-height: 28px; --chip-icon-size: 14px; --chip-border-radius: 6px; --chip-spacing: 3px; }'}
         - type: custom:stack-in-card
           mode: horizontal
-          card_mod:
-            style: 'ha-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: rgba(var(--rgb-primary-text-color), 0.035) !important; }'
+          card_mod: {style: 'ha-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: rgba(var(--rgb-primary-text-color), 0.035) !important; }'}
           cards:
           - type: custom:mushroom-entity-card
-            entity: sensor.guest_room_temperature_sim
+            entity: sensor.guest_room_temperature_mqtt
+            name: Temperatur
             icon: mdi:thermometer
-            layout: horizontal
             primary_info: state
-            secondary_info: none
-            card_mod:
-              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; }'
-          - type: custom:mushroom-climate-card
-            entity: climate.guest_room_sim
-            layout: horizontal
+            secondary_info: name
+            card_mod: {style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; }'}
+          - type: custom:mushroom-entity-card
+            entity: sensor.guest_room_humidity_mqtt
+            name: Luftfeuchte
+            icon: mdi:water-percent
+            primary_info: state
+            secondary_info: name
+            card_mod: {style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; }'}
+          - type: custom:mushroom-template-card
+            entity: sensor.guest_room_heating_setpoint_mqtt
+            primary: '{{ states(entity) }} °C'
+            secondary: Heizung
             icon: mdi:radiator
-            show_temperature_control: true
-            primary_info: none
-            secondary_info: none
-            tap_action:
-              action: perform-action
-              perform_action: script.guest_room_heat_toggle_sim
-            hold_action:
-              action: more-info
-            card_mod:
-              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; }'
+            tap_action: {action: more-info}
+            card_mod: {style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; }'}
 - title: DG
   path: l2
   type: sections

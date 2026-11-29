@@ -1,0 +1,117 @@
+input_boolean:
+  l1_hall_wall_switch_enabled:
+    name: Neue Flur-Lichtschalter-Logik
+    initial: false
+
+mqtt:
+  binary_sensor:
+    - name: L1 hall wall switch
+      default_entity_id: binary_sensor.l1_hall_wall_switch
+      unique_id: ha_test_l1_hall_wall_switch
+      state_topic: sonoff-10/stat/POWER
+      payload_on: "ON"
+      payload_off: "OFF"
+
+  light:
+    - name: L1 hall sideboard light
+      default_entity_id: light.l1_hall_sideboard_light
+      unique_id: ha_test_l1_hall_sideboard_light
+      command_topic: led-ww-2/cmnd/POWER
+      state_topic: led-ww-2/stat/POWER
+      payload_on: "ON"
+      payload_off: "OFF"
+      state_value_template: "{{ value }}"
+      brightness_command_topic: led-ww-2/cmnd/Dimmer
+      brightness_state_topic: led-ww-2/stat/RESULT
+      brightness_value_template: "{{ value_json.Dimmer | int(0) }}"
+      brightness_scale: 100
+      on_command_type: first
+      retain: false
+
+  sensor:
+    - name: L1 hall temperature MQTT
+      default_entity_id: sensor.l1_hall_temperature_mqtt
+      unique_id: ha_test_l1_hall_temperature_mqtt
+      state_topic: zigbee2mqtt/temp_og
+      value_template: "{{ value_json.temperature | float(none) }}"
+      availability:
+        - topic: zigbee2mqtt/bridge/state
+          value_template: "{ value_json.state }"
+        - topic: zigbee2mqtt/temp_og/availability
+          value_template: "{ value_json.state }"
+      availability_mode: all
+      payload_available: online
+      payload_not_available: offline
+      device_class: temperature
+      state_class: measurement
+      unit_of_measurement: "°C"
+
+    - name: L1 hall humidity MQTT
+      default_entity_id: sensor.l1_hall_humidity_mqtt
+      unique_id: ha_test_l1_hall_humidity_mqtt
+      state_topic: zigbee2mqtt/temp_og
+      value_template: "{{ value_json.humidity | float(none) }}"
+      availability:
+        - topic: zigbee2mqtt/bridge/state
+          value_template: "{ value_json.state }"
+        - topic: zigbee2mqtt/temp_og/availability
+          value_template: "{ value_json.state }"
+      availability_mode: all
+      payload_available: online
+      payload_not_available: offline
+      device_class: humidity
+      state_class: measurement
+      unit_of_measurement: "%"
+
+    - name: L1 hall heating setpoint MQTT
+      default_entity_id: sensor.l1_hall_heating_setpoint_mqtt
+      unique_id: ha_test_l1_hall_heating_setpoint_mqtt
+      state_topic: zigbee2mqtt/thermostat_flur_og
+      value_template: "{{ value_json.current_heating_setpoint | float(none) }}"
+      availability:
+        - topic: zigbee2mqtt/bridge/state
+          value_template: "{ value_json.state }"
+        - topic: zigbee2mqtt/thermostat_flur_og/availability
+          value_template: "{ value_json.state }"
+      availability_mode: all
+      payload_available: online
+      payload_not_available: offline
+      device_class: temperature
+      state_class: measurement
+      unit_of_measurement: "°C"
+
+    - name: L1 hall heating mode MQTT
+      default_entity_id: sensor.l1_hall_heating_mode_mqtt
+      unique_id: ha_test_l1_hall_heating_mode_mqtt
+      state_topic: zigbee2mqtt/thermostat_flur_og
+      value_template: "{{ value_json.system_mode | default('unknown', true) }}"
+      availability:
+        - topic: zigbee2mqtt/bridge/state
+          value_template: "{ value_json.state }"
+        - topic: zigbee2mqtt/thermostat_flur_og/availability
+          value_template: "{ value_json.state }"
+      availability_mode: all
+      payload_available: online
+      payload_not_available: offline
+
+automation:
+  - id: l1_hall_wall_switch_toggle
+    alias: L1 hall wall switch toggle
+    mode: queued
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.l1_hall_wall_switch
+        from: "off"
+        to: "on"
+      - trigger: state
+        entity_id: binary_sensor.l1_hall_wall_switch
+        from: "on"
+        to: "off"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.l1_hall_wall_switch_enabled
+        state: "on"
+    actions:
+      - action: light.toggle
+        target:
+          entity_id: light.l1_hall_sideboard_light

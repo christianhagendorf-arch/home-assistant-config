@@ -25,6 +25,8 @@ PAYLOAD = (
     Path('packages/l1/office.yaml'),
     Path('packages/l1/bedroom.yaml'),
     Path('packages/l1/office_bedroom_lighting.yaml'),
+    Path('packages/l1/hall.yaml'),
+    Path('packages/l1/guest_room.yaml'),
     Path('packages/l2/pilot_l2.yaml'),
     Path('packages/garden/pilot_garden.yaml'),
     Path('packages/mqtt/pilot_mqtt_readonly.yaml'),

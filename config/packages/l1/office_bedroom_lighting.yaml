@@ -115,6 +115,13 @@ automation:
           topic: led-ww-1/cmnd/Dimmer
           payload: ""
           retain: false
+      - delay:
+          milliseconds: 500
+      - action: mqtt.publish
+        data:
+          topic: led-ww-2/cmnd/Dimmer
+          payload: ""
+          retain: false
 
   - id: office_bedroom_wall_switch_on
     alias: Office bedroom wall switch on

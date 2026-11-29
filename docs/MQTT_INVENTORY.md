@@ -130,3 +130,13 @@ The production `tasmotas/cmnd/status` and `tasmotas/cmnd/POWER` start-up request
 - `cover.office_shutter` and `cover.bedroom_shutter` are the English Overkiz entity IDs used by the dashboard; both remain read-only.
 - `light.bedroom_rgbw_light` is the English Magic Home entity ID.
 - On Home Assistant start, `tasmotas/cmnd/POWER` is queried once with an empty, non-retained payload. `led-ww-1/cmnd/Dimmer` is queried separately for the platform brightness. No periodic polling or command replay is introduced.
+
+## L1 hall and guest-room mapping validated in Patch 0035
+- `led-ww-2`: dimmable L1 hall sideboard LED strip; state `led-ww-2/stat/POWER`; power and dimmer commands under `led-ww-2/cmnd/`.
+- `sonoff-10`: conventional hall wall-switch input; state `sonoff-10/stat/POWER`.
+- `temp_og`: authoritative hall temperature/humidity sensor on the sideboard.
+- `thermostat_flur_og`: hall radiator thermostat; telemetry only on `ha-test`.
+- `light.guest_room_table_lamp`: UI-managed Tuya Local light; no credentials in Git.
+- `ikea_switch_2`: guest-room remote with `on`/`off` actions.
+- `temp_gaeste`: authoritative guest-room temperature/humidity sensor on the cabinet.
+- `thermostat_gaeste`: guest-room radiator thermostat; telemetry only on `ha-test`.

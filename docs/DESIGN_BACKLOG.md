@@ -155,3 +155,8 @@ Short working list for accepted design debt and later validation.
 - Count 1 activates office lights, count 2 switches office lights off and activates the bedroom light, and count 3 activates both rooms.
 - Preserve the selection count across intermediate OFF edges; only the 10-second reset timer returns the count to zero.
 - Keep the 600 ms sustained-OFF debounce for switching all three lights off.
+
+## Patch 0035 follow-up
+- After local Tuya migrations are stable, assign fixed DHCP leases and block outbound internet access per Tuya device while preserving local access from `ha-test`; test restart and state recovery before making the block permanent.
+- Never store Tuya device IDs, local keys, or account credentials in Git.
+- Verify the perceived 600 ms office/bedroom OFF delay with an automation trace; do not alter the accepted selection state machine without timestamp evidence.

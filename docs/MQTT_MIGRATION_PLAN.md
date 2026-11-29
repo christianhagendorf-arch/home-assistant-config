@@ -79,3 +79,6 @@ Migration is planned and accepted by room. Each room patch covers physical devic
 Patch 0033 allows manual control of the office pinboard and platform lights from `ha-test`, but does not migrate the physical wall-switch sequence. Production remains authoritative for that automation until a separate, attended cutover. Commands are never retained or queued for replay. Heating and shutter data are display-only.
 ## Patch 0034 bedroom operating boundary
 Bedroom lighting uses the local Magic Home entity and restores its previous brightness/color. Temperature and humidity are read-only MQTT telemetry; the Overkiz shutter remains display-only. The new physical wall-switch sequence is installed but gated by `input_boolean.office_bedroom_wall_switch_enabled`, which defaults to off after restart. Enable it only after disabling the three production wall-switch automations.
+
+## Patch 0035 operating boundary
+The L1 hall sideboard light is writable through Tasmota MQTT. Hall heating and guest-room heating remain display-only. The guest-room table lamp is provided by the UI-managed `tuya_local` integration as `light.guest_room_table_lamp`; no Tuya device ID or local key is stored in this repository. Physical controls are installed with disabled-by-default handover helpers.

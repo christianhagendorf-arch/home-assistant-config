@@ -103,3 +103,8 @@ Patch 0027 validates the broker, bridge, and two nearby temperature sensors with
 ## Patch 0034 wall-switch state-machine correction
 - Replace delayed sequence evaluation with immediate cyclic evaluation on every ON edge.
 - Reset the cycle after 10 seconds, not on intermediate OFF edges.
+
+## Patch 0035 L1 hall and guest-room migration
+- Replace hall and guest-room simulations with real lighting and read-only climate telemetry.
+- Gate the hall wall switch and guest-room remote logic off by default for attended cutover from production.
+- Keep Tuya Local credentials UI-managed and outside Git.
