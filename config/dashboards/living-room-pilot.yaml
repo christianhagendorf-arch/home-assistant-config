@@ -511,15 +511,18 @@ views:
               action: toggle
             hold_action:
               action: more-info
-          - type: custom:mushroom-light-card
+            card_mod:
+              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; }'
+          - type: custom:mushroom-entity-card
             entity: light.office_platform_light
             name: Podest
             icon: mdi:led-strip-variant
-            show_brightness_control: true
             tap_action:
               action: toggle
             hold_action:
               action: more-info
+            card_mod:
+              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; }'
         - type: custom:mushroom-template-card
           entity: cover.rollladen_arbeitszimmer
           primary: Rollladen
@@ -553,7 +556,7 @@ views:
           - type: custom:mushroom-template-card
             entity: sensor.office_heating_setpoint_mqtt
             primary: '{{ states(entity) }} °C'
-            secondary: Heizung · Nur Anzeige
+            secondary: Heizung
             icon: mdi:radiator
             tap_action:
               action: more-info
