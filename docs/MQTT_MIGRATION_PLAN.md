@@ -77,3 +77,5 @@ Migration is planned and accepted by room. Each room patch covers physical devic
 - Existing entity IDs are not renamed solely for taxonomy. Entity renames require a compatibility and reference review in the room patch that owns the entity.
 ## Patch 0033 office operating boundary
 Patch 0033 allows manual control of the office pinboard and platform lights from `ha-test`, but does not migrate the physical wall-switch sequence. Production remains authoritative for that automation until a separate, attended cutover. Commands are never retained or queued for replay. Heating and shutter data are display-only.
+## Patch 0034 bedroom operating boundary
+Bedroom lighting uses the local Magic Home entity and restores its previous brightness/color. Temperature and humidity are read-only MQTT telemetry; the Overkiz shutter remains display-only. The new physical wall-switch sequence is installed but gated by `input_boolean.office_bedroom_wall_switch_enabled`, which defaults to off after restart. Enable it only after disabling the three production wall-switch automations.

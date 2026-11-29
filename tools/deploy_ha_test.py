@@ -23,6 +23,8 @@ PAYLOAD = (
     Path('packages/l0/pilot_living_room.yaml'),
     Path('packages/l1/pilot_l1.yaml'),
     Path('packages/l1/office.yaml'),
+    Path('packages/l1/bedroom.yaml'),
+    Path('packages/l1/office_bedroom_lighting.yaml'),
     Path('packages/l2/pilot_l2.yaml'),
     Path('packages/garden/pilot_garden.yaml'),
     Path('packages/mqtt/pilot_mqtt_readonly.yaml'),
@@ -31,6 +33,16 @@ PAYLOAD = (
 )
 MAIN = Path('configuration.yaml')
 FILES = (MAIN, *PAYLOAD)
+LEGACY_REMOVE = (
+    Path('packages/ground_floor/pilot_living_room.yaml'),
+    Path('packages/first_floor/pilot_first_floor.yaml'),
+    Path('packages/second_floor/pilot_second_floor.yaml'),
+)
+LEGACY_RENAME = {
+    Path('packages/first_floor/office.yaml'): Path('packages/first_floor/office_sim.yaml'),
+    Path('packages/first_floor/bedroom.yaml'): Path('packages/first_floor/bedroom_sim.yaml'),
+}
+SNAPSHOT_FILES = tuple(dict.fromkeys((*FILES, *LEGACY_REMOVE, *LEGACY_RENAME, *LEGACY_RENAME.values())))
 CARD_MOD_URL = '/local/community/lovelace-card-mod/card-mod.js?v=190927524-v4.2.1'
 BLOCK = '''# BEGIN HA-TEST LIVING ROOM PILOT
 lovelace:
@@ -118,7 +130,7 @@ def atomic_write(dst, content, mode):
 def restore(backup):
     if not (backup / 'snapshot-ready').is_file():
         raise RuntimeError('Ungültiges oder unvollständiges Backup.')
-    for rel in reversed(FILES):
+    for rel in reversed(SNAPSHOT_FILES):
         dst = checked_path(rel)
         previous = backup / rel
         if previous.is_file():
@@ -128,6 +140,28 @@ def restore(backup):
         else:
             raise RuntimeError(f'Eintrag fehlt im Backup: {rel}')
 
+
+def apply_legacy_cleanup():
+    for rel in LEGACY_REMOVE:
+        checked_path(rel).unlink(missing_ok=True)
+    for source_rel, target_rel in LEGACY_RENAME.items():
+        source = checked_path(source_rel)
+        target = checked_path(target_rel)
+        if source.exists() and target.exists():
+            raise RuntimeError(f'Legacy rename conflict: {source_rel} and {target_rel}')
+        if source.exists():
+            target.parent.mkdir(parents=True, exist_ok=True)
+            source.rename(target)
+
+def check_duplicate_package_names():
+    packages = CONFIG / 'packages'
+    by_name = {}
+    for path in packages.rglob('*.yaml'):
+        by_name.setdefault(path.name, []).append(path.relative_to(packages))
+    duplicates = {name: paths for name, paths in by_name.items() if len(paths) > 1}
+    if duplicates:
+        detail = '; '.join(f"{name}: {', '.join(map(str, paths))}" for name, paths in sorted(duplicates.items()))
+        raise RuntimeError(f'Duplicate package base names: {detail}')
 
 def restart_and_wait():
     since = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
@@ -176,7 +210,7 @@ def deploy(apply):
     if not apply or not writes:
         return
     backup = Path(tempfile.mkdtemp(prefix='deploy-', dir=BACKUPS))
-    for rel in FILES:
+    for rel in SNAPSHOT_FILES:
         src = checked_path(rel)
         if src.exists():
             (backup / rel).parent.mkdir(parents=True, exist_ok=True)
@@ -192,6 +226,8 @@ def deploy(apply):
         for rel, content in writes.items():
             dst = checked_path(rel)
             atomic_write(dst, content, dst.stat().st_mode & 0o777 if dst.exists() else 0o644)
+        apply_legacy_cleanup()
+        check_duplicate_package_names()
         check()
         if set(writes) != {PAYLOAD[0]}:
             restarting = True

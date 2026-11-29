@@ -120,3 +120,8 @@ The production `tasmotas/cmnd/status` and `tasmotas/cmnd/POWER` start-up request
 - `thermostat_arbeitszimmer`: office radiator thermostat; telemetry is read-only in `ha-test`.
 - `sonoff_minizb_3_arbeitszimmer`: physical office wall switch input for the production-owned office/bedroom multi-toggle automation.
 - `light.bedroom_rgbw_light`: local Magic Home entity at `192.168.178.234`; not MQTT-managed.
+## Bedroom mapping validated in Patch 0034
+- `temp_schlafzimmer`: bedroom sensor on the dresser; authoritative room temperature and humidity source.
+- `light.bedroom_rgbw_light`: local Magic Home RGBW ceiling strip; normal on restores the previous color and brightness.
+- `cover.rollladen_schlafzimmer`: Somfy io-homecontrol shutter through Overkiz; read-only in `ha-test`.
+- No bedroom heating, contacts, occupancy sensors, smart plugs, or additional wall controls are present.

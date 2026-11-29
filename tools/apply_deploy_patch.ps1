@@ -4,6 +4,7 @@ param(
     [int]$PatchNumber = 0,
 
     [switch]$Deploy,
+    [switch]$DeployCurrent,
     [switch]$DryRunOnly,
     [switch]$ExportSources,
 
@@ -45,6 +46,8 @@ $PackageFiles = @(
     'config/packages/l0/pilot_living_room.yaml',
     'config/packages/l1/pilot_l1.yaml',
     'config/packages/l1/office.yaml',
+    'config/packages/l1/bedroom.yaml',
+    'config/packages/l1/office_bedroom_lighting.yaml',
     'config/packages/l2/pilot_l2.yaml',
     'config/packages/garden/pilot_garden.yaml',
     'config/packages/mqtt/pilot_mqtt_readonly.yaml'
@@ -158,20 +161,29 @@ if ($ExportSources) {
     Write-Host 'Upload this Markdown file for the next patch preparation.'
     exit 0}
 
-if ($PatchNumber -lt 1) {
-    throw 'Specify -PatchNumber for patch/deployment mode, or use -ExportSources.'
+if ($DeployCurrent) {
+    if ($PatchNumber -ne 0 -or $Deploy) {
+        throw 'Use -DeployCurrent without -PatchNumber or -Deploy.'
+    }
+    $Deploy = $true
+    Write-Host "Repository : $Repository"
+    Write-Host "Branch     : $branch"
+    Write-Host 'Mode       : deploy current committed state'
 }
-
-$number = '{0:D4}' -f $PatchNumber
-$patches = @(Get-ChildItem -LiteralPath $patchDirectory -File -Filter "$number-*.patch")
-if ($patches.Count -ne 1) {
-    throw "Expected exactly one patch matching patches\$number-*.patch, found $($patches.Count)."
+else {
+    if ($PatchNumber -lt 1) {
+        throw 'Specify -PatchNumber, -DeployCurrent, or -ExportSources.'
+    }
+    $number = '{0:D4}' -f $PatchNumber
+    $patches = @(Get-ChildItem -LiteralPath $patchDirectory -File -Filter "$number-*.patch")
+    if ($patches.Count -ne 1) {
+        throw "Expected exactly one patch matching patches\$number-*.patch, found $($patches.Count)."
+    }
+    $patch = $patches[0].FullName
+    Write-Host "Repository : $Repository"
+    Write-Host "Branch     : $branch"
+    Write-Host "Patch      : $patch"
 }
-
-$patch = $patches[0].FullName
-Write-Host "Repository : $Repository"
-Write-Host "Branch     : $branch"
-Write-Host "Patch      : $patch"
 
 if (-not $Deploy) {
     $trackedStatus = @(Get-TrackedStatus)

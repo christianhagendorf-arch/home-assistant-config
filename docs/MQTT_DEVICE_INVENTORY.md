@@ -460,8 +460,8 @@ Physical/logical device records: **33**
 - Command topics: `none found`
 - Production entities: `sensor.temp_schlafzimmer_battery; sensor.temp_schlafzimmer_humidity; sensor.temp_schlafzimmer_last_seen; sensor.temp_schlafzimmer_linkquality; sensor.temp_schlafzimmer_temperature; sensor.temp_schlafzimmer_voltage`
 - Migration owner: production
-- ha-test status: inventory only
-- Review notes:
+- ha-test status: read-only bedroom HMI
+- Review notes: Located on the bedroom dresser; authoritative bedroom temperature and humidity source.
 
 ### temp_wozi
 

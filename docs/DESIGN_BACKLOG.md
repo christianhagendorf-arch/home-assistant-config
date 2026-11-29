@@ -139,3 +139,8 @@ Short working list for accepted design debt and later validation.
 - Evaluate the final Raspberry Pi role, host rename, and replacement of the current production Pi with 32-bit OS before system cutover.
 - Recheck whether the Magic Home RGBW controllers in the bedroom, Lotta, and Lene rooms can safely run current open firmware; keep Magic Home until exact hardware support is proven.
 - Evaluate official local Overkiz API support for the Connectivity Kit / TaHoma mini; retain the cloud integration until then.
+## Patch 0034 follow-up
+- Perform the wall-switch cutover attended: disable the three production automations first, then enable `input_boolean.office_bedroom_wall_switch_enabled` on `ha-test`.
+- Keep bedroom shutter control read-only until the later cover-control migration.
+- Add future night, sleep, wake-up, absence, and all-off behavior only after room migrations are stable.
+- Legacy simulation packages remain until their owning room patch; deployment checks duplicate package base names before restart.

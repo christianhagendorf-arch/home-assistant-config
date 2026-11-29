@@ -86,3 +86,7 @@ Patch 0027 validates the broker, bridge, and two nearby temperature sensors with
 - Keep the production Home Assistant fully operational in parallel; the physical multi-toggle automation remains production-owned until a separate cutover.
 - Keep office heating and shutter control read-only.
 - Use the locally configured Magic Home entity for the bedroom light dependency.
+## Patch 0034 bedroom migration and deployment hardening
+- Replace bedroom light, shutter, temperature, and humidity simulations with real entities; remove the nonexistent simulated bedroom heating.
+- Install the office/bedroom wall-switch sequence on `ha-test`, disabled by default until the production automations are disabled for an attended cutover.
+- Add `-DeployCurrent`, legacy-package cleanup with backup/rollback coverage, and duplicate package-name validation.

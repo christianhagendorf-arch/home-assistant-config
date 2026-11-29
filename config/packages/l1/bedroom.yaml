@@ -1,0 +1,18 @@
+mqtt:
+  sensor:
+    - name: Bedroom humidity MQTT
+      default_entity_id: sensor.bedroom_humidity_mqtt
+      unique_id: ha_test_bedroom_humidity_mqtt
+      state_topic: zigbee2mqtt/temp_schlafzimmer
+      value_template: "{{ value_json.humidity | float(none) }}"
+      availability:
+        - topic: zigbee2mqtt/bridge/state
+          value_template: "{{ value_json.state }}"
+        - topic: zigbee2mqtt/temp_schlafzimmer/availability
+          value_template: "{{ value_json.state }}"
+      availability_mode: all
+      payload_available: online
+      payload_not_available: offline
+      device_class: humidity
+      state_class: measurement
+      unit_of_measurement: "%"

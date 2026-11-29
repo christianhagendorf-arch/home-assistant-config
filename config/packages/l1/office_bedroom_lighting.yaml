@@ -1,0 +1,161 @@
+input_boolean:
+  office_bedroom_wall_switch_enabled:
+    name: Neue Lichtschalter-Logik
+    initial: false
+
+input_number:
+  office_bedroom_wall_switch_count:
+    name: Office bedroom wall switch count
+    min: 0
+    max: 3
+    step: 1
+    initial: 0
+    mode: box
+
+mqtt:
+  binary_sensor:
+    - name: Office bedroom wall switch
+      default_entity_id: binary_sensor.office_bedroom_wall_switch
+      unique_id: ha_test_office_bedroom_wall_switch
+      state_topic: zigbee2mqtt/sonoff_minizb_3_arbeitszimmer
+      value_template: "{{ value_json.state | default('OFF', true) }}"
+      payload_on: "ON"
+      payload_off: "OFF"
+      availability:
+        - topic: zigbee2mqtt/bridge/state
+          value_template: "{{ value_json.state }}"
+        - topic: zigbee2mqtt/sonoff_minizb_3_arbeitszimmer/availability
+          value_template: "{{ value_json.state }}"
+      availability_mode: all
+      payload_available: online
+      payload_not_available: offline
+
+timer:
+  office_bedroom_wall_switch_sequence:
+    name: Office bedroom wall switch sequence
+    duration: "00:00:00.700"
+  office_bedroom_wall_switch_off_delay:
+    name: Office bedroom wall switch off delay
+    duration: "00:00:00.600"
+
+script:
+  bedroom_light_on:
+    alias: Bedroom light on
+    mode: restart
+    sequence:
+      - action: light.turn_on
+        target:
+          entity_id: light.bedroom_rgbw_light
+
+  office_bedroom_lights_on:
+    alias: Office and bedroom lights on
+    mode: restart
+    sequence:
+      - action: script.office_lights_on
+      - action: script.bedroom_light_on
+
+  office_bedroom_lights_off:
+    alias: Office and bedroom lights off
+    mode: restart
+    sequence:
+      - action: script.office_lights_off
+      - action: light.turn_off
+        target:
+          entity_id: light.bedroom_rgbw_light
+
+automation:
+  - id: office_bedroom_wall_switch_on
+    alias: Office bedroom wall switch on
+    mode: restart
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.office_bedroom_wall_switch
+        from: "off"
+        to: "on"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.office_bedroom_wall_switch_enabled
+        state: "on"
+    actions:
+      - action: timer.cancel
+        target:
+          entity_id: timer.office_bedroom_wall_switch_off_delay
+      - action: input_number.set_value
+        target:
+          entity_id: input_number.office_bedroom_wall_switch_count
+        data:
+          value: "{{ [3, states('input_number.office_bedroom_wall_switch_count') | int(0) + 1] | min }}"
+      - action: timer.start
+        target:
+          entity_id: timer.office_bedroom_wall_switch_sequence
+
+  - id: office_bedroom_wall_switch_off
+    alias: Office bedroom wall switch off
+    mode: restart
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.office_bedroom_wall_switch
+        from: "on"
+        to: "off"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.office_bedroom_wall_switch_enabled
+        state: "on"
+    actions:
+      - action: timer.start
+        target:
+          entity_id: timer.office_bedroom_wall_switch_off_delay
+
+  - id: office_bedroom_wall_switch_sequence_finished
+    alias: Office bedroom wall switch sequence finished
+    mode: single
+    triggers:
+      - trigger: event
+        event_type: timer.finished
+        event_data:
+          entity_id: timer.office_bedroom_wall_switch_sequence
+    conditions:
+      - condition: state
+        entity_id: input_boolean.office_bedroom_wall_switch_enabled
+        state: "on"
+    actions:
+      - choose:
+          - conditions: "{{ states('input_number.office_bedroom_wall_switch_count') | int(0) == 1 }}"
+            sequence:
+              - action: script.office_lights_on
+          - conditions: "{{ states('input_number.office_bedroom_wall_switch_count') | int(0) == 2 }}"
+            sequence:
+              - action: script.bedroom_light_on
+        default:
+          - action: script.office_bedroom_lights_on
+      - action: input_number.set_value
+        target:
+          entity_id: input_number.office_bedroom_wall_switch_count
+        data:
+          value: 0
+
+  - id: office_bedroom_wall_switch_off_delay_finished
+    alias: Office bedroom wall switch off delay finished
+    mode: single
+    triggers:
+      - trigger: event
+        event_type: timer.finished
+        event_data:
+          entity_id: timer.office_bedroom_wall_switch_off_delay
+    conditions:
+      - condition: state
+        entity_id: input_boolean.office_bedroom_wall_switch_enabled
+        state: "on"
+      - condition: state
+        entity_id: binary_sensor.office_bedroom_wall_switch
+        state: "off"
+    actions:
+      - action: timer.cancel
+        target:
+          entity_id: timer.office_bedroom_wall_switch_sequence
+      - action: input_number.set_value
+        target:
+          entity_id: input_number.office_bedroom_wall_switch_count
+        data:
+          value: 0
+      - action: script.office_bedroom_lights_off
