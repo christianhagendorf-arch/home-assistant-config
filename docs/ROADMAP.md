@@ -99,3 +99,7 @@ Patch 0027 validates the broker, bridge, and two nearby temperature sensors with
 ## Patch 0034 final acceptance correction
 - Increase the multi-toggle sequence window to 1.5 seconds while retaining the 600 ms OFF debounce.
 - Finish the accepted OG visual pattern with explicit active color for Pinnwand and borderless nested cover/climate cards.
+
+## Patch 0034 wall-switch state-machine correction
+- Replace delayed sequence evaluation with immediate cyclic evaluation on every ON edge.
+- Reset the cycle after 10 seconds, not on intermediate OFF edges.

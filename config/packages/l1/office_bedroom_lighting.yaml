@@ -32,8 +32,8 @@ mqtt:
 
 timer:
   office_bedroom_wall_switch_sequence:
-    name: Office bedroom wall switch sequence
-    duration: "00:00:01.500"
+    name: Office bedroom wall switch reset
+    duration: "00:00:10"
   office_bedroom_wall_switch_off_delay:
     name: Office bedroom wall switch off delay
     duration: "00:00:00.600"
@@ -132,11 +132,25 @@ automation:
       - action: timer.cancel
         target:
           entity_id: timer.office_bedroom_wall_switch_off_delay
+      - variables:
+          next_count: >-
+            {% set current = states('input_number.office_bedroom_wall_switch_count') | int(0) %}
+            {{ 1 if current >= 3 else current + 1 }}
       - action: input_number.set_value
         target:
           entity_id: input_number.office_bedroom_wall_switch_count
         data:
-          value: "{{ [3, states('input_number.office_bedroom_wall_switch_count') | int(0) + 1] | min }}"
+          value: "{{ next_count }}"
+      - choose:
+          - conditions: "{{ next_count | int == 1 }}"
+            sequence:
+              - action: script.office_lights_on
+          - conditions: "{{ next_count | int == 2 }}"
+            sequence:
+              - action: script.office_lights_off
+              - action: script.bedroom_light_on
+        default:
+          - action: script.office_bedroom_lights_on
       - action: timer.start
         target:
           entity_id: timer.office_bedroom_wall_switch_sequence
@@ -159,27 +173,14 @@ automation:
           entity_id: timer.office_bedroom_wall_switch_off_delay
 
   - id: office_bedroom_wall_switch_sequence_finished
-    alias: Office bedroom wall switch sequence finished
+    alias: Office bedroom wall switch reset finished
     mode: single
     triggers:
       - trigger: event
         event_type: timer.finished
         event_data:
           entity_id: timer.office_bedroom_wall_switch_sequence
-    conditions:
-      - condition: state
-        entity_id: input_boolean.office_bedroom_wall_switch_enabled
-        state: "on"
     actions:
-      - choose:
-          - conditions: "{{ states('input_number.office_bedroom_wall_switch_count') | int(0) == 1 }}"
-            sequence:
-              - action: script.office_lights_on
-          - conditions: "{{ states('input_number.office_bedroom_wall_switch_count') | int(0) == 2 }}"
-            sequence:
-              - action: script.bedroom_light_on
-        default:
-          - action: script.office_bedroom_lights_on
       - action: input_number.set_value
         target:
           entity_id: input_number.office_bedroom_wall_switch_count
@@ -202,12 +203,4 @@ automation:
         entity_id: binary_sensor.office_bedroom_wall_switch
         state: "off"
     actions:
-      - action: timer.cancel
-        target:
-          entity_id: timer.office_bedroom_wall_switch_sequence
-      - action: input_number.set_value
-        target:
-          entity_id: input_number.office_bedroom_wall_switch_count
-        data:
-          value: 0
       - action: script.office_bedroom_lights_off

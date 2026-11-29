@@ -149,3 +149,9 @@ Short working list for accepted design debt and later validation.
 - Use a 1.5 second wall-switch sequence window; 700 ms was shorter than the observed manual toggle cadence and caused every ON edge to be evaluated as a single office selection.
 - Keep the 600 ms sustained-OFF debounce.
 - Use explicit template icon coloring for non-light switch entities and remove nested card borders from read-only cover and climate rows.
+
+## Patch 0034 wall-switch state-machine correction
+- Evaluate every ON edge immediately and cycle the selection count `1 -> 2 -> 3 -> 1`.
+- Count 1 activates office lights, count 2 switches office lights off and activates the bedroom light, and count 3 activates both rooms.
+- Preserve the selection count across intermediate OFF edges; only the 10-second reset timer returns the count to zero.
+- Keep the 600 ms sustained-OFF debounce for switching all three lights off.
