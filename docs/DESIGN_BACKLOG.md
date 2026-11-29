@@ -144,3 +144,8 @@ Short working list for accepted design debt and later validation.
 - Keep bedroom shutter control read-only until the later cover-control migration.
 - Add future night, sleep, wake-up, absence, and all-off behavior only after room migrations are stable.
 - Legacy simulation packages remain until their owning room patch; deployment checks duplicate package base names before restart.
+
+## Patch 0034 final acceptance corrections
+- Use a 1.5 second wall-switch sequence window; 700 ms was shorter than the observed manual toggle cadence and caused every ON edge to be evaluated as a single office selection.
+- Keep the 600 ms sustained-OFF debounce.
+- Use explicit template icon coloring for non-light switch entities and remove nested card borders from read-only cover and climate rows.

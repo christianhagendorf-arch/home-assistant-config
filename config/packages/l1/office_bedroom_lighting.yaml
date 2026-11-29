@@ -33,7 +33,7 @@ mqtt:
 timer:
   office_bedroom_wall_switch_sequence:
     name: Office bedroom wall switch sequence
-    duration: "00:00:00.700"
+    duration: "00:00:01.500"
   office_bedroom_wall_switch_off_delay:
     name: Office bedroom wall switch off delay
     duration: "00:00:00.600"

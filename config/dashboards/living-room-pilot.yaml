@@ -503,16 +503,18 @@ views:
           card_mod:
             style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; }'
           cards:
-          - type: custom:mushroom-entity-card
+          - type: custom:mushroom-template-card
             entity: switch.office_pinboard_light
-            name: Pinnwand
+            primary: Pinnwand
+            secondary: '{{ ''An'' if is_state(entity, ''on'') else ''Aus'' }}'
             icon: mdi:wall-sconce-flat
+            icon_color: '{{ ''var(--state-light-active-color)'' if is_state(entity, ''on'') else ''grey'' }}'
             tap_action:
               action: toggle
             hold_action:
               action: more-info
             card_mod:
-              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; }'
+              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; min-width: 0; --card-primary-font-size: 13px; --card-secondary-font-size: 11px; } mushroom-state-item { min-height: 42px; }'
           - type: custom:stack-in-card
             mode: horizontal
             card_mod:
@@ -564,6 +566,8 @@ views:
             action: none
           double_tap_action:
             action: none
+          card_mod:
+            style: 'ha-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; }'
         - type: custom:stack-in-card
           mode: horizontal
           card_mod:
@@ -575,12 +579,16 @@ views:
             icon: mdi:thermometer
             primary_info: state
             secondary_info: name
+            card_mod:
+              style: 'ha-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; }'
           - type: custom:mushroom-entity-card
             entity: sensor.office_humidity_mqtt
             name: Luftfeuchte
             icon: mdi:water-percent
             primary_info: state
             secondary_info: name
+            card_mod:
+              style: 'ha-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; }'
           - type: custom:mushroom-template-card
             entity: sensor.office_heating_setpoint_mqtt
             primary: '{{ states(entity) }} °C'
@@ -588,6 +596,8 @@ views:
             icon: mdi:radiator
             tap_action:
               action: more-info
+            card_mod:
+              style: 'ha-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; }'
       - type: custom:stack-in-card
         grid_options:
           columns: 12
@@ -651,6 +661,8 @@ views:
             action: none
           double_tap_action:
             action: none
+          card_mod:
+            style: 'ha-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; }'
         - type: custom:stack-in-card
           mode: horizontal
           card_mod:
@@ -662,12 +674,16 @@ views:
             icon: mdi:thermometer
             primary_info: state
             secondary_info: name
+            card_mod:
+              style: 'ha-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; }'
           - type: custom:mushroom-entity-card
             entity: sensor.bedroom_humidity_mqtt
             name: Luftfeuchte
             icon: mdi:water-percent
             primary_info: state
             secondary_info: name
+            card_mod:
+              style: 'ha-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; }'
       - type: custom:stack-in-card
         grid_options:
           columns: 12

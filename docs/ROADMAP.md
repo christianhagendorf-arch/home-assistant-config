@@ -95,3 +95,7 @@ Patch 0027 validates the broker, bridge, and two nearby temperature sensors with
 - Align the dashboard with the English Overkiz and Magic Home entity IDs.
 - Restore the agreed compact `-`/`+` dimmer pattern for the office platform and bedroom RGBW light.
 - Initialize migrated Tasmota power states once after Home Assistant start.
+
+## Patch 0034 final acceptance correction
+- Increase the multi-toggle sequence window to 1.5 seconds while retaining the 600 ms OFF debounce.
+- Finish the accepted OG visual pattern with explicit active color for Pinnwand and borderless nested cover/climate cards.
