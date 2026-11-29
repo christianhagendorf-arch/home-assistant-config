@@ -513,18 +513,46 @@ views:
               action: more-info
             card_mod:
               style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; }'
-          - type: custom:mushroom-entity-card
-            entity: light.office_platform_light
-            name: Podest
-            icon: mdi:led-strip-variant
-            tap_action:
-              action: toggle
-            hold_action:
-              action: more-info
+          - type: custom:stack-in-card
+            mode: horizontal
             card_mod:
-              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; }'
+              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; min-height: 42px; }'
+            cards:
+              - type: custom:mushroom-template-card
+                entity: light.office_platform_light
+                primary: Podest
+                secondary: '{{ ''Aus'' if is_state(entity, ''off'') else ((state_attr(entity, ''brightness'') | int(0) * 100 / 255) | round(0) ~ '' %'') }}'
+                icon: mdi:led-strip-variant
+                icon_color: '{{ ''var(--state-light-active-color)'' if is_state(entity, ''on'') else ''grey'' }}'
+                tap_action:
+                  action: toggle
+                hold_action:
+                  action: more-info
+                card_mod:
+                  style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; min-width: 0; --card-primary-font-size: 13px; --card-secondary-font-size: 11px; } mushroom-state-item { min-height: 42px; }'
+              - type: custom:mushroom-chips-card
+                alignment: end
+                chips:
+                  - type: template
+                    icon: mdi:minus
+                    tap_action:
+                      action: perform-action
+                      perform_action: script.light_brightness_step
+                      data:
+                        entity_id: light.office_platform_light
+                        step: -10
+                  - type: template
+                    icon: mdi:plus
+                    tap_action:
+                      action: perform-action
+                      perform_action: script.light_brightness_step
+                      data:
+                        entity_id: light.office_platform_light
+                        step: 10
+                card_mod:
+                  style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 6px 8px 0 0 !important; --chip-height: 28px; --chip-icon-size: 14px; --chip-border-radius: 6px; --chip-spacing: 3px; }'
         - type: custom:mushroom-template-card
-          entity: cover.rollladen_arbeitszimmer
+          entity: cover.office_shutter
           primary: Rollladen
           secondary: >-
             {% if is_state(entity, 'unavailable') %}Nicht verfügbar
@@ -572,20 +600,46 @@ views:
             action: none
           card_mod:
             style: 'ha-card { border: 0 !important; border-bottom: 1px solid var(--divider-color) !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; --card-primary-font-size: 13px; --card-primary-line-height: 17px; } mushroom-state-item { min-height: 28px; padding: 3px 10px 1px !important; }'
-        - type: custom:mushroom-template-card
-          entity: light.bedroom_rgbw_light
-          primary: Licht
-          secondary: '{{ ''Aus'' if is_state(entity, ''off'') else ((state_attr(entity, ''brightness'') | int(0) * 100 / 255) | round(0) ~ '' %'') }}'
-          icon: mdi:led-strip-variant
-          icon_color: '{{ ''var(--state-light-active-color)'' if is_state(entity, ''on'') else ''grey'' }}'
-          tap_action:
-            action: toggle
-          hold_action:
-            action: more-info
+        - type: custom:stack-in-card
+          mode: horizontal
           card_mod:
-            style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; min-width: 0; --card-primary-font-size: 13px; --card-secondary-font-size: 11px; } mushroom-state-item { min-height: 42px; }'
+            style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; min-height: 42px; }'
+          cards:
+            - type: custom:mushroom-template-card
+              entity: light.bedroom_rgbw_light
+              primary: Licht
+              secondary: '{{ ''Aus'' if is_state(entity, ''off'') else ((state_attr(entity, ''brightness'') | int(0) * 100 / 255) | round(0) ~ '' %'') }}'
+              icon: mdi:led-strip-variant
+              icon_color: '{{ ''var(--state-light-active-color)'' if is_state(entity, ''on'') else ''grey'' }}'
+              tap_action:
+                action: toggle
+              hold_action:
+                action: more-info
+              card_mod:
+                style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; min-width: 0; --card-primary-font-size: 13px; --card-secondary-font-size: 11px; } mushroom-state-item { min-height: 42px; }'
+            - type: custom:mushroom-chips-card
+              alignment: end
+              chips:
+                - type: template
+                  icon: mdi:minus
+                  tap_action:
+                    action: perform-action
+                    perform_action: script.light_brightness_step
+                    data:
+                      entity_id: light.bedroom_rgbw_light
+                      step: -10
+                - type: template
+                  icon: mdi:plus
+                  tap_action:
+                    action: perform-action
+                    perform_action: script.light_brightness_step
+                    data:
+                      entity_id: light.bedroom_rgbw_light
+                      step: 10
+              card_mod:
+                style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 6px 8px 0 0 !important; --chip-height: 28px; --chip-icon-size: 14px; --chip-border-radius: 6px; --chip-spacing: 3px; }'
         - type: custom:mushroom-template-card
-          entity: cover.rollladen_schlafzimmer
+          entity: cover.bedroom_shutter
           primary: Rollladen
           secondary: >-
             {% if is_state(entity, 'unavailable') %}Nicht verfügbar

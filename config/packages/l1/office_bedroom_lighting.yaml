@@ -39,6 +39,37 @@ timer:
     duration: "00:00:00.600"
 
 script:
+  light_brightness_step:
+    alias: Light brightness step
+    mode: parallel
+    fields:
+      entity_id:
+        required: true
+      step:
+        required: true
+    sequence:
+      - variables:
+          current_pct: "{{ ((state_attr(entity_id, 'brightness') | int(128)) * 100 / 255) | round(0) | int }}"
+          target_pct: "{{ [100, [10, current_pct + (step | int)] | max] | min }}"
+      - choose:
+          - conditions: "{{ (step | int) > 0 and is_state(entity_id, 'off') }}"
+            sequence:
+              - action: light.turn_on
+                target:
+                  entity_id: "{{ entity_id }}"
+                data:
+                  brightness_pct: 10
+              - stop: Light turned on at 10 percent
+          - conditions: "{{ (step | int) < 0 and is_state(entity_id, 'off') }}"
+            sequence:
+              - stop: Light is already off
+        default:
+          - action: light.turn_on
+            target:
+              entity_id: "{{ entity_id }}"
+            data:
+              brightness_pct: "{{ target_pct }}"
+
   bedroom_light_on:
     alias: Bedroom light on
     mode: restart
@@ -64,6 +95,27 @@ script:
           entity_id: light.bedroom_rgbw_light
 
 automation:
+  - id: migrated_tasmota_state_refresh_on_start
+    alias: Migrated Tasmota state refresh on start
+    mode: single
+    triggers:
+      - trigger: homeassistant
+        event: start
+    actions:
+      - delay: "00:00:05"
+      - action: mqtt.publish
+        data:
+          topic: tasmotas/cmnd/POWER
+          payload: ""
+          retain: false
+      - delay:
+          milliseconds: 500
+      - action: mqtt.publish
+        data:
+          topic: led-ww-1/cmnd/Dimmer
+          payload: ""
+          retain: false
+
   - id: office_bedroom_wall_switch_on
     alias: Office bedroom wall switch on
     mode: restart

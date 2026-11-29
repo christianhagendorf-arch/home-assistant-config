@@ -123,5 +123,10 @@ The production `tasmotas/cmnd/status` and `tasmotas/cmnd/POWER` start-up request
 ## Bedroom mapping validated in Patch 0034
 - `temp_schlafzimmer`: bedroom sensor on the dresser; authoritative room temperature and humidity source.
 - `light.bedroom_rgbw_light`: local Magic Home RGBW ceiling strip; normal on restores the previous color and brightness.
-- `cover.rollladen_schlafzimmer`: Somfy io-homecontrol shutter through Overkiz; read-only in `ha-test`.
+- `cover.bedroom_shutter`: Somfy io-homecontrol shutter through Overkiz; read-only in `ha-test`.
 - No bedroom heating, contacts, occupancy sensors, smart plugs, or additional wall controls are present.
+
+## Patch 0034 runtime state refresh
+- `cover.office_shutter` and `cover.bedroom_shutter` are the English Overkiz entity IDs used by the dashboard; both remain read-only.
+- `light.bedroom_rgbw_light` is the English Magic Home entity ID.
+- On Home Assistant start, `tasmotas/cmnd/POWER` is queried once with an empty, non-retained payload. `led-ww-1/cmnd/Dimmer` is queried separately for the platform brightness. No periodic polling or command replay is introduced.

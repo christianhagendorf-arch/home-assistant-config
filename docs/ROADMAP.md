@@ -90,3 +90,8 @@ Patch 0027 validates the broker, bridge, and two nearby temperature sensors with
 - Replace bedroom light, shutter, temperature, and humidity simulations with real entities; remove the nonexistent simulated bedroom heating.
 - Install the office/bedroom wall-switch sequence on `ha-test`, disabled by default until the production automations are disabled for an attended cutover.
 - Add `-DeployCurrent`, legacy-package cleanup with backup/rollback coverage, and duplicate package-name validation.
+
+## Patch 0034 runtime correction
+- Align the dashboard with the English Overkiz and Magic Home entity IDs.
+- Restore the agreed compact `-`/`+` dimmer pattern for the office platform and bedroom RGBW light.
+- Initialize migrated Tasmota power states once after Home Assistant start.
