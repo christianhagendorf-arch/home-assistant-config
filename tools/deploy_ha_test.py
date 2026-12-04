@@ -28,6 +28,8 @@ PAYLOAD = (
     Path('packages/l1/hall.yaml'),
     Path('packages/l1/guest_room.yaml'),
     Path('packages/l2/pilot_l2.yaml'),
+    Path('packages/l2/lotta.yaml'),
+    Path('packages/l2/lene.yaml'),
     Path('packages/garden/pilot_garden.yaml'),
     Path('packages/mqtt/pilot_mqtt_readonly.yaml'),
     Path('themes/night_control_light.yaml'),

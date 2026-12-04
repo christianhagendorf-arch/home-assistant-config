@@ -1,0 +1,66 @@
+mqtt:
+  sensor:
+    - name: Lene temperature MQTT
+      default_entity_id: sensor.lene_temperature_mqtt
+      unique_id: ha_test_lene_temperature_mqtt
+      state_topic: zigbee2mqtt/temp_lene
+      value_template: "{{ value_json.temperature | float(none) }}"
+      availability:
+        - topic: zigbee2mqtt/bridge/state
+          value_template: "{{ value_json.state }}"
+        - topic: zigbee2mqtt/temp_lene/availability
+          value_template: "{{ value_json.state }}"
+      availability_mode: all
+      payload_available: online
+      payload_not_available: offline
+      device_class: temperature
+      state_class: measurement
+      unit_of_measurement: "°C"
+
+    - name: Lene humidity MQTT
+      default_entity_id: sensor.lene_humidity_mqtt
+      unique_id: ha_test_lene_humidity_mqtt
+      state_topic: zigbee2mqtt/temp_lene
+      value_template: "{{ value_json.humidity | float(none) }}"
+      availability:
+        - topic: zigbee2mqtt/bridge/state
+          value_template: "{{ value_json.state }}"
+        - topic: zigbee2mqtt/temp_lene/availability
+          value_template: "{{ value_json.state }}"
+      availability_mode: all
+      payload_available: online
+      payload_not_available: offline
+      device_class: humidity
+      state_class: measurement
+      unit_of_measurement: "%"
+
+    - name: Lene heating setpoint MQTT
+      default_entity_id: sensor.lene_heating_setpoint_mqtt
+      unique_id: ha_test_lene_heating_setpoint_mqtt
+      state_topic: zigbee2mqtt/thermostat_lene
+      value_template: "{{ value_json.current_heating_setpoint | float(none) }}"
+      availability:
+        - topic: zigbee2mqtt/bridge/state
+          value_template: "{{ value_json.state }}"
+        - topic: zigbee2mqtt/thermostat_lene/availability
+          value_template: "{{ value_json.state }}"
+      availability_mode: all
+      payload_available: online
+      payload_not_available: offline
+      device_class: temperature
+      state_class: measurement
+      unit_of_measurement: "°C"
+
+    - name: Lene heating mode MQTT
+      default_entity_id: sensor.lene_heating_mode_mqtt
+      unique_id: ha_test_lene_heating_mode_mqtt
+      state_topic: zigbee2mqtt/thermostat_lene
+      value_template: "{{ value_json.system_mode | default('unknown', true) }}"
+      availability:
+        - topic: zigbee2mqtt/bridge/state
+          value_template: "{{ value_json.state }}"
+        - topic: zigbee2mqtt/thermostat_lene/availability
+          value_template: "{{ value_json.state }}"
+      availability_mode: all
+      payload_available: online
+      payload_not_available: offline

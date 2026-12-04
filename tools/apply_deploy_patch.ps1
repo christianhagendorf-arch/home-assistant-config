@@ -51,6 +51,8 @@ $PackageFiles = @(
     'config/packages/l1/hall.yaml',
     'config/packages/l1/guest_room.yaml',
     'config/packages/l2/pilot_l2.yaml',
+    'config/packages/l2/lotta.yaml',
+    'config/packages/l2/lene.yaml',
     'config/packages/garden/pilot_garden.yaml',
     'config/packages/mqtt/pilot_mqtt_readonly.yaml'
 )
