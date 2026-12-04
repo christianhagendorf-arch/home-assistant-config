@@ -28,7 +28,7 @@ PAYLOAD = (
     Path('packages/l1/hall.yaml'),
     Path('packages/l1/guest_room.yaml'),
     Path('packages/l2/pilot_l2.yaml'),
-    Path('packages/l2/hall.yaml'),
+    Path('packages/l2/second_floor_hall.yaml'),
     Path('packages/l2/bathroom.yaml'),
     Path('packages/l2/lotta.yaml'),
     Path('packages/l2/lene.yaml'),
