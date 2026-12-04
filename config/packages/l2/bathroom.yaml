@@ -1,0 +1,67 @@
+mqtt:
+  sensor:
+    - name: Second floor bathroom temperature MQTT
+      default_entity_id: sensor.second_floor_bathroom_temperature_mqtt
+      unique_id: ha_test_second_floor_bathroom_temperature_mqtt
+      state_topic: zigbee2mqtt/thermostat_bad_dg
+      value_template: "{{ value_json.local_temperature | float(none) }}"
+      availability:
+        - topic: zigbee2mqtt/bridge/state
+          value_template: "{{ value_json.state }}"
+        - topic: zigbee2mqtt/thermostat_bad_dg/availability
+          value_template: "{{ value_json.state }}"
+      availability_mode: all
+      payload_available: online
+      payload_not_available: offline
+      device_class: temperature
+      state_class: measurement
+      unit_of_measurement: "°C"
+
+    - name: Second floor bathroom heating setpoint MQTT
+      default_entity_id: sensor.second_floor_bathroom_heating_setpoint_mqtt
+      unique_id: ha_test_second_floor_bathroom_heating_setpoint_mqtt
+      state_topic: zigbee2mqtt/thermostat_bad_dg
+      value_template: "{{ value_json.current_heating_setpoint | float(none) }}"
+      availability:
+        - topic: zigbee2mqtt/bridge/state
+          value_template: "{{ value_json.state }}"
+        - topic: zigbee2mqtt/thermostat_bad_dg/availability
+          value_template: "{{ value_json.state }}"
+      availability_mode: all
+      payload_available: online
+      payload_not_available: offline
+      device_class: temperature
+      state_class: measurement
+      unit_of_measurement: "°C"
+
+    - name: Second floor bathroom heating mode MQTT
+      default_entity_id: sensor.second_floor_bathroom_heating_mode_mqtt
+      unique_id: ha_test_second_floor_bathroom_heating_mode_mqtt
+      state_topic: zigbee2mqtt/thermostat_bad_dg
+      value_template: "{{ value_json.system_mode | default('unknown', true) }}"
+      availability:
+        - topic: zigbee2mqtt/bridge/state
+          value_template: "{{ value_json.state }}"
+        - topic: zigbee2mqtt/thermostat_bad_dg/availability
+          value_template: "{{ value_json.state }}"
+      availability_mode: all
+      payload_available: online
+      payload_not_available: offline
+
+    - name: Second floor bathroom thermostat battery MQTT
+      default_entity_id: sensor.second_floor_bathroom_thermostat_battery_mqtt
+      unique_id: ha_test_second_floor_bathroom_thermostat_battery_mqtt
+      state_topic: zigbee2mqtt/thermostat_bad_dg
+      value_template: "{{ value_json.battery | int(none) }}"
+      availability:
+        - topic: zigbee2mqtt/bridge/state
+          value_template: "{{ value_json.state }}"
+        - topic: zigbee2mqtt/thermostat_bad_dg/availability
+          value_template: "{{ value_json.state }}"
+      availability_mode: all
+      payload_available: online
+      payload_not_available: offline
+      device_class: battery
+      state_class: measurement
+      unit_of_measurement: "%"
+      entity_category: diagnostic

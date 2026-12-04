@@ -292,11 +292,11 @@ Tasmota devices: **31**
 - FullTopic: `%topic%/%prefix%/`
 - Observed responses: `tele/LWT`
 - Command topics (documented, not used): `socket-swa11-8/cmnd/POWER`
-- Room: unknown
-- Function: unknown
-- Migration owner: production
-- ha-test status: inventory only
-- Review notes:
+- Room: second-floor hall
+- Function: shoe-cabinet light
+- Migration owner: ha-test after attended cutover
+- ha-test status: writable migration in Patch 0039
+- Review notes: Physical function confirmed as the shoe-cabinet light. Do not describe it as a generic hall or ceiling light.
 
 ## Sonoff-1
 

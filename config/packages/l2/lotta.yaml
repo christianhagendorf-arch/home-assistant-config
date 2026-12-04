@@ -21,7 +21,7 @@ mqtt:
       default_entity_id: sensor.lotta_humidity_mqtt
       unique_id: ha_test_lotta_humidity_mqtt
       state_topic: zigbee2mqtt/temp_lotta
-      value_template: "{{ value_json.humidity | float(none) }}"
+      value_template: "{{ value_json.humidity | float(none) | round(0) }}"
       availability:
         - topic: zigbee2mqtt/bridge/state
           value_template: "{{ value_json.state }}"
@@ -86,7 +86,7 @@ mqtt:
       default_entity_id: sensor.lotta_window_humidity_mqtt
       unique_id: ha_test_lotta_window_humidity_mqtt
       state_topic: zigbee2mqtt/temp_lotta_fenster3
-      value_template: "{{ value_json.humidity | float(none) }}"
+      value_template: "{{ value_json.humidity | float(none) | round(0) }}"
       availability:
         - topic: zigbee2mqtt/bridge/state
           value_template: "{{ value_json.state }}"
@@ -120,7 +120,7 @@ mqtt:
       default_entity_id: sensor.lotta_window_3_humidity_mqtt
       unique_id: ha_test_lotta_window_3_humidity_mqtt
       state_topic: zigbee2mqtt/temp_lotta_fenster3
-      value_template: "{{ value_json.humidity | float(none) }}"
+      value_template: "{{ value_json.humidity | float(none) | round(0) }}"
       availability:
         - topic: zigbee2mqtt/bridge/state
           value_template: "{{ value_json.state }}"
