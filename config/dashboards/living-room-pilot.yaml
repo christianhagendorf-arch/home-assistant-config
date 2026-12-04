@@ -866,24 +866,25 @@ views:
           cards:
           - type: custom:mushroom-entity-card
             entity: sensor.lotta_temperature_mqtt
+            name: Temperatur
             icon: mdi:thermometer
-            layout: horizontal
             primary_info: state
-            secondary_info: none
-            card_mod:
-              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; }'
+            secondary_info: name
+            card_mod: {style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; }'}
           - type: custom:mushroom-entity-card
-            entity: sensor.lotta_heating_setpoint_mqtt
-            icon: mdi:radiator
-            layout: horizontal
+            entity: sensor.lotta_humidity_mqtt
+            name: Luftfeuchte
+            icon: mdi:water-percent
             primary_info: state
-            secondary_info: none
-            tap_action:
-              action: more-info
-            hold_action:
-              action: more-info
-            card_mod:
-              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; }'
+            secondary_info: name
+            card_mod: {style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; }'}
+          - type: custom:mushroom-template-card
+            entity: sensor.lotta_heating_setpoint_mqtt
+            primary: '{{ states(entity) }} °C'
+            secondary: Heizung
+            icon: mdi:radiator
+            tap_action: {action: more-info}
+            card_mod: {style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; }'}
         - type: custom:stack-in-card
           mode: horizontal
           card_mod:
@@ -891,12 +892,18 @@ views:
           cards:
           - type: custom:mushroom-entity-card
             entity: sensor.lotta_window_temperature_mqtt
+            name: Fenstertemperatur
             icon: mdi:thermometer
-            layout: horizontal
             primary_info: state
-            secondary_info: none
-            card_mod:
-              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; }'
+            secondary_info: name
+            card_mod: {style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; }'}
+          - type: custom:mushroom-entity-card
+            entity: sensor.lotta_window_humidity_mqtt
+            name: Luftfeuchte
+            icon: mdi:water-percent
+            primary_info: state
+            secondary_info: name
+            card_mod: {style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; }'}
           - type: custom:mushroom-climate-card
             entity: climate.lotta_window_heating_sim
             layout: horizontal
@@ -968,24 +975,25 @@ views:
           cards:
           - type: custom:mushroom-entity-card
             entity: sensor.lene_temperature_mqtt
+            name: Temperatur
             icon: mdi:thermometer
-            layout: horizontal
             primary_info: state
-            secondary_info: none
-            card_mod:
-              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; }'
+            secondary_info: name
+            card_mod: {style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; }'}
           - type: custom:mushroom-entity-card
-            entity: sensor.lene_heating_setpoint_mqtt
-            icon: mdi:radiator
-            layout: horizontal
+            entity: sensor.lene_humidity_mqtt
+            name: Luftfeuchte
+            icon: mdi:water-percent
             primary_info: state
-            secondary_info: none
-            tap_action:
-              action: more-info
-            hold_action:
-              action: more-info
-            card_mod:
-              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; }'
+            secondary_info: name
+            card_mod: {style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; }'}
+          - type: custom:mushroom-template-card
+            entity: sensor.lene_heating_setpoint_mqtt
+            primary: '{{ states(entity) }} °C'
+            secondary: Heizung
+            icon: mdi:radiator
+            tap_action: {action: more-info}
+            card_mod: {style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; }'}
       - type: custom:stack-in-card
         grid_options:
           columns: 12

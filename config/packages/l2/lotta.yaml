@@ -68,12 +68,12 @@ mqtt:
     - name: Lotta window temperature MQTT
       default_entity_id: sensor.lotta_window_temperature_mqtt
       unique_id: ha_test_lotta_window_temperature_mqtt
-      state_topic: zigbee2mqtt/temp_lotta_fenster
+      state_topic: zigbee2mqtt/temp_lotta_fenster3
       value_template: "{{ value_json.temperature | float(none) }}"
       availability:
         - topic: zigbee2mqtt/bridge/state
           value_template: "{{ value_json.state }}"
-        - topic: zigbee2mqtt/temp_lotta_fenster/availability
+        - topic: zigbee2mqtt/temp_lotta_fenster3/availability
           value_template: "{{ value_json.state }}"
       availability_mode: all
       payload_available: online
@@ -85,12 +85,12 @@ mqtt:
     - name: Lotta window humidity MQTT
       default_entity_id: sensor.lotta_window_humidity_mqtt
       unique_id: ha_test_lotta_window_humidity_mqtt
-      state_topic: zigbee2mqtt/temp_lotta_fenster
+      state_topic: zigbee2mqtt/temp_lotta_fenster3
       value_template: "{{ value_json.humidity | float(none) }}"
       availability:
         - topic: zigbee2mqtt/bridge/state
           value_template: "{{ value_json.state }}"
-        - topic: zigbee2mqtt/temp_lotta_fenster/availability
+        - topic: zigbee2mqtt/temp_lotta_fenster3/availability
           value_template: "{{ value_json.state }}"
       availability_mode: all
       payload_available: online
