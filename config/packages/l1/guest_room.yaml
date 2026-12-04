@@ -12,9 +12,9 @@ mqtt:
       value_template: "{{ value_json.temperature | float(none) }}"
       availability:
         - topic: zigbee2mqtt/bridge/state
-          value_template: "{ value_json.state }"
+          value_template: "{{ value_json.state }}"
         - topic: zigbee2mqtt/temp_gaeste/availability
-          value_template: "{ value_json.state }"
+          value_template: "{{ value_json.state }}"
       availability_mode: all
       payload_available: online
       payload_not_available: offline
@@ -29,9 +29,9 @@ mqtt:
       value_template: "{{ value_json.humidity | float(none) }}"
       availability:
         - topic: zigbee2mqtt/bridge/state
-          value_template: "{ value_json.state }"
+          value_template: "{{ value_json.state }}"
         - topic: zigbee2mqtt/temp_gaeste/availability
-          value_template: "{ value_json.state }"
+          value_template: "{{ value_json.state }}"
       availability_mode: all
       payload_available: online
       payload_not_available: offline
@@ -46,9 +46,9 @@ mqtt:
       value_template: "{{ value_json.current_heating_setpoint | float(none) }}"
       availability:
         - topic: zigbee2mqtt/bridge/state
-          value_template: "{ value_json.state }"
+          value_template: "{{ value_json.state }}"
         - topic: zigbee2mqtt/thermostat_gaeste/availability
-          value_template: "{ value_json.state }"
+          value_template: "{{ value_json.state }}"
       availability_mode: all
       payload_available: online
       payload_not_available: offline
@@ -63,9 +63,9 @@ mqtt:
       value_template: "{{ value_json.system_mode | default('unknown', true) }}"
       availability:
         - topic: zigbee2mqtt/bridge/state
-          value_template: "{ value_json.state }"
+          value_template: "{{ value_json.state }}"
         - topic: zigbee2mqtt/thermostat_gaeste/availability
-          value_template: "{ value_json.state }"
+          value_template: "{{ value_json.state }}"
       availability_mode: all
       payload_available: online
       payload_not_available: offline
@@ -76,9 +76,9 @@ mqtt:
       state_topic: zigbee2mqtt/ikea_switch_2/action
       availability:
         - topic: zigbee2mqtt/bridge/state
-          value_template: "{ value_json.state }"
+          value_template: "{{ value_json.state }}"
         - topic: zigbee2mqtt/ikea_switch_2/availability
-          value_template: "{ value_json.state }"
+          value_template: "{{ value_json.state }}"
       availability_mode: all
       payload_available: online
       payload_not_available: offline

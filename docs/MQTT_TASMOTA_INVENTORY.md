@@ -166,11 +166,11 @@ Tasmota devices: **31**
 - FullTopic: `%topic%/%prefix%/`
 - Observed responses: `stat/POWER1; stat/POWER2; stat/RESULT; stat/STATUS; tele/LWT`
 - Command topics (documented, not used): `maxcio-1/cmnd/POWER; maxcio-1/cmnd/POWER2`
-- Room: unknown
-- Function: unknown
+- Room: kitchen
+- Function: socket with integrated light ring; only the socket function is in scope
 - Migration owner: production
-- ha-test status: inventory only
-- Review notes:
+- ha-test status: inventory only; do not model POWER2 as a light
+- Review notes: The integrated light ring is intentionally unused. Preserve POWER1/POWER2 observations for diagnostics, but expose only the verified socket channel during migration.
 
 ## maxcio-2
 
