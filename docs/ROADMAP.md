@@ -1,8 +1,20 @@
 # Home Assistant dashboard roadmap
 
 ## Current objective
+Reach a production-cutover candidate through controlled phases: stabilize navigation and HMI, complete the target inventory, migrate remaining everyday entities, implement and shadow-test EG heating and pump control, then execute a reversible production handover.
 
-Complete and accept the full simulated house HMI on `feature/living-room-pilot` before merging the design baseline to `main`. Smartphone is the primary acceptance layout.
+## Active transition phases
+1. **Phase 1 - HMI and navigation stability:** restore the DG view, align Garden, Lotta window heating, and locked shutter controls, and enforce dashboard structure checks.
+2. **Phase 2 - Target inventory:** maintain a finite production-to-target matrix for every everyday function, integration, automation, and remaining simulation.
+3. **Phase 3 - Remaining everyday entities:** migrate required lights, switches, sensors, local controls, and garden functions while preserving attended cutover gates.
+4. **Phase 4 - EG heating:** deliver telemetry, shadow-mode demand calculation, attended actuator/pump cutover, and stabilization as separate acceptance gates.
+5. **Phase 5 - Cutover readiness:** require clean configuration/logs, no critical simulation in the normal HMI, tested backup/restore, and a documented rollback window.
+6. **Phase 6 - Production handover and hardening:** freeze the former production controller, activate the target, observe critical cycles, then remove temporary cutover helpers only after stability is proven.
+
+## Cutover boundary
+- The cutover does not require detail pages, RGB presets, advanced charts, theme switching, or comfort scenes.
+- It does require every production-critical function to be real, observable, restart-safe, rollback-capable, and owned by exactly one controller.
+- Temporary light cutover helpers remain until the final handover/hardening phase; they are not removed during parallel operation.
 
 ## Simulated design phase
 
