@@ -45,6 +45,7 @@ param(
 
 $PackageFiles = @(
     'config/packages/l0/pilot_living_room.yaml',
+    'config/packages/l0/ground_floor_environment.yaml',
     'config/packages/l1/pilot_l1.yaml',
     'config/packages/l1/office.yaml',
     'config/packages/l1/bedroom.yaml',

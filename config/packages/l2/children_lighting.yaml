@@ -37,6 +37,19 @@ mqtt:
       payload_available: Online
       payload_not_available: Offline
 
+  light:
+    - name: Lotta aquarium light
+      default_entity_id: light.lotta_aquarium_light
+      unique_id: ha_test_lotta_aquarium_light
+      command_topic: socket-swa11-3/cmnd/POWER
+      state_topic: socket-swa11-3/stat/POWER
+      availability_topic: socket-swa11-3/tele/LWT
+      payload_on: "ON"
+      payload_off: "OFF"
+      payload_available: Online
+      payload_not_available: Offline
+      retain: false
+
 automation:
   - id: lotta_wall_switch_light_toggle
     alias: Lotta wall switch light toggle

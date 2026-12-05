@@ -3,8 +3,6 @@ input_boolean:
     name: DG Flur Licht (Sim)
   lotta_main_power_sim:
     name: Lotta Deckenlicht (Sim)
-  lotta_aquarium_power_sim:
-    name: Lotta Aquarium (Sim)
   lene_main_power_sim:
     name: Lene Deckenlicht (Sim)
 input_number:
@@ -165,18 +163,6 @@ template:
     - action: input_boolean.turn_on
       target:
         entity_id: input_boolean.lotta_main_power_sim
-  - name: Lotta Aquarium (Sim)
-    default_entity_id: light.lotta_aquarium_sim
-    unique_id: pilot_lotta_aquarium_sim
-    state: '{{ is_state(''input_boolean.lotta_aquarium_power_sim'', ''on'') }}'
-    turn_on:
-    - action: input_boolean.turn_on
-      target:
-        entity_id: input_boolean.lotta_aquarium_power_sim
-    turn_off:
-    - action: input_boolean.turn_off
-      target:
-        entity_id: input_boolean.lotta_aquarium_power_sim
   - name: Lene Deckenlicht (Sim)
     default_entity_id: light.lene_main_sim
     unique_id: pilot_lene_main_sim

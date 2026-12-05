@@ -1,0 +1,69 @@
+mqtt:
+  sensor:
+    - name: Kitchen temperature MQTT
+      default_entity_id: sensor.kitchen_temperature_mqtt
+      unique_id: ha_test_kitchen_temperature_mqtt
+      state_topic: zigbee2mqtt/temp_kueche
+      value_template: "{{ value_json.temperature | float(none) }}"
+      availability:
+        - topic: zigbee2mqtt/bridge/state
+          value_template: "{{ value_json.state }}"
+        - topic: zigbee2mqtt/temp_kueche/availability
+          value_template: "{{ value_json.state }}"
+      availability_mode: all
+      payload_available: online
+      payload_not_available: offline
+      device_class: temperature
+      state_class: measurement
+      unit_of_measurement: "°C"
+
+    - name: Kitchen humidity MQTT
+      default_entity_id: sensor.kitchen_humidity_mqtt
+      unique_id: ha_test_kitchen_humidity_mqtt
+      state_topic: zigbee2mqtt/temp_kueche
+      value_template: "{{ value_json.humidity | float(none) | round(0) }}"
+      availability:
+        - topic: zigbee2mqtt/bridge/state
+          value_template: "{{ value_json.state }}"
+        - topic: zigbee2mqtt/temp_kueche/availability
+          value_template: "{{ value_json.state }}"
+      availability_mode: all
+      payload_available: online
+      payload_not_available: offline
+      device_class: humidity
+      state_class: measurement
+      unit_of_measurement: "%"
+
+    - name: Living room temperature MQTT
+      default_entity_id: sensor.living_room_temperature_mqtt
+      unique_id: ha_test_living_room_temperature_mqtt
+      state_topic: zigbee2mqtt/temp_wozi
+      value_template: "{{ value_json.temperature | float(none) }}"
+      availability:
+        - topic: zigbee2mqtt/bridge/state
+          value_template: "{{ value_json.state }}"
+        - topic: zigbee2mqtt/temp_wozi/availability
+          value_template: "{{ value_json.state }}"
+      availability_mode: all
+      payload_available: online
+      payload_not_available: offline
+      device_class: temperature
+      state_class: measurement
+      unit_of_measurement: "°C"
+
+    - name: Living room humidity MQTT
+      default_entity_id: sensor.living_room_humidity_mqtt
+      unique_id: ha_test_living_room_humidity_mqtt
+      state_topic: zigbee2mqtt/temp_wozi
+      value_template: "{{ value_json.humidity | float(none) | round(0) }}"
+      availability:
+        - topic: zigbee2mqtt/bridge/state
+          value_template: "{{ value_json.state }}"
+        - topic: zigbee2mqtt/temp_wozi/availability
+          value_template: "{{ value_json.state }}"
+      availability_mode: all
+      payload_available: online
+      payload_not_available: offline
+      device_class: humidity
+      state_class: measurement
+      unit_of_measurement: "%"

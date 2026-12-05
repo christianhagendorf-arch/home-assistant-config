@@ -21,6 +21,7 @@ BACKUPS = Path.home() / '.ha-pilot-backups'
 PAYLOAD = (
     Path('dashboards/living-room-pilot.yaml'),
     Path('packages/l0/pilot_living_room.yaml'),
+    Path('packages/l0/ground_floor_environment.yaml'),
     Path('packages/l1/pilot_l1.yaml'),
     Path('packages/l1/office.yaml'),
     Path('packages/l1/bedroom.yaml'),
