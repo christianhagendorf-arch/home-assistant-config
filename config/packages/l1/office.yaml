@@ -32,7 +32,7 @@ mqtt:
       default_entity_id: sensor.office_humidity_mqtt
       unique_id: ha_test_office_humidity_mqtt
       state_topic: zigbee2mqtt/temp_arbeitszimmer
-      value_template: "{{ value_json.humidity | float(none) }}"
+      value_template: "{{ value_json.humidity | float(none) | round(0) }}"
       availability:
         - topic: zigbee2mqtt/bridge/state
           value_template: "{{ value_json.state }}"

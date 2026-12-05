@@ -93,6 +93,12 @@ if ($branch -notmatch '^feature/.+') {
 }
 
 $patchDirectory = Join-Path $Repository 'patches'
+$packageBasenameGroups = @($PackageFiles | Group-Object { Split-Path $_ -Leaf } | Where-Object Count -gt 1)
+if ($packageBasenameGroups.Count -gt 0) {
+    $detail = ($packageBasenameGroups | ForEach-Object { "$($_.Name): $($_.Group -join ', ')" }) -join '; '
+    throw "Duplicate package base names in repository file list: $detail"
+}
+
 $ExportFiles = @($ExportFiles) + $PackageFiles
 
 if ($ExportSources) {
