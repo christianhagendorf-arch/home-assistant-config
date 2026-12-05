@@ -23,6 +23,7 @@ param(
         'docs/README.md',
         'docs/DESIGN_BACKLOG.md',
         'docs/ROADMAP.md',
+        'docs/TARGET_MATRIX.md',
         'docs/SIMULATION_BASELINE.md',
         'docs/archive/PULL_REQUEST_SIMULATION_BASELINE.md',
         'docs/archive/MERGE_CHECKLIST.md',
