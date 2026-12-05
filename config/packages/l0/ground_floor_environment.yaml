@@ -67,3 +67,15 @@ mqtt:
       device_class: humidity
       state_class: measurement
       unit_of_measurement: "%"
+  light:
+    - name: Living room star light
+      default_entity_id: light.living_room_star_light
+      unique_id: ha_test_living_room_star_light
+      command_topic: socket-swa11-5/cmnd/POWER
+      state_topic: socket-swa11-5/stat/POWER
+      availability_topic: socket-swa11-5/tele/LWT
+      payload_on: "ON"
+      payload_off: "OFF"
+      payload_available: Online
+      payload_not_available: Offline
+      retain: false

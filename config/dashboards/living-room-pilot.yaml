@@ -264,22 +264,40 @@ views:
         - type: custom:stack-in-card
           mode: horizontal
           card_mod:
-            style: "ha-card {\n  border: 0 !important;\n  border-radius: 0 !important;\n  box-shadow: none !important;\n  background: rgba(var(--rgb-primary-text-color), 0.035) !important; --card-secondary-font-size: 9px;\n}"
+            style: 'ha-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: rgba(var(--rgb-primary-text-color), 0.035) !important; --card-secondary-font-size: 9px; min-height: 38px; }'
           cards:
-          - type: custom:mushroom-climate-card
+          - type: custom:mushroom-template-card
             entity: climate.kitchen_sim
-            layout: horizontal
+            primary: Heizung
+            secondary: "{{ state_attr(entity, 'temperature') | float(0) }} °C · Solltemperatur · SIM"
             icon: mdi:radiator
-            show_temperature_control: true
-            primary_info: none
-            secondary_info: none
+            icon_color: '{{ "orange" if is_state(entity, "heat") else "grey" }}'
             tap_action:
               action: perform-action
               perform_action: script.kitchen_heat_toggle_sim
-            hold_action:
-              action: more-info
+            hold_action: {action: more-info}
             card_mod:
-              style: "ha-card {\n  border: 0 !important;\n  box-shadow: none !important;\n  background: transparent !important;\n}\n"
+              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; min-width: 0; --card-primary-font-size: 12px; --card-secondary-font-size: 9px; } mushroom-state-item { min-height: 38px; }'
+          - type: custom:mushroom-chips-card
+            alignment: end
+            chips:
+            - type: template
+              icon: mdi:minus
+              tap_action:
+                action: perform-action
+                perform_action: input_number.decrement
+                target: {entity_id: input_number.kitchen_target_temperature_sim}
+            - type: template
+              content: "{{ states('input_number.kitchen_target_temperature_sim') | float(0) }}"
+              tap_action: {action: none}
+            - type: template
+              icon: mdi:plus
+              tap_action:
+                action: perform-action
+                perform_action: input_number.increment
+                target: {entity_id: input_number.kitchen_target_temperature_sim}
+            card_mod:
+              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 8px 0 0 !important; display: flex; align-items: center; justify-content: flex-end; width: 100%; height: 100%; --chip-height: 28px; --chip-icon-size: 14px; --chip-border-radius: 6px; --chip-spacing: 3px; }'
       - type: custom:stack-in-card
         grid_options:
           columns: 12
@@ -331,6 +349,16 @@ views:
                   step: 10
             card_mod:
               style: "ha-card {\n  border: 0 !important;\n  box-shadow: none !important;\n  background: transparent !important;\n  padding: 0 8px 0 0 !important; display: flex; align-items: center; justify-content: flex-end; width: 100%; height: 100%;\n  --chip-height: 28px;\n  --chip-icon-size: 14px;\n  --chip-border-radius: 6px;\n  --chip-spacing: 3px;\n}"
+        - type: custom:mushroom-template-card
+          entity: light.living_room_star_light
+          primary: Stern
+          secondary: '{{ "An" if is_state(entity, "on") else "Aus" }}'
+          icon: mdi:star-outline
+          icon_color: '{{ "var(--state-light-active-color)" if is_state(entity, "on") else "grey" }}'
+          tap_action: {action: toggle}
+          hold_action: {action: more-info}
+          card_mod:
+            style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; min-width: 0; --card-primary-font-size: 12px; --card-secondary-font-size: 9px; } mushroom-state-item { min-height: 38px; }'
         - type: custom:stack-in-card
           mode: horizontal
           card_mod:
@@ -359,35 +387,40 @@ views:
         - type: custom:stack-in-card
           mode: horizontal
           card_mod:
-            style: "ha-card {\n  border: 0 !important;\n  border-radius: 0 !important;\n  box-shadow: none !important;\n  background: rgba(var(--rgb-primary-text-color), 0.035) !important; --card-secondary-font-size: 9px;\n}"
+            style: 'ha-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: rgba(var(--rgb-primary-text-color), 0.035) !important; --card-secondary-font-size: 9px; min-height: 38px; }'
           cards:
-          - type: custom:mushroom-climate-card
+          - type: custom:mushroom-template-card
             entity: climate.living_room_sim
-            layout: horizontal
+            primary: Heizung
+            secondary: "{{ state_attr(entity, 'temperature') | float(0) }} °C · Solltemperatur · SIM"
             icon: mdi:radiator
-            show_temperature_control: true
-            primary_info: none
-            secondary_info: none
+            icon_color: '{{ "orange" if is_state(entity, "heat") else "grey" }}'
             tap_action:
               action: perform-action
               perform_action: script.living_room_heat_toggle_sim
-            hold_action:
-              action: more-info
+            hold_action: {action: more-info}
             card_mod:
-              style: "ha-card {\n  border: 0 !important;\n  box-shadow: none !important;\n  background: transparent !important;\n}\n"
-- title: OG
-  path: l1
-  type: sections
-  max_columns: 1
-  sections:
-  - type: grid
-    cards:
-    - type: custom:stack-in-card
-      grid_options:
-        columns: 12
-      card_mod:
-        style: 'ha-card { border: 1px solid var(--divider-color); border-top: 4px solid #14b8a6; border-radius: 14px; box-shadow: none; overflow: hidden; background: transparent; }'
-      cards:
+              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; min-width: 0; --card-primary-font-size: 12px; --card-secondary-font-size: 9px; } mushroom-state-item { min-height: 38px; }'
+          - type: custom:mushroom-chips-card
+            alignment: end
+            chips:
+            - type: template
+              icon: mdi:minus
+              tap_action:
+                action: perform-action
+                perform_action: input_number.decrement
+                target: {entity_id: input_number.living_room_target_temperature_sim}
+            - type: template
+              content: "{{ states('input_number.living_room_target_temperature_sim') | float(0) }}"
+              tap_action: {action: none}
+            - type: template
+              icon: mdi:plus
+              tap_action:
+                action: perform-action
+                perform_action: input_number.increment
+                target: {entity_id: input_number.living_room_target_temperature_sim}
+            card_mod:
+              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 8px 0 0 !important; display: flex; align-items: center; justify-content: flex-end; width: 100%; height: 100%; --chip-height: 28px; --chip-icon-size: 14px; --chip-border-radius: 6px; --chip-spacing: 3px; }'
       - type: custom:mushroom-template-card
         primary: Obergeschoss
         secondary: 4 Räume
