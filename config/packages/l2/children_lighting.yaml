@@ -1,0 +1,129 @@
+input_boolean:
+  lotta_wall_switch_enabled:
+    name: Lotta wall switch cutover
+    initial: false
+  lotta_table_lamp_remote_enabled:
+    name: Lotta table lamp remote cutover
+    initial: false
+  lene_wall_switch_enabled:
+    name: Lene wall switch cutover
+    initial: false
+
+mqtt:
+  binary_sensor:
+    - name: Lotta wall switch input
+      default_entity_id: binary_sensor.lotta_wall_switch_input
+      unique_id: ha_test_lotta_wall_switch_input
+      state_topic: zigbee2mqtt/sonoff_zbminir2_dg1
+      value_template: "{{ value_json.state | default('OFF', true) }}"
+      payload_on: "ON"
+      payload_off: "OFF"
+      availability:
+        - topic: zigbee2mqtt/bridge/state
+          value_template: "{{ value_json.state }}"
+        - topic: zigbee2mqtt/sonoff_zbminir2_dg1/availability
+          value_template: "{{ value_json.state }}"
+      availability_mode: all
+      payload_available: online
+      payload_not_available: offline
+
+    - name: Lene wall switch input
+      default_entity_id: binary_sensor.lene_wall_switch_input
+      unique_id: ha_test_lene_wall_switch_input
+      state_topic: sonoff-9/stat/POWER
+      payload_on: "ON"
+      payload_off: "OFF"
+      availability_topic: sonoff-9/tele/LWT
+      payload_available: Online
+      payload_not_available: Offline
+
+automation:
+  - id: lotta_wall_switch_light_toggle
+    alias: Lotta wall switch light toggle
+    mode: queued
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.lotta_wall_switch_input
+        from: "off"
+        to: "on"
+      - trigger: state
+        entity_id: binary_sensor.lotta_wall_switch_input
+        from: "on"
+        to: "off"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.lotta_wall_switch_enabled
+        state: "on"
+    actions:
+      - action: light.toggle
+        target:
+          entity_id: light.lotta_ceiling_light
+
+  - id: lene_wall_switch_light_toggle
+    alias: Lene wall switch light toggle
+    mode: queued
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.lene_wall_switch_input
+        from: "off"
+        to: "on"
+      - trigger: state
+        entity_id: binary_sensor.lene_wall_switch_input
+        from: "on"
+        to: "off"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.lene_wall_switch_enabled
+        state: "on"
+    actions:
+      - action: light.toggle
+        target:
+          entity_id: light.lene_ceiling_light
+
+  - id: lotta_table_lamp_remote_control
+    alias: Lotta table lamp remote control
+    mode: queued
+    triggers:
+      - trigger: mqtt
+        topic: zigbee2mqtt/osram_switch_1/action
+        payload: brightness_move_to_level
+        id: toggle
+      - trigger: mqtt
+        topic: zigbee2mqtt/osram_switch_1/action
+        payload: brightness_move_up
+        id: brighter
+      - trigger: mqtt
+        topic: zigbee2mqtt/osram_switch_1/action
+        payload: "on"
+        id: brighter
+      - trigger: mqtt
+        topic: zigbee2mqtt/osram_switch_1/action
+        payload: brightness_move_down
+        id: darker
+      - trigger: mqtt
+        topic: zigbee2mqtt/osram_switch_1/action
+        payload: "off"
+        id: darker
+    conditions:
+      - condition: state
+        entity_id: input_boolean.lotta_table_lamp_remote_enabled
+        state: "on"
+    actions:
+      - choose:
+          - conditions: "{{ trigger.id == 'toggle' }}"
+            sequence:
+              - action: light.toggle
+                target:
+                  entity_id: light.lotta_table_lamp
+          - conditions: "{{ trigger.id == 'brighter' }}"
+            sequence:
+              - action: script.light_brightness_step
+                data:
+                  entity_id: light.lotta_table_lamp
+                  step: 10
+          - conditions: "{{ trigger.id == 'darker' }}"
+            sequence:
+              - action: script.light_brightness_step
+                data:
+                  entity_id: light.lotta_table_lamp
+                  step: -10

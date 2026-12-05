@@ -1,0 +1,51 @@
+mqtt:
+  switch:
+    - name: Garden terrace light
+      default_entity_id: switch.garden_terrace_light
+      unique_id: ha_test_garden_terrace_light
+      command_topic: zigbee2mqtt/sonoff_minizb_2_wozi/set
+      state_topic: zigbee2mqtt/sonoff_minizb_2_wozi
+      value_template: "{{ value_json.state | default('OFF', true) }}"
+      payload_on: '{"state":"ON"}'
+      payload_off: '{"state":"OFF"}'
+      state_on: "ON"
+      state_off: "OFF"
+      availability:
+        - topic: zigbee2mqtt/bridge/state
+          value_template: "{{ value_json.state }}"
+        - topic: zigbee2mqtt/sonoff_minizb_2_wozi/availability
+          value_template: "{{ value_json.state }}"
+      availability_mode: all
+      payload_available: online
+      payload_not_available: offline
+      retain: false
+
+  light:
+    - name: Garden outdoor light
+      default_entity_id: light.garden_outdoor_light
+      unique_id: ha_test_garden_outdoor_light
+      command_topic: socket-swa11-1/cmnd/POWER
+      state_topic: socket-swa11-1/stat/POWER
+      availability_topic: socket-swa11-1/tele/LWT
+      payload_on: "ON"
+      payload_off: "OFF"
+      payload_available: Online
+      payload_not_available: Offline
+      retain: false
+
+    - name: Playhouse roof light
+      default_entity_id: light.playhouse_roof_light
+      unique_id: ha_test_playhouse_roof_light
+      command_topic: led-rgbw-1/cmnd/POWER
+      state_topic: led-rgbw-1/stat/POWER
+      payload_on: "ON"
+      payload_off: "OFF"
+      brightness_command_topic: led-rgbw-1/cmnd/Dimmer
+      brightness_state_topic: led-rgbw-1/tele/STATE
+      brightness_value_template: "{{ value_json.Dimmer | int(0) }}"
+      brightness_scale: 100
+      availability_topic: led-rgbw-1/tele/LWT
+      payload_available: Online
+      payload_not_available: Offline
+      on_command_type: first
+      retain: false

@@ -183,7 +183,7 @@ views:
               icon: mdi:minus
               tap_action:
                 action: perform-action
-                perform_action: script.light_brightness_step_sim
+                perform_action: script.light_brightness_step
                 data:
                   entity_id: light.kitchen_worktop_sim
                   step: -10
@@ -191,7 +191,7 @@ views:
               icon: mdi:plus
               tap_action:
                 action: perform-action
-                perform_action: script.light_brightness_step_sim
+                perform_action: script.light_brightness_step
                 data:
                   entity_id: light.kitchen_worktop_sim
                   step: 10
@@ -221,7 +221,7 @@ views:
               icon: mdi:minus
               tap_action:
                 action: perform-action
-                perform_action: script.light_brightness_step_sim
+                perform_action: script.light_brightness_step
                 data:
                   entity_id: light.kitchen_coffee_corner_sim
                   step: -10
@@ -229,7 +229,7 @@ views:
               icon: mdi:plus
               tap_action:
                 action: perform-action
-                perform_action: script.light_brightness_step_sim
+                perform_action: script.light_brightness_step
                 data:
                   entity_id: light.kitchen_coffee_corner_sim
                   step: 10
@@ -324,7 +324,7 @@ views:
               icon: mdi:minus
               tap_action:
                 action: perform-action
-                perform_action: script.light_brightness_step_sim
+                perform_action: script.light_brightness_step
                 data:
                   entity_id: light.living_room_demo_light_sim
                   step: -10
@@ -332,7 +332,7 @@ views:
               icon: mdi:plus
               tap_action:
                 action: perform-action
-                perform_action: script.light_brightness_step_sim
+                perform_action: script.light_brightness_step
                 data:
                   entity_id: light.living_room_demo_light_sim
                   step: 10
@@ -343,6 +343,38 @@ views:
           card_mod:
             style: "ha-card {\n  border: 0 !important;\n  box-shadow: none !important;\n  background: transparent !important;\n}\n"
           cards:
+        - type: custom:stack-in-card
+          mode: horizontal
+          card_mod:
+            style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; min-height: 42px; }'
+          cards:
+          - type: custom:mushroom-template-card
+            entity: light.lotta_table_lamp
+            primary: Tischlampe
+            secondary: '{{ "Aus" if is_state(entity, "off") else ((state_attr(entity, "brightness") | int(0) * 100 / 255) | round(0) ~ " %") }}'
+            icon: mdi:desk-lamp
+            icon_color: '{{ "var(--state-light-active-color)" if is_state(entity, "on") else "grey" }}'
+            tap_action: {action: toggle}
+            hold_action: {action: more-info}
+            card_mod:
+              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; min-width: 0; --card-primary-font-size: 12px; --card-secondary-font-size: 9px; } mushroom-state-item { min-height: 38px; }'
+          - type: custom:mushroom-chips-card
+            alignment: end
+            chips:
+            - type: template
+              icon: mdi:minus
+              tap_action:
+                action: perform-action
+                perform_action: script.light_brightness_step
+                data: {entity_id: light.lotta_table_lamp, step: -10}
+            - type: template
+              icon: mdi:plus
+              tap_action:
+                action: perform-action
+                perform_action: script.light_brightness_step
+                data: {entity_id: light.lotta_table_lamp, step: 10}
+            card_mod:
+              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 8px 0 0 !important; display: flex; align-items: center; justify-content: flex-end; width: 100%; height: 100%; --chip-height: 28px; --chip-icon-size: 14px; --chip-border-radius: 6px; --chip-spacing: 3px; }'
           - type: custom:mushroom-light-card
             entity: light.living_room_arc_lamp_sim
             name: Bogenlampe
@@ -801,7 +833,7 @@ views:
             style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; min-height: 42px; }'
           cards:
           - type: custom:mushroom-template-card
-            entity: light.lotta_main_sim
+            entity: light.lotta_ceiling_light
             primary: Licht
             secondary: '{{ ''Aus'' if is_state(entity, ''off'') else ((state_attr(entity, ''brightness'') | int(0) * 100 / 255) | round(0) ~ '' %'') }}'
             icon: mdi:led-strip-variant
@@ -819,17 +851,17 @@ views:
               icon: mdi:minus
               tap_action:
                 action: perform-action
-                perform_action: script.light_brightness_step_sim
+                perform_action: script.light_brightness_step
                 data:
-                  entity_id: light.lotta_main_sim
+                  entity_id: light.lotta_ceiling_light
                   step: -10
             - type: template
               icon: mdi:plus
               tap_action:
                 action: perform-action
-                perform_action: script.light_brightness_step_sim
+                perform_action: script.light_brightness_step
                 data:
-                  entity_id: light.lotta_main_sim
+                  entity_id: light.lotta_ceiling_light
                   step: 10
             card_mod:
               style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 8px 0 0 !important; display: flex; align-items: center; justify-content: flex-end; width: 100%; height: 100%; --chip-height: 28px; --chip-icon-size: 14px; --chip-border-radius: 6px; --chip-spacing: 3px; }'
@@ -926,7 +958,7 @@ views:
             style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; min-height: 42px; }'
           cards:
           - type: custom:mushroom-template-card
-            entity: light.lene_main_sim
+            entity: light.lene_ceiling_light
             primary: Licht
             secondary: '{{ ''Aus'' if is_state(entity, ''off'') else ((state_attr(entity, ''brightness'') | int(0) * 100 / 255) | round(0) ~ '' %'') }}'
             icon: mdi:led-strip-variant
@@ -944,17 +976,17 @@ views:
               icon: mdi:minus
               tap_action:
                 action: perform-action
-                perform_action: script.light_brightness_step_sim
+                perform_action: script.light_brightness_step
                 data:
-                  entity_id: light.lene_main_sim
+                  entity_id: light.lene_ceiling_light
                   step: -10
             - type: template
               icon: mdi:plus
               tap_action:
                 action: perform-action
-                perform_action: script.light_brightness_step_sim
+                perform_action: script.light_brightness_step
                 data:
-                  entity_id: light.lene_main_sim
+                  entity_id: light.lene_ceiling_light
                   step: 10
             card_mod:
               style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 8px 0 0 !important; display: flex; align-items: center; justify-content: flex-end; width: 100%; height: 100%; --chip-height: 28px; --chip-icon-size: 14px; --chip-border-radius: 6px; --chip-spacing: 3px; }'
@@ -1058,7 +1090,7 @@ views:
           card_mod:
             style: 'ha-card { border: 0 !important; border-bottom: 1px solid var(--divider-color) !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; --card-primary-font-size: 12px; --card-primary-line-height: 17px; } mushroom-state-item { min-height: 32px; padding: 2px 8px !important; }'
         - type: custom:mushroom-light-card
-          entity: light.garden_terrace_sim
+          entity: switch.garden_terrace_light
           name: Terrassenlicht
           icon: mdi:string-lights
           tap_action:
@@ -1068,7 +1100,7 @@ views:
           card_mod:
             style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; }'
         - type: custom:mushroom-light-card
-          entity: light.garden_outdoor_sim
+          entity: light.garden_outdoor_light
           name: Außenbeleuchtung
           icon: mdi:outdoor-lamp
           tap_action:
@@ -1095,7 +1127,7 @@ views:
             style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; min-height: 42px; }'
           cards:
           - type: custom:mushroom-template-card
-            entity: light.playhouse_roof_sim
+            entity: light.playhouse_roof_light
             primary: Dachbeleuchtung
             secondary: '{{ ''Aus'' if is_state(entity, ''off'') else ((state_attr(entity, ''brightness'') | int(0) * 100 / 255) | round(0) ~ '' %'') }}'
             icon: mdi:led-strip-variant
@@ -1113,30 +1145,20 @@ views:
               icon: mdi:minus
               tap_action:
                 action: perform-action
-                perform_action: script.light_brightness_step_sim
+                perform_action: script.light_brightness_step
                 data:
-                  entity_id: light.playhouse_roof_sim
+                  entity_id: light.playhouse_roof_light
                   step: -10
             - type: template
               icon: mdi:plus
               tap_action:
                 action: perform-action
-                perform_action: script.light_brightness_step_sim
+                perform_action: script.light_brightness_step
                 data:
-                  entity_id: light.playhouse_roof_sim
+                  entity_id: light.playhouse_roof_light
                   step: 10
             card_mod:
               style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 8px 0 0 !important; display: flex; align-items: center; justify-content: flex-end; width: 100%; height: 100%; --chip-height: 28px; --chip-icon-size: 14px; --chip-border-radius: 6px; --chip-spacing: 3px; }'
-        - type: custom:mushroom-light-card
-          entity: light.playhouse_star_sim
-          name: Stern
-          icon: mdi:star-outline
-          tap_action:
-            action: toggle
-          hold_action:
-            action: more-info
-          card_mod:
-            style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; }'
 - title: MQTT
   path: mqtt_readonly
   type: sections
