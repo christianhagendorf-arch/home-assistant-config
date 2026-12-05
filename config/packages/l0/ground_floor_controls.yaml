@@ -13,7 +13,7 @@ mqtt:
       unique_id: ha_test_kitchen_worktop_light
       command_topic: zigbee2mqtt/ikea_kueche_licht_1/set
       state_topic: zigbee2mqtt/ikea_kueche_licht_1
-      value_template: "{{ value_json.state }}"
+      state_value_template: "{{ value_json.state }}"
       brightness_command_topic: zigbee2mqtt/ikea_kueche_licht_1/set
       brightness_command_template: '{"brightness":{{ value }}}'
       brightness_state_topic: zigbee2mqtt/ikea_kueche_licht_1
@@ -29,7 +29,7 @@ mqtt:
       unique_id: ha_test_kitchen_coffee_corner_light
       command_topic: zigbee2mqtt/ikea_kueche_licht_2/set
       state_topic: zigbee2mqtt/ikea_kueche_licht_2
-      value_template: "{{ value_json.state }}"
+      state_value_template: "{{ value_json.state }}"
       brightness_command_topic: zigbee2mqtt/ikea_kueche_licht_2/set
       brightness_command_template: '{"brightness":{{ value }}}'
       brightness_state_topic: zigbee2mqtt/ikea_kueche_licht_2
@@ -77,7 +77,7 @@ mqtt:
       default_entity_id: binary_sensor.kitchen_wall_switch_input
       unique_id: ha_test_kitchen_wall_switch_input
       state_topic: zigbee2mqtt/sonoff_zbminir2_eg1
-      value_template: "{{ value_json.state }}"
+      state_value_template: "{{ value_json.state }}"
       payload_on: "ON"
       payload_off: "OFF"
 
