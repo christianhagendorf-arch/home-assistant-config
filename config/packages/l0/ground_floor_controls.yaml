@@ -1,0 +1,143 @@
+input_boolean:
+  kitchen_wall_switch_enabled:
+    name: Kitchen wall switch cutover
+    initial: false
+  living_room_tv_board_button_enabled:
+    name: Living room TV board button cutover
+    initial: false
+
+mqtt:
+  light:
+    - name: Kitchen worktop light
+      default_entity_id: light.kitchen_worktop_light
+      unique_id: ha_test_kitchen_worktop_light
+      command_topic: zigbee2mqtt/ikea_kueche_licht_1/set
+      state_topic: zigbee2mqtt/ikea_kueche_licht_1
+      value_template: "{{ value_json.state }}"
+      brightness_command_topic: zigbee2mqtt/ikea_kueche_licht_1/set
+      brightness_command_template: '{"brightness":{{ value }}}'
+      brightness_state_topic: zigbee2mqtt/ikea_kueche_licht_1
+      brightness_value_template: "{{ value_json.brightness | int(0) }}"
+      availability_topic: zigbee2mqtt/ikea_kueche_licht_1/availability
+      payload_available: online
+      payload_not_available: offline
+      payload_on: '{"state":"ON"}'
+      payload_off: '{"state":"OFF"}'
+      retain: false
+    - name: Kitchen coffee corner light
+      default_entity_id: light.kitchen_coffee_corner_light
+      unique_id: ha_test_kitchen_coffee_corner_light
+      command_topic: zigbee2mqtt/ikea_kueche_licht_2/set
+      state_topic: zigbee2mqtt/ikea_kueche_licht_2
+      value_template: "{{ value_json.state }}"
+      brightness_command_topic: zigbee2mqtt/ikea_kueche_licht_2/set
+      brightness_command_template: '{"brightness":{{ value }}}'
+      brightness_state_topic: zigbee2mqtt/ikea_kueche_licht_2
+      brightness_value_template: "{{ value_json.brightness | int(0) }}"
+      availability_topic: zigbee2mqtt/ikea_kueche_licht_2/availability
+      payload_available: online
+      payload_not_available: offline
+      payload_on: '{"state":"ON"}'
+      payload_off: '{"state":"OFF"}'
+      retain: false
+    - name: Kitchen window decoration
+      default_entity_id: light.kitchen_window_decoration
+      unique_id: ha_test_kitchen_window_decoration
+      command_topic: socket-swa11-2/cmnd/POWER
+      state_topic: socket-swa11-2/stat/POWER
+      availability_topic: socket-swa11-2/tele/LWT
+      payload_on: "ON"
+      payload_off: "OFF"
+      payload_available: Online
+      payload_not_available: Offline
+      retain: false
+  switch:
+    - name: Living room TV board
+      default_entity_id: switch.living_room_tv_board
+      unique_id: ha_test_living_room_tv_board
+      command_topic: gosund-6/cmnd/POWER
+      state_topic: gosund-6/stat/POWER
+      availability_topic: gosund-6/tele/LWT
+      payload_on: "ON"
+      payload_off: "OFF"
+      payload_available: Online
+      payload_not_available: Offline
+      retain: false
+  sensor:
+    - name: Living room TV board power
+      default_entity_id: sensor.living_room_tv_board_power
+      unique_id: ha_test_living_room_tv_board_power
+      state_topic: gosund-6/tele/SENSOR
+      value_template: "{{ value_json.ENERGY.Power | float(none) }}"
+      device_class: power
+      state_class: measurement
+      unit_of_measurement: W
+  binary_sensor:
+    - name: Kitchen wall switch input
+      default_entity_id: binary_sensor.kitchen_wall_switch_input
+      unique_id: ha_test_kitchen_wall_switch_input
+      state_topic: zigbee2mqtt/sonoff_zbminir2_eg1
+      value_template: "{{ value_json.state }}"
+      payload_on: "ON"
+      payload_off: "OFF"
+
+template:
+  - sensor:
+      - name: Living room arc lamp intensity
+        unique_id: ha_test_living_room_arc_lamp_intensity
+        state: >-
+          {% if is_state('switch.shelly1pm_living_room', 'off') %}Aus
+          {% set p = states('sensor.shelly1pm_living_room_power') | float(-1) %}
+          {% elif p < 0 %}Unbekannt{% elif p < 4.0 %}Niedrig{% elif 4.5 < p < 6.5 %}Mittel{% elif p > 7.0 %}Hoch{% else %}Unbekannt{% endif %}
+
+script:
+  living_room_arc_lamp_cycle_intensity:
+    alias: Living room arc lamp cycle intensity
+    mode: single
+    sequence:
+      - action: switch.turn_off
+        target: {entity_id: switch.shelly1pm_living_room}
+      - delay: {milliseconds: 200}
+      - action: switch.turn_on
+        target: {entity_id: switch.shelly1pm_living_room}
+      - delay: "00:00:08"
+
+automation:
+  - id: kitchen_wall_switch_toggle_both_lights
+    alias: Kitchen wall switch toggle both lights
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.kitchen_wall_switch_input
+    conditions:
+      - condition: state
+        entity_id: input_boolean.kitchen_wall_switch_enabled
+        state: "on"
+    actions:
+      - action: light.toggle
+        target: {entity_id: [light.kitchen_worktop_light, light.kitchen_coffee_corner_light]}
+  - id: living_room_tv_board_auto_off
+    alias: Living room TV board auto off
+    triggers:
+      - trigger: numeric_state
+        entity_id: sensor.living_room_tv_board_power
+        below: 5
+        for: "00:05:00"
+    actions:
+      - action: switch.turn_off
+        target: {entity_id: switch.living_room_tv_board}
+  - id: living_room_tv_board_button_on
+    alias: Living room TV board button on
+    triggers:
+      - trigger: mqtt
+        topic: zigbee2mqtt/ikea_switch_1/action
+        payload: "on"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.living_room_tv_board_button_enabled
+        state: "on"
+      - condition: state
+        entity_id: switch.living_room_tv_board
+        state: "off"
+    actions:
+      - action: switch.turn_on
+        target: {entity_id: switch.living_room_tv_board}
