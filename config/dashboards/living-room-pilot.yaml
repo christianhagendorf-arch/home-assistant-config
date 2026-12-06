@@ -54,7 +54,7 @@ views:
           card_mod:
             style: 'ha-card { border: 0 !important; border-bottom: 1px solid var(--divider-color) !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; --card-primary-font-size: 12px; --card-primary-line-height: 17px; } mushroom-state-item { min-height: 28px; padding: 3px 10px 1px !important; }'
         - type: custom:mushroom-light-card
-          entity: light.utility_room_ceiling_sim
+          entity: light.utility_room_ceiling_light
           name: Licht
           icon: mdi:lightbulb-outline
           tap_action:
@@ -76,7 +76,7 @@ views:
           card_mod:
             style: 'ha-card { border: 0 !important; border-bottom: 1px solid var(--divider-color) !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; --card-primary-font-size: 12px; --card-primary-line-height: 17px; } mushroom-state-item { min-height: 28px; padding: 3px 10px 1px !important; }'
         - type: custom:mushroom-light-card
-          entity: light.guest_bathroom_ceiling_sim
+          entity: light.guest_bathroom_ceiling_light
           name: Licht
           icon: mdi:lightbulb-outline
           tap_action:
@@ -1303,6 +1303,15 @@ views:
               action: toggle
             card_mod:
               style: 'ha-card { border: 1px solid rgba(var(--rgb-primary-text-color), 0.17) !important; border-radius: 6px !important; box-shadow: none !important; background: transparent !important; }'
+          - type: template
+            entity: input_boolean.utility_room_motion_auto_off_enabled
+            content: HWR Auto
+            icon: mdi:toggle-switch-variant
+            icon_color: '{{ "green" if is_state("input_boolean.utility_room_motion_auto_off_enabled", "on") else "grey" }}'
+            tap_action:
+              action: toggle
+            card_mod:
+              style: 'ha-card { border: 1px solid rgba(var(--rgb-primary-text-color), 0.17) !important; border-radius: 6px !important; box-shadow: none !important; background: transparent !important; }'
           card_mod:
             style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 6px 8px 2px !important; --chip-height: 28px; --chip-border-radius: 6px; --chip-spacing: 4px; }'
         - type: custom:mushroom-chips-card
@@ -1340,6 +1349,15 @@ views:
             content: TV-Board
             icon: mdi:toggle-switch-variant
             icon_color: '{{ "green" if is_state("input_boolean.living_room_tv_board_button_enabled", "on") else "grey" }}'
+            tap_action:
+              action: toggle
+            card_mod:
+              style: 'ha-card { border: 1px solid rgba(var(--rgb-primary-text-color), 0.17) !important; border-radius: 6px !important; box-shadow: none !important; background: transparent !important; }'
+          - type: template
+            entity: input_boolean.guest_bathroom_motion_auto_off_enabled
+            content: Gästebad Auto
+            icon: mdi:toggle-switch-variant
+            icon_color: '{{ "green" if is_state("input_boolean.guest_bathroom_motion_auto_off_enabled", "on") else "grey" }}'
             tap_action:
               action: toggle
             card_mod:

@@ -5,6 +5,12 @@ input_boolean:
   living_room_tv_board_button_enabled:
     name: Living room TV board button cutover
     initial: false
+  utility_room_motion_auto_off_enabled:
+    name: Utility room motion auto-off cutover
+    initial: false
+  guest_bathroom_motion_auto_off_enabled:
+    name: Guest bathroom motion auto-off cutover
+    initial: false
 mqtt:
   light:
   - name: Kitchen worktop light
@@ -12,39 +18,55 @@ mqtt:
     unique_id: ha_test_kitchen_worktop_light
     command_topic: zigbee2mqtt/ikea_kueche_licht_1/set
     state_topic: zigbee2mqtt/ikea_kueche_licht_1
-    state_value_template: '{{ value_json.state }}'
-    brightness_command_topic: zigbee2mqtt/ikea_kueche_licht_1/set
-    brightness_command_template: '{"brightness":{{ value }}}'
-    brightness_state_topic: zigbee2mqtt/ikea_kueche_licht_1
-    brightness_value_template: '{{ value_json.brightness | int(0) }}'
     availability_topic: zigbee2mqtt/ikea_kueche_licht_1/availability
     payload_available: online
     payload_not_available: offline
-    payload_on: '{"state":"ON"}'
-    payload_off: '{"state":"OFF"}'
     retain: false
+    schema: json
+    brightness: true
+    supported_color_modes:
+    - brightness
   - name: Kitchen coffee corner light
     default_entity_id: light.kitchen_coffee_corner_light
     unique_id: ha_test_kitchen_coffee_corner_light
     command_topic: zigbee2mqtt/ikea_kueche_licht_2/set
     state_topic: zigbee2mqtt/ikea_kueche_licht_2
-    state_value_template: '{{ value_json.state }}'
-    brightness_command_topic: zigbee2mqtt/ikea_kueche_licht_2/set
-    brightness_command_template: '{"brightness":{{ value }}}'
-    brightness_state_topic: zigbee2mqtt/ikea_kueche_licht_2
-    brightness_value_template: '{{ value_json.brightness | int(0) }}'
     availability_topic: zigbee2mqtt/ikea_kueche_licht_2/availability
     payload_available: online
     payload_not_available: offline
-    payload_on: '{"state":"ON"}'
-    payload_off: '{"state":"OFF"}'
     retain: false
+    schema: json
+    brightness: true
+    supported_color_modes:
+    - brightness
   - name: Kitchen window decoration
     default_entity_id: light.kitchen_window_decoration
     unique_id: ha_test_kitchen_window_decoration
-    command_topic: socket-swa11-2/cmnd/POWER
-    state_topic: socket-swa11-2/stat/POWER
-    availability_topic: socket-swa11-2/tele/LWT
+    command_topic: maxcio-1/cmnd/POWER1
+    state_topic: maxcio-1/stat/POWER1
+    availability_topic: maxcio-1/tele/LWT
+    payload_on: 'ON'
+    payload_off: 'OFF'
+    payload_available: Online
+    payload_not_available: Offline
+    retain: false
+  - name: Utility room ceiling light
+    default_entity_id: light.utility_room_ceiling_light
+    unique_id: ha_test_utility_room_ceiling_light
+    command_topic: sonoff-14/cmnd/POWER
+    state_topic: sonoff-14/stat/POWER
+    availability_topic: sonoff-14/tele/LWT
+    payload_on: 'ON'
+    payload_off: 'OFF'
+    payload_available: Online
+    payload_not_available: Offline
+    retain: false
+  - name: Guest bathroom ceiling light
+    default_entity_id: light.guest_bathroom_ceiling_light
+    unique_id: ha_test_guest_bathroom_ceiling_light
+    command_topic: sonoff-15/cmnd/POWER
+    state_topic: sonoff-15/stat/POWER
+    availability_topic: sonoff-15/tele/LWT
     payload_on: 'ON'
     payload_off: 'OFF'
     payload_available: Online
@@ -79,6 +101,28 @@ mqtt:
     payload_on: 'ON'
     payload_off: 'OFF'
     value_template: '{{ value_json.state }}'
+  - name: Utility room motion
+    default_entity_id: binary_sensor.utility_room_motion
+    unique_id: ha_test_utility_room_motion
+    state_topic: zigbee2mqtt/motion_hwr
+    value_template: '{{ value_json.occupancy }}'
+    payload_on: true
+    payload_off: false
+    availability_topic: zigbee2mqtt/motion_hwr/availability
+    payload_available: online
+    payload_not_available: offline
+    device_class: motion
+  - name: Guest bathroom motion
+    default_entity_id: binary_sensor.guest_bathroom_motion
+    unique_id: ha_test_guest_bathroom_motion
+    state_topic: zigbee2mqtt/motion_gaestebad
+    value_template: '{{ value_json.occupancy }}'
+    payload_on: true
+    payload_off: false
+    availability_topic: zigbee2mqtt/motion_gaestebad/availability
+    payload_available: online
+    payload_not_available: offline
+    device_class: motion
 template:
 - sensor:
   - name: Living room arc lamp intensity
@@ -195,3 +239,36 @@ automation:
   - action: switch.turn_on
     target:
       entity_id: switch.living_room_tv_board
+- id: utility_room_motion_auto_off
+  alias: Utility room motion auto off
+  mode: restart
+  triggers:
+  - trigger: state
+    entity_id: binary_sensor.utility_room_motion
+    from: 'on'
+    to: 'off'
+  conditions:
+  - condition: state
+    entity_id: input_boolean.utility_room_motion_auto_off_enabled
+    state: 'on'
+  actions:
+  - action: light.turn_off
+    target:
+      entity_id: light.utility_room_ceiling_light
+- id: guest_bathroom_motion_auto_off
+  alias: Guest bathroom motion auto off
+  mode: restart
+  triggers:
+  - trigger: state
+    entity_id: binary_sensor.guest_bathroom_motion
+    from: 'on'
+    to: 'off'
+    for: 00:07:00
+  conditions:
+  - condition: state
+    entity_id: input_boolean.guest_bathroom_motion_auto_off_enabled
+    state: 'on'
+  actions:
+  - action: light.turn_off
+    target:
+      entity_id: light.guest_bathroom_ceiling_light
