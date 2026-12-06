@@ -60,3 +60,10 @@ Required action list before final production handover:
 - enable dryer auto-off only after power-curve and anti-crease acceptance
 - add the desired Shelly Dimmer output level to the future Lotta detail/technical page
 - permanently repair IKEA per-device availability
+
+## Patch 0057 entity cleanup
+- Lotta window heating now uses `light.shellydimmer2_lotta_window_heating`.
+- The obsolete Lotta window-heating simulation entities are removed.
+- The Living Room arc lamp is intentionally reduced to on/off; intensity scripts, sensor, and controls are removed.
+- The DG hall shoe-cabinet function and its active MQTT light entity are retired because the physical function is being removed.
+- Floor-header counts are removed and washing-machine/dryer icons reflect their process state.

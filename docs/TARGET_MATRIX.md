@@ -34,7 +34,6 @@ This is the Phase-2 control document for the transition from the current product
 | Gästezimmer | Tischlampe | `light.guest_room_table_lamp` | Accepted on target | Cutover-window | Yes | Freeze production remote logic, then enable/validate target remote |
 | Gästezimmer | Temperature/humidity | `sensor.guest_room_*_mqtt` | Accepted on target | Pre-cutover | Yes | Availability/restart regression only |
 | Gästezimmer | Radiator telemetry | `sensor.guest_room_heating_*_mqtt` | Read-only on target | Cutover-window | Yes | Writable TRV ownership belongs to heating phase |
-| DG Flur | Schuhschrank | `light.l2_hall_shoe_cabinet` | Accepted on target | Pre-cutover | Yes | Confirm restart and state recovery with outlet powered |
 | DG Flur | Temperature/humidity | `sensor.l2_hall_*_mqtt` | Accepted on target | Pre-cutover | Yes | Availability/restart regression only |
 | Lotta | Temperature/humidity | `sensor.lotta_*_mqtt` | Accepted on target | Pre-cutover | Yes | Availability/restart regression only |
 | Lotta | Radiator telemetry | `sensor.lotta_heating_*_mqtt` | Read-only on target | Cutover-window | Yes | Writable TRV ownership belongs to heating phase |
@@ -66,7 +65,7 @@ This is the Phase-2 control document for the transition from the current product
 | Lotta | Main light | production `light.led_rgbw_2`; physical input `sonoff_zbminir2_dg1` | `light.lotta_main_sim` | Pre-cutover | Yes | UI setup on target, exact entity ID, attended physical-control cutover |
 | Lotta | Table lamp | production `light.bulb_1`; remote `osram_switch_1` | absent from normal target HMI | Pre-cutover | Yes | Tuya Local UI setup, entity ID, remote action cutover |
 | Lotta | Aquarium | production actuator/safety role unresolved | `light.lotta_aquarium_sim` | Mapping required | Yes until classified | Confirm light-only versus life-support function; document fail-safe |
-| Lotta | Window heating | physical actuator and safety logic unresolved | `climate.lotta_window_heating_sim` | Mapping required | Yes until classified | Identify actuator, sensor authority, limits, failure state, production automation |
+| Lotta | Window heating | physical actuator and safety logic unresolved | `climate.lotta_window_heating` | Mapping required | Yes until classified | Identify actuator, sensor authority, limits, failure state, production automation |
 | Lene | Main light | production `light.led_rgbw_3`; physical input `sonoff-9` | `light.lene_main_sim` | Pre-cutover | Yes | UI setup on target, exact entity ID, attended physical-control cutover |
 | Garten | Terrassenlicht | production mapping required | `light.garden_terrace_sim` | Pre-cutover | Yes if daily use | Device/entity/local control and state recovery |
 | Garten | Außenbeleuchtung | production mapping required | `light.garden_outdoor_sim` | Pre-cutover | Yes if daily use | Device/entity/local control and state recovery |

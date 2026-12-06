@@ -1,48 +1,34 @@
 mqtt:
-  light:
-    - name: L2 hall shoe cabinet
-      default_entity_id: light.l2_hall_shoe_cabinet
-      unique_id: ha_test_l2_hall_shoe_cabinet
-      command_topic: socket-swa11-8/cmnd/POWER
-      state_topic: socket-swa11-8/stat/POWER
-      availability_topic: socket-swa11-8/tele/LWT
-      payload_on: "ON"
-      payload_off: "OFF"
-      payload_available: Online
-      payload_not_available: Offline
-      retain: false
-
   sensor:
-    - name: L2 hall temperature MQTT
-      default_entity_id: sensor.l2_hall_temperature_mqtt
-      unique_id: ha_test_l2_hall_temperature_mqtt
-      state_topic: zigbee2mqtt/temp_dg
-      value_template: "{{ value_json.temperature | float(none) }}"
-      availability:
-        - topic: zigbee2mqtt/bridge/state
-          value_template: "{{ value_json.state }}"
-        - topic: zigbee2mqtt/temp_dg/availability
-          value_template: "{{ value_json.state }}"
-      availability_mode: all
-      payload_available: online
-      payload_not_available: offline
-      device_class: temperature
-      state_class: measurement
-      unit_of_measurement: "°C"
-
-    - name: L2 hall humidity MQTT
-      default_entity_id: sensor.l2_hall_humidity_mqtt
-      unique_id: ha_test_l2_hall_humidity_mqtt
-      state_topic: zigbee2mqtt/temp_dg
-      value_template: "{{ value_json.humidity | float(none) | round(0) }}"
-      availability:
-        - topic: zigbee2mqtt/bridge/state
-          value_template: "{{ value_json.state }}"
-        - topic: zigbee2mqtt/temp_dg/availability
-          value_template: "{{ value_json.state }}"
-      availability_mode: all
-      payload_available: online
-      payload_not_available: offline
-      device_class: humidity
-      state_class: measurement
-      unit_of_measurement: "%"
+  - name: L2 hall temperature MQTT
+    default_entity_id: sensor.l2_hall_temperature_mqtt
+    unique_id: ha_test_l2_hall_temperature_mqtt
+    state_topic: zigbee2mqtt/temp_dg
+    value_template: '{{ value_json.temperature | float(none) }}'
+    availability:
+    - topic: zigbee2mqtt/bridge/state
+      value_template: '{{ value_json.state }}'
+    - topic: zigbee2mqtt/temp_dg/availability
+      value_template: '{{ value_json.state }}'
+    availability_mode: all
+    payload_available: online
+    payload_not_available: offline
+    device_class: temperature
+    state_class: measurement
+    unit_of_measurement: °C
+  - name: L2 hall humidity MQTT
+    default_entity_id: sensor.l2_hall_humidity_mqtt
+    unique_id: ha_test_l2_hall_humidity_mqtt
+    state_topic: zigbee2mqtt/temp_dg
+    value_template: '{{ value_json.humidity | float(none) | round(0) }}'
+    availability:
+    - topic: zigbee2mqtt/bridge/state
+      value_template: '{{ value_json.state }}'
+    - topic: zigbee2mqtt/temp_dg/availability
+      value_template: '{{ value_json.state }}'
+    availability_mode: all
+    payload_available: online
+    payload_not_available: offline
+    device_class: humidity
+    state_class: measurement
+    unit_of_measurement: '%'
