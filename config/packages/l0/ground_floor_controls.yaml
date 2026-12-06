@@ -16,29 +16,29 @@ mqtt:
   - name: Kitchen worktop light
     default_entity_id: light.kitchen_worktop_light
     unique_id: ha_test_kitchen_worktop_light
+    schema: template
     command_topic: zigbee2mqtt/ikea_kueche_licht_1/set
     state_topic: zigbee2mqtt/ikea_kueche_licht_1
+    command_on_template: '{"state":"ON"{% if brightness is defined %},"brightness":{{ brightness }}{% endif %}}'
+    command_off_template: '{"state":"OFF"}'
+    state_template: '{{ value_json.state }}'
+    brightness_template: '{{ value_json.brightness | int(0) }}'
     availability_topic: zigbee2mqtt/ikea_kueche_licht_1/availability
     payload_available: online
     payload_not_available: offline
-    retain: false
-    schema: json
-    brightness: true
-    supported_color_modes:
-    - brightness
   - name: Kitchen coffee corner light
     default_entity_id: light.kitchen_coffee_corner_light
     unique_id: ha_test_kitchen_coffee_corner_light
+    schema: template
     command_topic: zigbee2mqtt/ikea_kueche_licht_2/set
     state_topic: zigbee2mqtt/ikea_kueche_licht_2
+    command_on_template: '{"state":"ON"{% if brightness is defined %},"brightness":{{ brightness }}{% endif %}}'
+    command_off_template: '{"state":"OFF"}'
+    state_template: '{{ value_json.state }}'
+    brightness_template: '{{ value_json.brightness | int(0) }}'
     availability_topic: zigbee2mqtt/ikea_kueche_licht_2/availability
     payload_available: online
     payload_not_available: offline
-    retain: false
-    schema: json
-    brightness: true
-    supported_color_modes:
-    - brightness
   - name: Kitchen window decoration
     default_entity_id: light.kitchen_window_decoration
     unique_id: ha_test_kitchen_window_decoration
@@ -67,6 +67,17 @@ mqtt:
     command_topic: sonoff-15/cmnd/POWER
     state_topic: sonoff-15/stat/POWER
     availability_topic: sonoff-15/tele/LWT
+    payload_on: 'ON'
+    payload_off: 'OFF'
+    payload_available: Online
+    payload_not_available: Offline
+    retain: false
+  - name: Entrance outside light
+    default_entity_id: light.entrance_outside_light
+    unique_id: ha_test_entrance_outside_light
+    command_topic: sonoff-2/cmnd/POWER
+    state_topic: sonoff-2/stat/POWER
+    availability_topic: sonoff-2/tele/LWT
     payload_on: 'ON'
     payload_off: 'OFF'
     payload_available: Online

@@ -32,7 +32,7 @@ views:
           card_mod:
             style: 'ha-card { border: 0 !important; border-bottom: 1px solid var(--divider-color) !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; --card-primary-font-size: 12px; --card-primary-line-height: 17px; } mushroom-state-item { min-height: 28px; padding: 3px 10px 1px !important; }'
         - type: custom:mushroom-light-card
-          entity: light.entrance_outside_sim
+          entity: light.entrance_outside_light
           name: Außenbeleuchtung
           icon: mdi:outdoor-lamp
           tap_action:
@@ -171,7 +171,10 @@ views:
             icon: mdi:countertop-outline
             icon_color: '{{ ''var(--state-light-active-color)'' if is_state(entity, ''on'') else ''grey'' }}'
             tap_action:
-              action: toggle
+              action: perform-action
+              perform_action: light.toggle
+              target:
+                entity_id: light.kitchen_worktop_light
             hold_action:
               action: more-info
             card_mod:
@@ -209,7 +212,10 @@ views:
             icon: mdi:coffee-outline
             icon_color: '{{ ''var(--state-light-active-color)'' if is_state(entity, ''on'') else ''grey'' }}'
             tap_action:
-              action: toggle
+              action: perform-action
+              perform_action: light.toggle
+              target:
+                entity_id: light.kitchen_coffee_corner_light
             hold_action:
               action: more-info
             card_mod:
