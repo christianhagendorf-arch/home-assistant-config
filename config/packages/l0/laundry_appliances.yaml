@@ -1,12 +1,32 @@
 input_select:
   washing_machine_status:
     name: Washing machine status
-    options: [Idle, Running, Finishing, Clean]
+    options:
+    - Idle
+    - Running
+    - Finishing
+    - Clean
     initial: Idle
   dryer_status:
     name: Dryer status
-    options: [Idle, Running, Finishing, Clean]
+    options:
+    - Idle
+    - Running
+    - Finishing
+    - Clean
     initial: Idle
+  washing_machine_notification_mode:
+    name: Washing machine notification mode
+    options:
+    - 'On'
+    - Mute once
+    - Always off
+  dryer_notification_mode:
+    name: Dryer notification mode
+    options:
+    - 'On'
+    - Mute once
+    - Always off
 input_boolean:
   washing_machine_monitoring_enabled:
     name: Washing machine monitoring cutover
@@ -19,91 +39,272 @@ input_boolean:
     initial: false
 mqtt:
   switch:
-    - name: Washing machine power
-      default_entity_id: switch.washing_machine_power
-      unique_id: ha_test_washing_machine_power
-      command_topic: gosund-2/cmnd/POWER
-      state_topic: gosund-2/stat/POWER
-      availability_topic: gosund-2/tele/LWT
-      payload_on: "ON"
-      payload_off: "OFF"
-      payload_available: Online
-      payload_not_available: Offline
-      retain: false
-    - name: Dryer power
-      default_entity_id: switch.dryer_power
-      unique_id: ha_test_dryer_power
-      command_topic: gosund-3/cmnd/POWER
-      state_topic: gosund-3/stat/POWER
-      availability_topic: gosund-3/tele/LWT
-      payload_on: "ON"
-      payload_off: "OFF"
-      payload_available: Online
-      payload_not_available: Offline
-      retain: false
+  - name: Washing machine power
+    default_entity_id: switch.washing_machine_power
+    unique_id: ha_test_washing_machine_power
+    command_topic: gosund-2/cmnd/POWER
+    state_topic: gosund-2/stat/POWER
+    availability_topic: gosund-2/tele/LWT
+    payload_on: 'ON'
+    payload_off: 'OFF'
+    payload_available: Online
+    payload_not_available: Offline
+    retain: false
+  - name: Dryer power
+    default_entity_id: switch.dryer_power
+    unique_id: ha_test_dryer_power
+    command_topic: gosund-3/cmnd/POWER
+    state_topic: gosund-3/stat/POWER
+    availability_topic: gosund-3/tele/LWT
+    payload_on: 'ON'
+    payload_off: 'OFF'
+    payload_available: Online
+    payload_not_available: Offline
+    retain: false
   sensor:
-    - name: Washing machine power
-      default_entity_id: sensor.washing_machine_power
-      unique_id: ha_test_washing_machine_power
-      state_topic: gosund-2/tele/SENSOR
-      value_template: "{{ value_json.ENERGY.Power | float(none) }}"
-      device_class: power
-      state_class: measurement
-      unit_of_measurement: W
-    - name: Dryer power
-      default_entity_id: sensor.dryer_power
-      unique_id: ha_test_dryer_power
-      state_topic: gosund-3/tele/SENSOR
-      value_template: "{{ value_json.ENERGY.Power | float(none) }}"
-      device_class: power
-      state_class: measurement
-      unit_of_measurement: W
+  - name: Washing machine power
+    default_entity_id: sensor.washing_machine_power
+    unique_id: ha_test_washing_machine_power
+    state_topic: gosund-2/tele/SENSOR
+    value_template: '{{ value_json.ENERGY.Power | float(none) }}'
+    device_class: power
+    state_class: measurement
+    unit_of_measurement: W
+  - name: Dryer power
+    default_entity_id: sensor.dryer_power
+    unique_id: ha_test_dryer_power
+    state_topic: gosund-3/tele/SENSOR
+    value_template: '{{ value_json.ENERGY.Power | float(none) }}'
+    device_class: power
+    state_class: measurement
+    unit_of_measurement: W
 automation:
-  - id: washing_machine_running
-    alias: Washing machine running
-    triggers: [{trigger: numeric_state, entity_id: sensor.washing_machine_power, above: 40}]
-    conditions: [{condition: state, entity_id: input_boolean.washing_machine_monitoring_enabled, state: "on"}]
-    actions: [{action: input_select.select_option, target: {entity_id: input_select.washing_machine_status}, data: {option: Running}}]
-  - id: washing_machine_finishing
-    alias: Washing machine finishing
-    triggers: [{trigger: numeric_state, entity_id: sensor.washing_machine_power, below: 6, for: "00:00:05"}]
-    conditions: [{condition: state, entity_id: input_boolean.washing_machine_monitoring_enabled, state: "on"}, {condition: state, entity_id: input_select.washing_machine_status, state: Running}]
-    actions: [{action: input_select.select_option, target: {entity_id: input_select.washing_machine_status}, data: {option: Finishing}}]
-  - id: washing_machine_clean
-    alias: Washing machine clean
-    triggers: [{trigger: state, entity_id: input_select.washing_machine_status, to: Finishing, for: "00:01:00"}]
-    actions:
+- id: washing_machine_running
+  alias: Washing machine running
+  triggers:
+  - trigger: numeric_state
+    entity_id: sensor.washing_machine_power
+    above: 40
+  conditions:
+  - condition: state
+    entity_id: input_boolean.washing_machine_monitoring_enabled
+    state: 'on'
+  actions:
+  - action: input_select.select_option
+    target:
+      entity_id: input_select.washing_machine_status
+    data:
+      option: Running
+  - if:
+    - condition: state
+      entity_id: input_select.washing_machine_notification_mode
+      state: Mute once
+    then:
+    - action: input_select.select_option
+      target:
+        entity_id: input_select.washing_machine_notification_mode
+      data:
+        option: 'On'
+- id: washing_machine_finishing
+  alias: Washing machine finishing
+  triggers:
+  - trigger: numeric_state
+    entity_id: sensor.washing_machine_power
+    below: 6
+    for: 00:00:05
+  conditions:
+  - condition: state
+    entity_id: input_boolean.washing_machine_monitoring_enabled
+    state: 'on'
+  - condition: state
+    entity_id: input_select.washing_machine_status
+    state: Running
+  actions:
+  - action: input_select.select_option
+    target:
+      entity_id: input_select.washing_machine_status
+    data:
+      option: Finishing
+- id: washing_machine_clean
+  alias: Washing machine clean
+  triggers:
+  - trigger: state
+    entity_id: input_select.washing_machine_status
+    to: Finishing
+    for: 00:01:00
+  actions:
+  - action: input_select.select_option
+    target:
+      entity_id: input_select.washing_machine_status
+    data:
+      option: Clean
+  - delay: 00:00:30
+  - if:
+    - condition: state
+      entity_id: input_select.washing_machine_notification_mode
+      state: 'On'
+    then:
+    - action: persistent_notification.create
+      data:
+        notification_id: washing_machine_finished
+        title: Waschmaschine
+        message: Waschmaschine ist fertig!
+  - delay: 00:04:30
+  - action: switch.turn_off
+    target:
+      entity_id: switch.washing_machine_power
+- id: dryer_running
+  alias: Dryer running
+  triggers:
+  - trigger: numeric_state
+    entity_id: sensor.dryer_power
+    above: 135
+  conditions:
+  - condition: state
+    entity_id: input_boolean.dryer_monitoring_enabled
+    state: 'on'
+  actions:
+  - action: input_select.select_option
+    target:
+      entity_id: input_select.dryer_status
+    data:
+      option: Running
+  - if:
+    - condition: state
+      entity_id: input_select.dryer_notification_mode
+      state: Mute once
+    then:
+    - action: input_select.select_option
+      target:
+        entity_id: input_select.dryer_notification_mode
+      data:
+        option: 'On'
+- id: dryer_finishing
+  alias: Dryer finishing
+  triggers:
+  - trigger: numeric_state
+    entity_id: sensor.dryer_power
+    below: 10
+    for: 00:00:05
+  conditions:
+  - condition: state
+    entity_id: input_boolean.dryer_monitoring_enabled
+    state: 'on'
+  - condition: state
+    entity_id: input_select.dryer_status
+    state: Running
+  actions:
+  - action: input_select.select_option
+    target:
+      entity_id: input_select.dryer_status
+    data:
+      option: Finishing
+- id: dryer_clean
+  alias: Dryer clean
+  triggers:
+  - trigger: state
+    entity_id: input_select.dryer_status
+    to: Finishing
+    for: 00:01:00
+  actions:
+  - action: input_select.select_option
+    target:
+      entity_id: input_select.dryer_status
+    data:
+      option: Clean
+  - delay: 00:00:30
+  - if:
+    - condition: state
+      entity_id: input_select.dryer_notification_mode
+      state: 'On'
+    then:
+    - action: persistent_notification.create
+      data:
+        notification_id: dryer_finished
+        title: Wäschetrockner
+        message: Wäschetrockner ist fertig!
+- id: dryer_auto_off
+  alias: Dryer auto off after acceptance
+  triggers:
+  - trigger: numeric_state
+    entity_id: sensor.dryer_power
+    below: 50
+    for: 00:05:00
+  conditions:
+  - condition: state
+    entity_id: input_boolean.dryer_auto_off_enabled
+    state: 'on'
+  - condition: state
+    entity_id: input_select.dryer_status
+    state: Clean
+  actions:
+  - action: switch.turn_off
+    target:
+      entity_id: switch.dryer_power
+script:
+  washing_machine_reset_status:
+    alias: Washing machine reset status
+    mode: single
+    sequence:
+    - action: input_select.select_option
+      target:
+        entity_id: input_select.washing_machine_status
+      data:
+        option: Idle
+    - action: persistent_notification.dismiss
+      data:
+        notification_id: washing_machine_finished
+  dryer_reset_status:
+    alias: Dryer reset status
+    mode: single
+    sequence:
+    - action: input_select.select_option
+      target:
+        entity_id: input_select.dryer_status
+      data:
+        option: Idle
+    - action: persistent_notification.dismiss
+      data:
+        notification_id: dryer_finished
+  washing_machine_toggle_notification_mode:
+    alias: Washing machine toggle notification mode
+    mode: single
+    sequence:
+    - choose:
+      - conditions: '{{ is_state("input_select.washing_machine_notification_mode", "On") }}'
+        sequence:
+        - action: input_select.select_option
+          target:
+            entity_id: input_select.washing_machine_notification_mode
+          data:
+            option: Mute once
+        - action: persistent_notification.dismiss
+          data:
+            notification_id: washing_machine_finished
+      default:
       - action: input_select.select_option
-        target: {entity_id: input_select.washing_machine_status}
-        data: {option: Clean}
-      - delay: "00:00:30"
-      - action: persistent_notification.create
-        data: {notification_id: washing_machine_finished, title: Waschmaschine, message: Waschmaschine ist fertig!}
-      - delay: "00:04:30"
-      - action: switch.turn_off
-        target: {entity_id: switch.washing_machine_power}
-  - id: dryer_running
-    alias: Dryer running
-    triggers: [{trigger: numeric_state, entity_id: sensor.dryer_power, above: 135}]
-    conditions: [{condition: state, entity_id: input_boolean.dryer_monitoring_enabled, state: "on"}]
-    actions: [{action: input_select.select_option, target: {entity_id: input_select.dryer_status}, data: {option: Running}}]
-  - id: dryer_finishing
-    alias: Dryer finishing
-    triggers: [{trigger: numeric_state, entity_id: sensor.dryer_power, below: 10, for: "00:00:05"}]
-    conditions: [{condition: state, entity_id: input_boolean.dryer_monitoring_enabled, state: "on"}, {condition: state, entity_id: input_select.dryer_status, state: Running}]
-    actions: [{action: input_select.select_option, target: {entity_id: input_select.dryer_status}, data: {option: Finishing}}]
-  - id: dryer_clean
-    alias: Dryer clean
-    triggers: [{trigger: state, entity_id: input_select.dryer_status, to: Finishing, for: "00:01:00"}]
-    actions:
+        target:
+          entity_id: input_select.washing_machine_notification_mode
+        data:
+          option: 'On'
+  dryer_toggle_notification_mode:
+    alias: Dryer toggle notification mode
+    mode: single
+    sequence:
+    - choose:
+      - conditions: '{{ is_state("input_select.dryer_notification_mode", "On") }}'
+        sequence:
+        - action: input_select.select_option
+          target:
+            entity_id: input_select.dryer_notification_mode
+          data:
+            option: Mute once
+        - action: persistent_notification.dismiss
+          data:
+            notification_id: dryer_finished
+      default:
       - action: input_select.select_option
-        target: {entity_id: input_select.dryer_status}
-        data: {option: Clean}
-      - delay: "00:00:30"
-      - action: persistent_notification.create
-        data: {notification_id: dryer_finished, title: Wäschetrockner, message: Wäschetrockner ist fertig!}
-  - id: dryer_auto_off
-    alias: Dryer auto off after acceptance
-    triggers: [{trigger: numeric_state, entity_id: sensor.dryer_power, below: 50, for: "00:05:00"}]
-    conditions: [{condition: state, entity_id: input_boolean.dryer_auto_off_enabled, state: "on"}, {condition: state, entity_id: input_select.dryer_status, state: Clean}]
-    actions: [{action: switch.turn_off, target: {entity_id: switch.dryer_power}}]
+        target:
+          entity_id: input_select.dryer_notification_mode
+        data:
+          option: 'On'

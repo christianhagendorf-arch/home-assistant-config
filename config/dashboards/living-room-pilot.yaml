@@ -85,67 +85,89 @@ views:
           card_mod:
             style: "ha-card {\n  border: 0 !important;\n  box-shadow: none !important;\n  background: transparent !important;\n}\n"
         - type: custom:stack-in-card
+          mode: horizontal
           card_mod:
-            style: "ha-card {\n  border: 0 !important;\n  border-radius: 0 !important;\n  box-shadow: none !important;\n  background: rgba(var(--rgb-primary-text-color), 0.035) !important; --card-secondary-font-size: 9px;\n  margin: 0 !important;\n}"
+            style: 'ha-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: rgba(var(--rgb-primary-text-color), 0.035) !important; min-height: 42px; margin: 0 !important; }'
           cards:
           - type: custom:mushroom-template-card
             entity: switch.washing_machine_power
             primary: Waschmaschine
-            secondary: '{{ ''Aus'' if is_state(''input_boolean.washing_machine_power_sim'', ''off'') else states(''input_select.washing_machine_status'') }}'
+            secondary: '{% if is_state("switch.washing_machine_power", "off") %}Aus{% else %}{% set s = states("input_select.washing_machine_status") %}{% set p = states("sensor.washing_machine_power") | float(0) | round(0) %}{% if s == "Idle" %}Bereit{% elif s == "Running" %}Läuft · {{ p }} W{% elif s == "Finishing" %}Endphase · {{ p }} W{% elif s == "Clean" %}Fertig{% else %}Nicht verfügbar{% endif %}{% endif %}'
             icon: mdi:washing-machine
-            icon_color: '{{ {"Idle":"grey","Running":"amber","Finishing":"blue","Clean":"green"}.get(states("input_select.washing_machine_status"), "red") }}'
+            icon_color: '{{ "var(--state-switch-active-color)" if is_state(entity, "on") else "grey" }}'
             tap_action:
               action: toggle
             hold_action:
               action: more-info
             card_mod:
-              style:
-                .: "ha-card {\n  border: 0 !important;\n  box-shadow: none !important;\n  background: transparent !important;\n  --card-primary-font-size: 12px;\n  --card-secondary-font-size: 9px;\n  --tile-icon-border-radius: 9px;\n}\nmushroom-state-item { min-width: 0; }\n"
+              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; min-width: 0; --card-primary-font-size: 12px; --card-secondary-font-size: 9px; } mushroom-state-item { min-height: 38px; }'
           - type: custom:mushroom-chips-card
             alignment: end
             chips:
             - type: template
-              entity: input_boolean.washing_machine_monitoring_enabled
-              icon: '{{ ''mdi:bell-ring'' if is_state(''input_boolean.washing_machine_monitoring_enabled'', ''on'') else ''mdi:bell-off-outline'' }}'
-              icon_color: '{{ ''blue'' if is_state(''input_boolean.washing_machine_monitoring_enabled'', ''on'') else ''grey'' }}'
+              icon: mdi:restore
               tap_action:
-                action: toggle
+                action: perform-action
+                perform_action: script.washing_machine_reset_status
+              hold_action:
+                action: none
+              card_mod:
+                style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; --chip-border-width: 0px; --chip-box-shadow: none; --chip-background: transparent; }'
+            - type: template
+              entity: input_select.washing_machine_notification_mode
+              icon: '{{ {"On":"mdi:bell-ring-outline","Mute once":"mdi:bell-sleep-outline","Always off":"mdi:bell-off-outline"}.get(states(entity), "mdi:bell-alert-outline") }}'
+              icon_color: '{{ {"On":"amber","Mute once":"grey","Always off":"red"}.get(states(entity), "red") }}'
+              tap_action:
+                action: perform-action
+                perform_action: script.washing_machine_toggle_notification_mode
+              hold_action:
+                action: more-info
               card_mod:
                 style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; --chip-border-width: 0px; --chip-box-shadow: none; --chip-background: transparent; }'
             card_mod:
-              style: "ha-card {\n  border: 0 !important;\n  box-shadow: none !important;\n  background: transparent !important;\n  padding: 7px 8px 0 0 !important;\n  --chip-height: 32px;\n  --chip-icon-size: 17px;\n  --chip-border-width: 0px;\n  --chip-box-shadow: none;\n  --chip-background: transparent;\n}"
-          mode: horizontal
+              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 8px 0 0 !important; display: flex; align-items: center; justify-content: flex-end; width: 100%; height: 100%; --chip-height: 28px; --chip-icon-size: 14px; --chip-border-radius: 6px; --chip-spacing: 3px; }'
         - type: custom:stack-in-card
+          mode: horizontal
           card_mod:
-            style: "ha-card {\n  border: 0 !important;\n  border-radius: 0 !important;\n  box-shadow: none !important;\n  background: rgba(var(--rgb-primary-text-color), 0.035) !important; --card-secondary-font-size: 9px;\n  margin: 0 !important;\n}"
+            style: 'ha-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: rgba(var(--rgb-primary-text-color), 0.035) !important; min-height: 42px; margin: 0 !important; }'
           cards:
           - type: custom:mushroom-template-card
             entity: switch.dryer_power
             primary: Trockner
-            secondary: '{{ ''Aus'' if is_state(''input_boolean.dryer_power_sim'', ''off'') else states(''input_select.dryer_status'') }}'
+            secondary: '{% if is_state("switch.dryer_power", "off") %}Aus{% else %}{% set s = states("input_select.dryer_status") %}{% set p = states("sensor.dryer_power") | float(0) | round(0) %}{% if s == "Idle" %}Bereit{% elif s == "Running" %}Läuft · {{ p }} W{% elif s == "Finishing" %}Endphase · {{ p }} W{% elif s == "Clean" %}Fertig{% else %}Nicht verfügbar{% endif %}{% endif %}'
             icon: mdi:tumble-dryer
-            icon_color: '{{ {"Idle":"grey","Running":"amber","Finishing":"blue","Clean":"green"}.get(states("input_select.dryer_status"), "red") }}'
+            icon_color: '{{ "var(--state-switch-active-color)" if is_state(entity, "on") else "grey" }}'
             tap_action:
               action: toggle
             hold_action:
               action: more-info
             card_mod:
-              style:
-                .: "ha-card {\n  border: 0 !important;\n  box-shadow: none !important;\n  background: transparent !important;\n  --card-primary-font-size: 12px;\n  --card-secondary-font-size: 9px;\n  --tile-icon-border-radius: 9px;\n}\nmushroom-state-item { min-width: 0; }\n"
+              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; min-width: 0; --card-primary-font-size: 12px; --card-secondary-font-size: 9px; } mushroom-state-item { min-height: 38px; }'
           - type: custom:mushroom-chips-card
             alignment: end
             chips:
             - type: template
-              entity: input_boolean.dryer_monitoring_enabled
-              icon: '{{ ''mdi:bell-ring'' if is_state(''input_boolean.dryer_monitoring_enabled'', ''on'') else ''mdi:bell-off-outline'' }}'
-              icon_color: '{{ ''green'' if is_state(''input_boolean.dryer_monitoring_enabled'', ''on'') else ''grey'' }}'
+              icon: mdi:restore
               tap_action:
-                action: toggle
+                action: perform-action
+                perform_action: script.dryer_reset_status
+              hold_action:
+                action: none
+              card_mod:
+                style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; --chip-border-width: 0px; --chip-box-shadow: none; --chip-background: transparent; }'
+            - type: template
+              entity: input_select.dryer_notification_mode
+              icon: '{{ {"On":"mdi:bell-ring-outline","Mute once":"mdi:bell-sleep-outline","Always off":"mdi:bell-off-outline"}.get(states(entity), "mdi:bell-alert-outline") }}'
+              icon_color: '{{ {"On":"amber","Mute once":"grey","Always off":"red"}.get(states(entity), "red") }}'
+              tap_action:
+                action: perform-action
+                perform_action: script.dryer_toggle_notification_mode
+              hold_action:
+                action: more-info
               card_mod:
                 style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; --chip-border-width: 0px; --chip-box-shadow: none; --chip-background: transparent; }'
             card_mod:
-              style: "ha-card {\n  border: 0 !important;\n  box-shadow: none !important;\n  background: transparent !important;\n  padding: 7px 8px 0 0 !important;\n  --chip-height: 32px;\n  --chip-icon-size: 17px;\n  --chip-border-width: 0px;\n  --chip-box-shadow: none;\n  --chip-background: transparent;\n}"
-          mode: horizontal
+              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 8px 0 0 !important; display: flex; align-items: center; justify-content: flex-end; width: 100%; height: 100%; --chip-height: 28px; --chip-icon-size: 14px; --chip-border-radius: 6px; --chip-spacing: 3px; }'
       - type: custom:stack-in-card
         grid_options:
           columns: 12

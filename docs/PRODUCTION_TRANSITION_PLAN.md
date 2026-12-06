@@ -4,7 +4,7 @@
 Reach a reversible production-cutover candidate. Every production-critical function must be real, observable, restart-safe, rollback-capable, and owned by exactly one controller.
 
 ## Current phase
-**Phase 3 remains open after Patch 0053.** Patch 0053 corrects Kitchen Zigbee command rendering and migrates the Entrance light, but implementation alone does not close the phase. Acceptance in the actual target system is required.
+**Phase 3 remains open after Patch 0058.** Patch 0058 consolidates the washing-machine and dryer HMI plus their three-state notification modes. Final closure waits for the remaining HWR, Guest Bathroom, TV-Board, and Lotta restart acceptance.
 
 ## Patch 0053 scope
 - Kitchen worktop and coffee-corner lights use explicit Zigbee2MQTT template-schema commands.
@@ -67,3 +67,26 @@ Required action list before final production handover:
 - The Living Room arc lamp is intentionally reduced to on/off; intensity scripts, sensor, and controls are removed.
 - The DG hall shoe-cabinet function and its active MQTT light entity are retired because the physical function is being removed.
 - Floor-header counts are removed and washing-machine/dryer icons reflect their process state.
+### Patch 0058 laundry HMI and notification modes
+- Appliance status appears as German text directly below the device name: `Aus`, `Bereit`, `Läuft · <W> W`, `Endphase · <W> W`, `Fertig`, or `Nicht verfügbar`.
+- A reset chip sets only the process status to `Idle` and dismisses the persistent notification; it does not switch power or change monitoring ownership.
+- Each notification bell has three internal modes: `On`, `Mute once`, and `Always off`.
+- Short tap toggles `On` and `Mute once`; from `Always off`, short tap returns to `On`. Long press opens More Info for explicit three-state selection.
+- `Mute once` suppresses the current completion message and automatically returns to `On` when the next `Running` transition is detected.
+- `Always off` survives subsequent program starts until manually changed.
+- Monitoring cutover helpers remain independent and stay in place until the target system has been rolled out to all family devices and rollback is no longer required.
+
+### Remaining Phase 3 acceptance before closure
+- HWR: production ownership disabled, target helper enabled, immediate motion-clear auto-off accepted.
+- Guest Bathroom: no early shutoff, seven-minute clear delay, motion cancellation, and ownership cutover accepted.
+- TV-Board: HMI switching/color, power telemetry, five-minute auto-off, physical button, and ownership cutover accepted.
+- Lotta window heating: restart confirms helper off and HVAC off.
+- Patch 0058 laundry status text, reset chips, and all three bell modes accepted.
+
+### Deferred non-blocking action list
+- Add the richer appliance status icon/color design: Aus grey plug-off, Bereit grey check-circle, Läuft amber progress-clock, Endphase blue hourglass, Fertig green check, Fehler red warning.
+- Replace persistent notifications with the selected mobile-app notification services.
+- Enable dryer auto-off only after later power-curve and anti-crease acceptance.
+- Permanently restore reliable IKEA per-device availability.
+- Add the accepted Lotta Shelly Dimmer output level to a future detail/technical page.
+- Keep all cutover helpers through parallel operation and remove them individually only after production migration and stable family-device rollout.
