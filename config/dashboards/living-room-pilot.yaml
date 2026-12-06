@@ -90,11 +90,11 @@ views:
             style: "ha-card {\n  border: 0 !important;\n  border-radius: 0 !important;\n  box-shadow: none !important;\n  background: rgba(var(--rgb-primary-text-color), 0.035) !important; --card-secondary-font-size: 9px;\n  margin: 0 !important;\n}"
           cards:
           - type: custom:mushroom-template-card
-            entity: input_boolean.washing_machine_power_sim
+            entity: switch.washing_machine_power
             primary: Waschmaschine
-            secondary: '{{ ''Aus'' if is_state(''input_boolean.washing_machine_power_sim'', ''off'') else states(''input_select.washing_machine_state_sim'') }}'
+            secondary: '{{ ''Aus'' if is_state(''input_boolean.washing_machine_power_sim'', ''off'') else states(''input_select.washing_machine_status'') }}'
             icon: mdi:washing-machine
-            icon_color: '{% if is_state(''input_boolean.washing_machine_power_sim'', ''off'') %}grey {% elif is_state(''input_select.washing_machine_state_sim'', ''Fertig'') %}green {% elif is_state(''input_select.washing_machine_state_sim'', ''Läuft'') %}blue {% else %}grey{% endif %}'
+            icon_color: '{% if is_state(''input_boolean.washing_machine_power_sim'', ''off'') %}grey {% elif is_state(''input_select.washing_machine_status'', ''Fertig'') %}green {% elif is_state(''input_select.washing_machine_status'', ''Läuft'') %}blue {% else %}grey{% endif %}'
             tap_action:
               action: toggle
             hold_action:
@@ -106,9 +106,9 @@ views:
             alignment: end
             chips:
             - type: template
-              entity: input_boolean.washing_machine_notification_sim
-              icon: '{{ ''mdi:bell-ring'' if is_state(''input_boolean.washing_machine_notification_sim'', ''on'') else ''mdi:bell-off-outline'' }}'
-              icon_color: '{{ ''blue'' if is_state(''input_boolean.washing_machine_notification_sim'', ''on'') else ''grey'' }}'
+              entity: input_boolean.washing_machine_monitoring_enabled
+              icon: '{{ ''mdi:bell-ring'' if is_state(''input_boolean.washing_machine_monitoring_enabled'', ''on'') else ''mdi:bell-off-outline'' }}'
+              icon_color: '{{ ''blue'' if is_state(''input_boolean.washing_machine_monitoring_enabled'', ''on'') else ''grey'' }}'
               tap_action:
                 action: toggle
               card_mod:
@@ -121,11 +121,11 @@ views:
             style: "ha-card {\n  border: 0 !important;\n  border-radius: 0 !important;\n  box-shadow: none !important;\n  background: rgba(var(--rgb-primary-text-color), 0.035) !important; --card-secondary-font-size: 9px;\n  margin: 0 !important;\n}"
           cards:
           - type: custom:mushroom-template-card
-            entity: input_boolean.dryer_power_sim
+            entity: switch.dryer_power
             primary: Trockner
-            secondary: '{{ ''Aus'' if is_state(''input_boolean.dryer_power_sim'', ''off'') else states(''input_select.dryer_state_sim'') }}'
+            secondary: '{{ ''Aus'' if is_state(''input_boolean.dryer_power_sim'', ''off'') else states(''input_select.dryer_status'') }}'
             icon: mdi:tumble-dryer
-            icon_color: '{% if is_state(''input_boolean.dryer_power_sim'', ''off'') %}grey {% elif is_state(''input_select.dryer_state_sim'', ''Fertig'') %}green {% elif is_state(''input_select.dryer_state_sim'', ''Läuft'') %}blue {% else %}grey{% endif %}'
+            icon_color: '{% if is_state(''input_boolean.dryer_power_sim'', ''off'') %}grey {% elif is_state(''input_select.dryer_status'', ''Fertig'') %}green {% elif is_state(''input_select.dryer_status'', ''Läuft'') %}blue {% else %}grey{% endif %}'
             tap_action:
               action: toggle
             hold_action:
@@ -137,9 +137,9 @@ views:
             alignment: end
             chips:
             - type: template
-              entity: input_boolean.dryer_notification_sim
-              icon: '{{ ''mdi:bell-ring'' if is_state(''input_boolean.dryer_notification_sim'', ''on'') else ''mdi:bell-off-outline'' }}'
-              icon_color: '{{ ''green'' if is_state(''input_boolean.dryer_notification_sim'', ''on'') else ''grey'' }}'
+              entity: input_boolean.dryer_monitoring_enabled
+              icon: '{{ ''mdi:bell-ring'' if is_state(''input_boolean.dryer_monitoring_enabled'', ''on'') else ''mdi:bell-off-outline'' }}'
+              icon_color: '{{ ''green'' if is_state(''input_boolean.dryer_monitoring_enabled'', ''on'') else ''grey'' }}'
               tap_action:
                 action: toggle
               card_mod:
@@ -974,13 +974,12 @@ views:
             style: 'ha-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: rgba(var(--rgb-primary-text-color), 0.035) !important; --card-secondary-font-size: 9px; min-height: 38px; }'
           cards:
           - type: custom:mushroom-template-card
-            entity: climate.lotta_window_heating_sim
+            entity: climate.lotta_window_heating
             primary: Fensterheizung
-            secondary: '{{ state_attr(entity, ''temperature'') | float(0) }} °C · SIM'
+            secondary: '{{ state_attr(entity, "temperature") | float(17) }} °C'
             icon: mdi:window-closed-variant
             tap_action:
-              action: perform-action
-              perform_action: script.lotta_window_heating_toggle_sim
+              action: more-info
             hold_action:
               action: more-info
             card_mod:
@@ -992,20 +991,24 @@ views:
               icon: mdi:minus
               tap_action:
                 action: perform-action
-                perform_action: input_number.decrement
+                perform_action: climate.set_temperature
                 target:
-                  entity_id: input_number.lotta_window_target_temperature_sim
+                  entity_id: climate.lotta_window_heating
+                data:
+                  temperature: '{{ [state_attr("climate.lotta_window_heating", "temperature") | float(17) - 0.5, 16] | max }}'
             - type: template
-              content: '{{ states(''input_number.lotta_window_target_temperature_sim'') | float(0) }}'
+              content: '{{ state_attr("climate.lotta_window_heating", "temperature") | float(17) }}'
               tap_action:
                 action: none
             - type: template
               icon: mdi:plus
               tap_action:
                 action: perform-action
-                perform_action: input_number.increment
+                perform_action: climate.set_temperature
                 target:
-                  entity_id: input_number.lotta_window_target_temperature_sim
+                  entity_id: climate.lotta_window_heating
+                data:
+                  temperature: '{{ [state_attr("climate.lotta_window_heating", "temperature") | float(17) + 0.5, 24] | min }}'
             card_mod:
               style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 8px 0 0 !important; display: flex; align-items: center; justify-content: flex-end; width: 100%; height: 100%; --chip-height: 28px; --chip-icon-size: 14px; --chip-border-radius: 6px; --chip-spacing: 3px; }'
       - type: custom:stack-in-card
@@ -1368,6 +1371,34 @@ views:
               action: toggle
             card_mod:
               style: 'ha-card { border: 1px solid rgba(var(--rgb-primary-text-color), 0.17) !important; border-radius: 6px !important; box-shadow: none !important; background: transparent !important; }'
+          - type: template
+            entity: input_boolean.washing_machine_monitoring_enabled
+            content: Waschm.
+            icon: mdi:toggle-switch-variant
+            icon_color: '{{ "green" if is_state("input_boolean.washing_machine_monitoring_enabled", "on") else "grey" }}'
+            tap_action:
+              action: toggle
+          - type: template
+            entity: input_boolean.dryer_monitoring_enabled
+            content: Trockner
+            icon: mdi:toggle-switch-variant
+            icon_color: '{{ "green" if is_state("input_boolean.dryer_monitoring_enabled", "on") else "grey" }}'
+            tap_action:
+              action: toggle
+          - type: template
+            entity: input_boolean.dryer_auto_off_enabled
+            content: Trockner Aus
+            icon: mdi:toggle-switch-variant
+            icon_color: '{{ "green" if is_state("input_boolean.dryer_auto_off_enabled", "on") else "grey" }}'
+            tap_action:
+              action: toggle
+          - type: template
+            entity: input_boolean.lotta_window_heating_enabled
+            content: Lotta Fenster
+            icon: mdi:toggle-switch-variant
+            icon_color: '{{ "green" if is_state("input_boolean.lotta_window_heating_enabled", "on") else "grey" }}'
+            tap_action:
+              action: toggle
           card_mod:
             style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 2px 8px 8px !important; --chip-height: 28px; --chip-border-radius: 6px; --chip-spacing: 4px; }'
       - type: custom:stack-in-card

@@ -1,0 +1,49 @@
+input_boolean:
+  lotta_window_heating_enabled:
+    name: Lotta window heating cutover
+    initial: false
+template:
+  - switch:
+      - name: Lotta window heating gate
+        unique_id: ha_test_lotta_window_heating_gate
+        state: "{{ is_state('light.shellydimmer2_heating', 'on') }}"
+        turn_on:
+          - condition: state
+            entity_id: input_boolean.lotta_window_heating_enabled
+            state: "on"
+          - action: light.turn_on
+            target: {entity_id: light.shellydimmer2_heating}
+        turn_off:
+          - action: light.turn_off
+            target: {entity_id: light.shellydimmer2_heating}
+climate:
+  - platform: generic_thermostat
+    name: Lotta window heating
+    unique_id: ha_test_lotta_window_heating
+    heater: switch.lotta_window_heating_gate
+    target_sensor: sensor.lotta_window_temperature_mqtt
+    min_temp: 16
+    max_temp: 24
+    target_temp: 17
+    cold_tolerance: 0.1
+    hot_tolerance: 0
+    keep_alive: "00:03:00"
+    initial_hvac_mode: "off"
+    precision: 0.1
+    target_temp_step: 0.5
+automation:
+  - id: lotta_window_heating_fail_safe
+    alias: Lotta window heating fail safe
+    triggers:
+      - trigger: state
+        entity_id: input_boolean.lotta_window_heating_enabled
+        to: "off"
+      - trigger: state
+        entity_id: sensor.lotta_window_temperature_mqtt
+        to: unavailable
+      - trigger: state
+        entity_id: sensor.lotta_window_temperature_mqtt
+        to: unknown
+    actions:
+      - action: light.turn_off
+        target: {entity_id: light.shellydimmer2_heating}

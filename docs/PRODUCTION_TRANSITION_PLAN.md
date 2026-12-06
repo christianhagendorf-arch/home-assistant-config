@@ -50,3 +50,13 @@ Patch 0055 establishes the mandatory transformation-finalization routine:
 - never reapply a patch after a partial transformation
 
 Future transformation scripts must call `tools/finalize_patch_transform.ps1` after writing their target files.
+
+## Patch 0056 Phase-3 closure candidate
+Patch 0056 migrates real washing-machine and dryer telemetry/state, enables washing-machine auto-off, keeps dryer auto-off gated pending a real power-curve acceptance, and migrates Lotta window heating with a safe disabled startup and 17 °C default target.
+
+Required action list before final production handover:
+- replace persistent appliance notifications with the chosen mobile-app notification services
+- accept one complete washer and dryer cycle, including restart behavior
+- enable dryer auto-off only after power-curve and anti-crease acceptance
+- add the desired Shelly Dimmer output level to the future Lotta detail/technical page
+- permanently repair IKEA per-device availability

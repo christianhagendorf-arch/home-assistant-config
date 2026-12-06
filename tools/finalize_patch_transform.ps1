@@ -64,7 +64,7 @@ $changed = @(
     & git status --short --untracked-files=all |
         ForEach-Object { $_.Substring(3).Replace('\', '/') } |
         Where-Object {
-            -not $TransformScript -or $_ -ne $TransformScript
+            -not $TransformScript -or $_ -ne $normalizedTransformScript
         }
 )
 if ($LASTEXITCODE -ne 0) {
