@@ -13,13 +13,11 @@ param(
 
     [string[]]$ExportFiles = @(
         'config/dashboards/living-room-pilot.yaml',
-
-
-
         'config/themes/night_control_light.yaml',
         'config/themes/night_control_dark.yaml',
         'tools/deploy_ha_test.py',
         'tools/apply_deploy_patch.ps1',
+        'tools/finalize_patch_transform.ps1',
         'docs/README.md',
         'docs/DESIGN_BACKLOG.md',
         'docs/ROADMAP.md',
@@ -88,6 +86,31 @@ function Get-TrackedStatus {
     $status = @(& git status --short --untracked-files=no)
     Assert-LastExitCode 'Unable to read Git status'
     return $status
+}
+
+function Invoke-GitDiffCheck {
+    $output = @(& git diff --check 2>&1)
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host 'git diff --check reported:' -ForegroundColor Red
+        $output | ForEach-Object { Write-Host $_ -ForegroundColor Red }
+        throw 'Text-format validation failed. Do not apply the patch again; correct the listed file or run tools\finalize_patch_transform.ps1.'
+    }
+}
+
+function Test-TextFileFormat {
+    param([Parameter(Mandatory = $true)][string[]]$RelativePaths)
+    foreach ($relativePath in $RelativePaths) {
+        $path = Join-Path $Repository $relativePath
+        if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { continue }
+        $bytes = [System.IO.File]::ReadAllBytes($path)
+        if ($bytes.Length -ge 3 -and $bytes[0] -eq 0xEF -and $bytes[1] -eq 0xBB -and $bytes[2] -eq 0xBF) {
+            throw "UTF-8 BOM is not allowed: $relativePath"
+        }
+        $text = [System.Text.Encoding]::UTF8.GetString($bytes)
+        if ($text.Contains("`r")) { throw "CRLF/CR line ending is not allowed: $relativePath" }
+        if (-not $text.EndsWith("`n")) { throw "Missing final LF: $relativePath" }
+        if ($text.EndsWith("`n`n")) { throw "Extra blank line at EOF: $relativePath" }
+    }
 }
 
 Set-Location -LiteralPath $Repository
@@ -217,7 +240,9 @@ if (-not $Deploy) {
     Invoke-Native git apply --ignore-space-change $patch
 
     Write-Host 'Checking resulting diff...'
-    Invoke-Native git diff --check
+    Invoke-GitDiffCheck
+    $changedFiles = @(& git status --short --untracked-files=all | ForEach-Object { $_.Substring(3) })
+    Test-TextFileFormat -RelativePaths $changedFiles
 
     Write-Host ''
     Write-Host 'Changed files:'

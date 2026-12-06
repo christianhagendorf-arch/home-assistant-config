@@ -39,3 +39,14 @@ EG floor-heating actuators and circulation-pump control remain Phase 4. Their lo
 - Phase 4: heating/pump mapping, shadow mode, attended cutover, stabilization.
 - Phase 5: cutover readiness, backups, restore, runbook, go/no-go.
 - Phase 6: production handover, observation, helper removal, hardening.
+## Patch delivery hardening
+Patch 0055 establishes the mandatory transformation-finalization routine:
+- normalize every transformed YAML, Markdown, PowerShell, Python, shell, and service file to UTF-8 without BOM and LF
+- remove trailing spaces and tabs
+- require exactly one final LF and no blank line at EOF
+- print complete `git diff --check` diagnostics
+- verify the exact expected changed-file list
+- delete a transformation script only after all checks pass
+- never reapply a patch after a partial transformation
+
+Future transformation scripts must call `tools/finalize_patch_transform.ps1` after writing their target files.
