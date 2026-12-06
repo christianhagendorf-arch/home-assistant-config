@@ -236,6 +236,18 @@ views:
                   step: 10
             card_mod:
               style: "ha-card {\n  border: 0 !important;\n  box-shadow: none !important;\n  background: transparent !important;\n  padding: 0 8px 0 0 !important; display: flex; align-items: center; justify-content: flex-end; width: 100%; height: 100%;\n  --chip-height: 28px;\n  --chip-icon-size: 14px;\n  --chip-border-radius: 6px;\n  --chip-spacing: 3px;\n}"
+        - type: custom:mushroom-template-card
+          entity: light.kitchen_window_decoration
+          primary: Schwibbogen
+          secondary: '{{ "An" if is_state(entity, "on") else "Aus" }}'
+          icon: mdi:candle
+          icon_color: '{{ "var(--state-light-active-color)" if is_state(entity, "on") else "grey" }}'
+          tap_action:
+            action: toggle
+          hold_action:
+            action: more-info
+          card_mod:
+            style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; min-width: 0; --card-primary-font-size: 12px; --card-secondary-font-size: 9px; } mushroom-state-item { min-height: 38px; }'
         - type: custom:stack-in-card
           mode: horizontal
           card_mod:
@@ -306,7 +318,10 @@ views:
             secondary: null
             icon: mdi:floor-lamp-outline
             tap_action:
-              action: toggle
+              action: perform-action
+              perform_action: switch.toggle
+              target:
+                entity_id: switch.shelly1pm_living_room
             hold_action:
               action: more-info
             card_mod:
@@ -315,28 +330,28 @@ views:
             alignment: end
             chips:
             - type: template
-              content: N
-              card_mod:
-                style: 'ha-card { border: {{ ''1px solid rgba(255, 179, 0, 0.75)'' if is_state(''sensor.living_room_arc_lamp_intensity'', ''Niedrig'') else ''1px solid rgba(var(--rgb-primary-text-color), 0.14)'' }} !important; color: {{ ''var(--amber-color)'' if is_state(''sensor.living_room_arc_lamp_intensity'', ''Niedrig'') else ''var(--secondary-text-color)'' }} !important; background: transparent !important; }'
+              icon: mdi:weather-night
               tap_action:
                 action: perform-action
                 perform_action: script.living_room_arc_lamp_set_low
-            - type: template
-              content: M
               card_mod:
-                style: 'ha-card { border: {{ ''1px solid rgba(255, 179, 0, 0.75)'' if is_state(''sensor.living_room_arc_lamp_intensity'', ''Mittel'') else ''1px solid rgba(var(--rgb-primary-text-color), 0.14)'' }} !important; color: {{ ''var(--amber-color)'' if is_state(''sensor.living_room_arc_lamp_intensity'', ''Mittel'') else ''var(--secondary-text-color)'' }} !important; background: transparent !important; }'
+                style: 'ha-card { border: {{ ''1px solid var(--state-light-active-color)'' if is_state(''sensor.living_room_arc_lamp_intensity'', ''Niedrig'') else ''1px solid rgba(var(--rgb-primary-text-color), 0.17)'' }} !important; background: transparent !important; box-shadow: none !important; border-radius: 6px !important; --chip-border-radius: 6px; }'
+            - type: template
+              icon: mdi:weather-sunset
               tap_action:
                 action: perform-action
                 perform_action: script.living_room_arc_lamp_set_medium
-            - type: template
-              content: H
               card_mod:
-                style: 'ha-card { border: {{ ''1px solid rgba(255, 179, 0, 0.75)'' if is_state(''sensor.living_room_arc_lamp_intensity'', ''Hoch'') else ''1px solid rgba(var(--rgb-primary-text-color), 0.14)'' }} !important; color: {{ ''var(--amber-color)'' if is_state(''sensor.living_room_arc_lamp_intensity'', ''Hoch'') else ''var(--secondary-text-color)'' }} !important; background: transparent !important; }'
+                style: 'ha-card { border: {{ ''1px solid var(--state-light-active-color)'' if is_state(''sensor.living_room_arc_lamp_intensity'', ''Mittel'') else ''1px solid rgba(var(--rgb-primary-text-color), 0.17)'' }} !important; background: transparent !important; box-shadow: none !important; border-radius: 6px !important; --chip-border-radius: 6px; }'
+            - type: template
+              icon: mdi:weather-sunny
               tap_action:
                 action: perform-action
                 perform_action: script.living_room_arc_lamp_set_high
+              card_mod:
+                style: 'ha-card { border: {{ ''1px solid var(--state-light-active-color)'' if is_state(''sensor.living_room_arc_lamp_intensity'', ''Hoch'') else ''1px solid rgba(var(--rgb-primary-text-color), 0.17)'' }} !important; background: transparent !important; box-shadow: none !important; border-radius: 6px !important; --chip-border-radius: 6px; }'
             card_mod:
-              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 8px 0 0 !important; display: flex; align-items: center; justify-content: flex-end; width: 100%; height: 100%; --chip-height: 28px; --chip-spacing: 3px; }'
+              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 8px 0 0 !important; display: flex; align-items: center; justify-content: flex-end; width: 100%; height: 100%; --chip-height: 28px; --chip-icon-size: 14px; --chip-border-radius: 6px; --chip-spacing: 3px; }'
         - type: custom:mushroom-template-card
           entity: switch.living_room_tv_board
           primary: TV-Board
@@ -348,6 +363,7 @@ views:
             action: more-info
           card_mod:
             style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; --card-primary-font-size: 12px; --card-secondary-font-size: 9px; }'
+          icon_color: '{{ "var(--state-light-active-color)" if is_state(entity, "on") else "grey" }}'
         - type: custom:stack-in-card
           mode: horizontal
           card_mod:
@@ -1235,6 +1251,101 @@ views:
           action: none
         card_mod:
           style: 'ha-card { border: 0 !important; border-bottom: 1px solid var(--divider-color) !important; border-radius: 0 !important; box-shadow: none !important; background: rgba(100, 116, 139, 0.08) !important; --card-primary-font-size: 14px; --card-secondary-font-size: 9px; } mushroom-state-item { min-height: 40px; padding: 4px 10px !important; }'
+      - type: custom:stack-in-card
+        grid_options:
+          columns: 12
+        card_mod:
+          style: 'ha-card { border: 1px solid var(--divider-color); border-radius: 12px; box-shadow: none; overflow: hidden; margin: 8px 8px 0; }'
+        cards:
+        - type: custom:mushroom-template-card
+          primary: Cutover-Helfer
+          secondary: Temporär · Grün = aktiv
+          tap_action:
+            action: none
+          card_mod:
+            style: 'ha-card { border: 0 !important; border-bottom: 1px solid var(--divider-color) !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; --card-primary-font-size: 12px; --card-secondary-font-size: 9px; } mushroom-state-item { min-height: 32px; padding: 2px 8px !important; }'
+        - type: custom:mushroom-chips-card
+          alignment: start
+          chips:
+          - type: template
+            entity: input_boolean.office_bedroom_wall_switch_enabled
+            content: AZ/SZ
+            icon: mdi:toggle-switch-variant
+            icon_color: '{{ "green" if is_state("input_boolean.office_bedroom_wall_switch_enabled", "on") else "grey" }}'
+            tap_action:
+              action: toggle
+            card_mod:
+              style: 'ha-card { border: 1px solid rgba(var(--rgb-primary-text-color), 0.17) !important; border-radius: 6px !important; box-shadow: none !important; background: transparent !important; }'
+          - type: template
+            entity: input_boolean.l1_hall_wall_switch_enabled
+            content: Flur OG
+            icon: mdi:toggle-switch-variant
+            icon_color: '{{ "green" if is_state("input_boolean.l1_hall_wall_switch_enabled", "on") else "grey" }}'
+            tap_action:
+              action: toggle
+            card_mod:
+              style: 'ha-card { border: 1px solid rgba(var(--rgb-primary-text-color), 0.17) !important; border-radius: 6px !important; box-shadow: none !important; background: transparent !important; }'
+          - type: template
+            entity: input_boolean.guest_room_remote_enabled
+            content: Gäste
+            icon: mdi:toggle-switch-variant
+            icon_color: '{{ "green" if is_state("input_boolean.guest_room_remote_enabled", "on") else "grey" }}'
+            tap_action:
+              action: toggle
+            card_mod:
+              style: 'ha-card { border: 1px solid rgba(var(--rgb-primary-text-color), 0.17) !important; border-radius: 6px !important; box-shadow: none !important; background: transparent !important; }'
+          - type: template
+            entity: input_boolean.lotta_wall_switch_enabled
+            content: Lotta Wand
+            icon: mdi:toggle-switch-variant
+            icon_color: '{{ "green" if is_state("input_boolean.lotta_wall_switch_enabled", "on") else "grey" }}'
+            tap_action:
+              action: toggle
+            card_mod:
+              style: 'ha-card { border: 1px solid rgba(var(--rgb-primary-text-color), 0.17) !important; border-radius: 6px !important; box-shadow: none !important; background: transparent !important; }'
+          card_mod:
+            style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 6px 8px 2px !important; --chip-height: 28px; --chip-border-radius: 6px; --chip-spacing: 4px; }'
+        - type: custom:mushroom-chips-card
+          alignment: start
+          chips:
+          - type: template
+            entity: input_boolean.lotta_table_lamp_remote_enabled
+            content: Lotta Tisch
+            icon: mdi:toggle-switch-variant
+            icon_color: '{{ "green" if is_state("input_boolean.lotta_table_lamp_remote_enabled", "on") else "grey" }}'
+            tap_action:
+              action: toggle
+            card_mod:
+              style: 'ha-card { border: 1px solid rgba(var(--rgb-primary-text-color), 0.17) !important; border-radius: 6px !important; box-shadow: none !important; background: transparent !important; }'
+          - type: template
+            entity: input_boolean.lene_wall_switch_enabled
+            content: Lene
+            icon: mdi:toggle-switch-variant
+            icon_color: '{{ "green" if is_state("input_boolean.lene_wall_switch_enabled", "on") else "grey" }}'
+            tap_action:
+              action: toggle
+            card_mod:
+              style: 'ha-card { border: 1px solid rgba(var(--rgb-primary-text-color), 0.17) !important; border-radius: 6px !important; box-shadow: none !important; background: transparent !important; }'
+          - type: template
+            entity: input_boolean.kitchen_wall_switch_enabled
+            content: Küche
+            icon: mdi:toggle-switch-variant
+            icon_color: '{{ "green" if is_state("input_boolean.kitchen_wall_switch_enabled", "on") else "grey" }}'
+            tap_action:
+              action: toggle
+            card_mod:
+              style: 'ha-card { border: 1px solid rgba(var(--rgb-primary-text-color), 0.17) !important; border-radius: 6px !important; box-shadow: none !important; background: transparent !important; }'
+          - type: template
+            entity: input_boolean.living_room_tv_board_button_enabled
+            content: TV-Board
+            icon: mdi:toggle-switch-variant
+            icon_color: '{{ "green" if is_state("input_boolean.living_room_tv_board_button_enabled", "on") else "grey" }}'
+            tap_action:
+              action: toggle
+            card_mod:
+              style: 'ha-card { border: 1px solid rgba(var(--rgb-primary-text-color), 0.17) !important; border-radius: 6px !important; box-shadow: none !important; background: transparent !important; }'
+          card_mod:
+            style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 2px 8px 8px !important; --chip-height: 28px; --chip-border-radius: 6px; --chip-spacing: 4px; }'
       - type: custom:stack-in-card
         grid_options:
           columns: 12
