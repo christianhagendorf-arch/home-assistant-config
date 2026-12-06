@@ -21,11 +21,8 @@ mqtt:
     state_topic: zigbee2mqtt/ikea_kueche_licht_1
     command_on_template: '{"state":"ON"{% if brightness is defined %},"brightness":{{ brightness }}{% endif %}}'
     command_off_template: '{"state":"OFF"}'
-    state_template: '{{ value_json.state }}'
+    state_template: '{{ value_json.state | lower }}'
     brightness_template: '{{ value_json.brightness | int(0) }}'
-    availability_topic: zigbee2mqtt/ikea_kueche_licht_1/availability
-    payload_available: online
-    payload_not_available: offline
   - name: Kitchen coffee corner light
     default_entity_id: light.kitchen_coffee_corner_light
     unique_id: ha_test_kitchen_coffee_corner_light
@@ -34,11 +31,8 @@ mqtt:
     state_topic: zigbee2mqtt/ikea_kueche_licht_2
     command_on_template: '{"state":"ON"{% if brightness is defined %},"brightness":{{ brightness }}{% endif %}}'
     command_off_template: '{"state":"OFF"}'
-    state_template: '{{ value_json.state }}'
+    state_template: '{{ value_json.state | lower }}'
     brightness_template: '{{ value_json.brightness | int(0) }}'
-    availability_topic: zigbee2mqtt/ikea_kueche_licht_2/availability
-    payload_available: online
-    payload_not_available: offline
   - name: Kitchen window decoration
     default_entity_id: light.kitchen_window_decoration
     unique_id: ha_test_kitchen_window_decoration

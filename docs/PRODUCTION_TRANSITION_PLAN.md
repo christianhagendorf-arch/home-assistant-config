@@ -25,6 +25,7 @@ Reach a reversible production-cutover candidate. Every production-critical funct
 - [ ] Every enabled physical input has one authoritative controller and tested rollback.
 
 ## Action list
+- Restore reliable per-device availability for both Kitchen IKEA lights after verifying the actual Zigbee2MQTT availability topic payload and retain behavior. Until then, their working state topics remain authoritative and the entities intentionally have no device-specific availability topic.
 - Configure Gen1 Shelly CoIoT for `shelly1pm-living_room`: enable CoIoT, set unicast peer to `<HA-TEST-IP>:5683`, restart device, verify UDP 5683 reaches Home Assistant, then accept Bogenlampe switching and power feedback.
 - Complete TV-Board functional acceptance.
 - Export and migrate washer/dryer production logic.
