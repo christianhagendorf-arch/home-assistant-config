@@ -71,7 +71,7 @@ Required action list before final production handover:
 - Appliance status appears as German text directly below the device name: `Aus`, `Bereit`, `Läuft · <W> W`, `Endphase · <W> W`, `Fertig`, or `Nicht verfügbar`.
 - A reset chip sets only the process status to `Idle` and dismisses the persistent notification; it does not switch power or change monitoring ownership.
 - Each notification bell has three internal modes: `On`, `Mute once`, and `Always off`.
-- Short tap toggles `On` and `Mute once`; from `Always off`, short tap returns to `On`. Long press opens More Info for explicit three-state selection.
+- Short tap cycles `On -> Mute once -> Always off -> On`. Long press opens More Info for explicit three-state selection.
 - `Mute once` suppresses the current completion message and automatically returns to `On` when the next `Running` transition is detected.
 - `Always off` survives subsequent program starts until manually changed.
 - Monitoring cutover helpers remain independent and stay in place until the target system has been rolled out to all family devices and rollback is no longer required.
@@ -90,3 +90,8 @@ Required action list before final production handover:
 - Permanently restore reliable IKEA per-device availability.
 - Add the accepted Lotta Shelly Dimmer output level to a future detail/technical page.
 - Keep all cutover helpers through parallel operation and remove them individually only after production migration and stable family-device rollout.
+### Patch 0059 laundry interaction correction
+- Short tap on either bell now cycles all three modes in order: `On -> Mute once -> Always off -> On`.
+- Entering either muted mode dismisses an existing persistent completion notification.
+- Reset and bell chips use the same outlined 28 px, 6 px radius visual pattern as the established `-`/`+` controls. Reset keeps the neutral icon color; the bell additionally uses amber for `On`, grey for `Mute once`, and red for `Always off`.
+- Phase 3 remains open until the already listed functional acceptance gates are complete.

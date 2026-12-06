@@ -267,44 +267,36 @@ script:
       data:
         notification_id: dryer_finished
   washing_machine_toggle_notification_mode:
-    alias: Washing machine toggle notification mode
+    alias: Washing machine cycle notification mode
     mode: single
     sequence:
-    - choose:
-      - conditions: '{{ is_state("input_select.washing_machine_notification_mode", "On") }}'
-        sequence:
-        - action: input_select.select_option
-          target:
-            entity_id: input_select.washing_machine_notification_mode
-          data:
-            option: Mute once
-        - action: persistent_notification.dismiss
-          data:
-            notification_id: washing_machine_finished
-      default:
-      - action: input_select.select_option
-        target:
-          entity_id: input_select.washing_machine_notification_mode
+    - variables:
+        next_mode: '{% set current = states("input_select.washing_machine_notification_mode") %}{% if current == "On" %}Mute once{% elif current == "Mute once" %}Always off{% else %}On{% endif %}'
+    - action: input_select.select_option
+      target:
+        entity_id: input_select.washing_machine_notification_mode
+      data:
+        option: '{{ next_mode }}'
+    - if:
+      - '{{ next_mode != "On" }}'
+      then:
+      - action: persistent_notification.dismiss
         data:
-          option: 'On'
+          notification_id: washing_machine_finished
   dryer_toggle_notification_mode:
-    alias: Dryer toggle notification mode
+    alias: Dryer cycle notification mode
     mode: single
     sequence:
-    - choose:
-      - conditions: '{{ is_state("input_select.dryer_notification_mode", "On") }}'
-        sequence:
-        - action: input_select.select_option
-          target:
-            entity_id: input_select.dryer_notification_mode
-          data:
-            option: Mute once
-        - action: persistent_notification.dismiss
-          data:
-            notification_id: dryer_finished
-      default:
-      - action: input_select.select_option
-        target:
-          entity_id: input_select.dryer_notification_mode
+    - variables:
+        next_mode: '{% set current = states("input_select.dryer_notification_mode") %}{% if current == "On" %}Mute once{% elif current == "Mute once" %}Always off{% else %}On{% endif %}'
+    - action: input_select.select_option
+      target:
+        entity_id: input_select.dryer_notification_mode
+      data:
+        option: '{{ next_mode }}'
+    - if:
+      - '{{ next_mode != "On" }}'
+      then:
+      - action: persistent_notification.dismiss
         data:
-          option: 'On'
+          notification_id: dryer_finished

@@ -112,18 +112,18 @@ views:
               hold_action:
                 action: none
               card_mod:
-                style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; --chip-border-width: 0px; --chip-box-shadow: none; --chip-background: transparent; }'
+                style: 'ha-card { border: 1px solid rgba(var(--rgb-primary-text-color), 0.28) !important; border-radius: 6px !important; box-shadow: none !important; background: transparent !important; --chip-border-width: 0px; --chip-box-shadow: none; --chip-background: transparent; }'
             - type: template
               entity: input_select.washing_machine_notification_mode
               icon: '{{ {"On":"mdi:bell-ring-outline","Mute once":"mdi:bell-sleep-outline","Always off":"mdi:bell-off-outline"}.get(states(entity), "mdi:bell-alert-outline") }}'
-              icon_color: '{{ {"On":"amber","Mute once":"grey","Always off":"red"}.get(states(entity), "red") }}'
               tap_action:
                 action: perform-action
                 perform_action: script.washing_machine_toggle_notification_mode
               hold_action:
                 action: more-info
               card_mod:
-                style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; --chip-border-width: 0px; --chip-box-shadow: none; --chip-background: transparent; }'
+                style: 'ha-card { border: 1px solid rgba(var(--rgb-primary-text-color), 0.28) !important; border-radius: 6px !important; box-shadow: none !important; background: transparent !important; --chip-border-width: 0px; --chip-box-shadow: none; --chip-background: transparent; }'
+              icon_color: '{{ {"On":"amber","Mute once":"grey","Always off":"red"}.get(states(entity), "red") }}'
             card_mod:
               style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 8px 0 0 !important; display: flex; align-items: center; justify-content: flex-end; width: 100%; height: 100%; --chip-height: 28px; --chip-icon-size: 14px; --chip-border-radius: 6px; --chip-spacing: 3px; }'
         - type: custom:stack-in-card
@@ -154,18 +154,18 @@ views:
               hold_action:
                 action: none
               card_mod:
-                style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; --chip-border-width: 0px; --chip-box-shadow: none; --chip-background: transparent; }'
+                style: 'ha-card { border: 1px solid rgba(var(--rgb-primary-text-color), 0.28) !important; border-radius: 6px !important; box-shadow: none !important; background: transparent !important; --chip-border-width: 0px; --chip-box-shadow: none; --chip-background: transparent; }'
             - type: template
               entity: input_select.dryer_notification_mode
               icon: '{{ {"On":"mdi:bell-ring-outline","Mute once":"mdi:bell-sleep-outline","Always off":"mdi:bell-off-outline"}.get(states(entity), "mdi:bell-alert-outline") }}'
-              icon_color: '{{ {"On":"amber","Mute once":"grey","Always off":"red"}.get(states(entity), "red") }}'
               tap_action:
                 action: perform-action
                 perform_action: script.dryer_toggle_notification_mode
               hold_action:
                 action: more-info
               card_mod:
-                style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; --chip-border-width: 0px; --chip-box-shadow: none; --chip-background: transparent; }'
+                style: 'ha-card { border: 1px solid rgba(var(--rgb-primary-text-color), 0.28) !important; border-radius: 6px !important; box-shadow: none !important; background: transparent !important; --chip-border-width: 0px; --chip-box-shadow: none; --chip-background: transparent; }'
+              icon_color: '{{ {"On":"amber","Mute once":"grey","Always off":"red"}.get(states(entity), "red") }}'
             card_mod:
               style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 8px 0 0 !important; display: flex; align-items: center; justify-content: flex-end; width: 100%; height: 100%; --chip-height: 28px; --chip-icon-size: 14px; --chip-border-radius: 6px; --chip-spacing: 3px; }'
       - type: custom:stack-in-card
