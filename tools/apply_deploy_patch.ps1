@@ -48,6 +48,7 @@ $PackageFiles = @(
     'config/packages/l0/ground_floor_environment.yaml',
     'config/packages/l0/ground_floor_controls.yaml',
     'config/packages/l0/laundry_appliances.yaml',
+    'config/packages/l0/heating_shadow.yaml',
     'config/packages/l2/lotta_window_heating.yaml',
     'config/packages/l1/pilot_l1.yaml',
     'config/packages/l1/office.yaml',

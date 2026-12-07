@@ -1,0 +1,112 @@
+# Phase 4 shadow mode only. This package never commands a heating actuator or pump.
+input_number:
+  kitchen_heating_shadow_target:
+    name: Kitchen heating shadow target
+    min: 16
+    max: 24
+    step: 0.5
+    initial: 21.5
+    unit_of_measurement: °C
+  living_room_heating_shadow_target:
+    name: Living Room heating shadow target
+    min: 16
+    max: 24
+    step: 0.5
+    initial: 21.5
+    unit_of_measurement: °C
+
+input_boolean:
+  heating_shadow_pump_demand:
+    name: Heating shadow pump demand
+    initial: false
+
+template:
+  - trigger:
+      - trigger: homeassistant
+        event: start
+      - trigger: state
+        entity_id:
+          - sensor.kitchen_temperature_mqtt
+          - sensor.living_room_temperature_mqtt
+          - input_number.kitchen_heating_shadow_target
+          - input_number.living_room_heating_shadow_target
+    binary_sensor:
+      - name: Kitchen heating shadow demand
+        unique_id: ha_test_kitchen_heating_shadow_demand
+        device_class: heat
+        availability: >-
+          {{ states('sensor.kitchen_temperature_mqtt')
+             not in ['unknown', 'unavailable', 'none', ''] }}
+        state: >-
+          {% set current = states('sensor.kitchen_temperature_mqtt') | float(0) %}
+          {% set target = states('input_number.kitchen_heating_shadow_target') | float(21.5) %}
+          {% if current <= target - 0.1 %}
+            true
+          {% elif current >= target %}
+            false
+          {% else %}
+            {{ this.state == 'on' }}
+          {% endif %}
+        attributes:
+          current_temperature: "{{ states('sensor.kitchen_temperature_mqtt') | float(none) }}"
+          target_temperature: "{{ states('input_number.kitchen_heating_shadow_target') | float(21.5) }}"
+          production_actuator: switch.sonoff_12
+          mode: shadow_only
+      - name: Living Room heating shadow demand
+        unique_id: ha_test_living_room_heating_shadow_demand
+        device_class: heat
+        availability: >-
+          {{ states('sensor.living_room_temperature_mqtt')
+             not in ['unknown', 'unavailable', 'none', ''] }}
+        state: >-
+          {% set current = states('sensor.living_room_temperature_mqtt') | float(0) %}
+          {% set target = states('input_number.living_room_heating_shadow_target') | float(21.5) %}
+          {% if current <= target - 0.1 %}
+            true
+          {% elif current >= target %}
+            false
+          {% else %}
+            {{ this.state == 'on' }}
+          {% endif %}
+        attributes:
+          current_temperature: "{{ states('sensor.living_room_temperature_mqtt') | float(none) }}"
+          target_temperature: "{{ states('input_number.living_room_heating_shadow_target') | float(21.5) }}"
+          production_actuator: switch.sonoff_11
+          mode: shadow_only
+  - binary_sensor:
+      - name: Heating shadow raw pump demand
+        unique_id: ha_test_heating_shadow_raw_pump_demand
+        state: >-
+          {{ is_state('binary_sensor.kitchen_heating_shadow_demand', 'on')
+             or is_state('binary_sensor.living_room_heating_shadow_demand', 'on') }}
+        attributes:
+          production_pump: switch.lsc_1_heizung_pumpe
+          mode: shadow_only
+
+automation:
+  - id: heating_shadow_pump_on_after_10_seconds
+    alias: Heating shadow pump on after 10 seconds
+    mode: restart
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.heating_shadow_raw_pump_demand
+        to: "on"
+        for: "00:00:10"
+    actions:
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.heating_shadow_pump_demand
+  - id: heating_shadow_pump_off_after_10_seconds
+    alias: Heating shadow pump off after 10 seconds
+    mode: restart
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.heating_shadow_raw_pump_demand
+        to: "off"
+        for: "00:00:10"
+    actions:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.heating_shadow_pump_demand
+
+# Safety invariant: no switch.*, climate.*, MQTT command topic, or device action is targeted.
