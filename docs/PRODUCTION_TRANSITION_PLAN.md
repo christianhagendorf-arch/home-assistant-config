@@ -95,3 +95,8 @@ Required action list before final production handover:
 - Entering either muted mode dismisses an existing persistent completion notification.
 - Reset and bell chips use the same outlined 28 px, 6 px radius visual pattern as the established `-`/`+` controls. Reset keeps the neutral icon color; the bell additionally uses amber for `On`, grey for `Mute once`, and red for `Always off`.
 - Phase 3 remains open until the already listed functional acceptance gates are complete.
+### Patch 0060 motion availability and window-heating controls
+- HWR and Guest Bathroom MQTT motion availability now extracts `state` from the retained Zigbee2MQTT JSON payload `{"state":"online"}`.
+- Lotta window-heating `-` and `+` buttons call server-side scripts that provide a numeric float to `climate.set_temperature`; dashboard templates no longer pass an untyped string.
+- Temperature bounds remain 16-24 °C, step 0.5 °C, fallback/default 17 °C.
+- Phase 3 remains open until HWR and Guest Bathroom motion auto-off behavior is accepted.

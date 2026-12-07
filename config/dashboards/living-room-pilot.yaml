@@ -978,11 +978,7 @@ views:
               icon: mdi:minus
               tap_action:
                 action: perform-action
-                perform_action: climate.set_temperature
-                target:
-                  entity_id: climate.lotta_window_heating
-                data:
-                  temperature: '{{ [state_attr("climate.lotta_window_heating", "temperature") | float(17) - 0.5, 16] | max }}'
+                perform_action: script.lotta_window_heating_decrease_temperature
             - type: template
               content: '{{ state_attr("climate.lotta_window_heating", "temperature") | float(17) }}'
               tap_action:
@@ -991,11 +987,7 @@ views:
               icon: mdi:plus
               tap_action:
                 action: perform-action
-                perform_action: climate.set_temperature
-                target:
-                  entity_id: climate.lotta_window_heating
-                data:
-                  temperature: '{{ [state_attr("climate.lotta_window_heating", "temperature") | float(17) + 0.5, 24] | min }}'
+                perform_action: script.lotta_window_heating_increase_temperature
             card_mod:
               style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 8px 0 0 !important; display: flex; align-items: center; justify-content: flex-end; width: 100%; height: 100%; --chip-height: 28px; --chip-icon-size: 14px; --chip-border-radius: 6px; --chip-spacing: 3px; }'
       - type: custom:stack-in-card

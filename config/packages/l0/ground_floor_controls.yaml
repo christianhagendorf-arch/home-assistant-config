@@ -113,10 +113,12 @@ mqtt:
     value_template: '{{ value_json.occupancy }}'
     payload_on: true
     payload_off: false
-    availability_topic: zigbee2mqtt/motion_hwr/availability
     payload_available: online
     payload_not_available: offline
     device_class: motion
+    availability:
+    - topic: zigbee2mqtt/motion_hwr/availability
+      value_template: '{{ value_json.state }}'
   - name: Guest bathroom motion
     default_entity_id: binary_sensor.guest_bathroom_motion
     unique_id: ha_test_guest_bathroom_motion
@@ -124,10 +126,12 @@ mqtt:
     value_template: '{{ value_json.occupancy }}'
     payload_on: true
     payload_off: false
-    availability_topic: zigbee2mqtt/motion_gaestebad/availability
     payload_available: online
     payload_not_available: offline
     device_class: motion
+    availability:
+    - topic: zigbee2mqtt/motion_gaestebad/availability
+      value_template: '{{ value_json.state }}'
 automation:
 - id: kitchen_wall_switch_toggle_both_lights
   alias: Kitchen wall switch toggle both lights
