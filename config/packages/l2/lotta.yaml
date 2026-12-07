@@ -1,134 +1,95 @@
 mqtt:
   sensor:
-    - name: Lotta temperature MQTT
-      default_entity_id: sensor.lotta_temperature_mqtt
-      unique_id: ha_test_lotta_temperature_mqtt
-      state_topic: zigbee2mqtt/temp_lotta
-      value_template: "{{ value_json.temperature | float(none) }}"
-      availability:
-        - topic: zigbee2mqtt/bridge/state
-          value_template: "{{ value_json.state }}"
-        - topic: zigbee2mqtt/temp_lotta/availability
-          value_template: "{{ value_json.state }}"
-      availability_mode: all
-      payload_available: online
-      payload_not_available: offline
-      device_class: temperature
-      state_class: measurement
-      unit_of_measurement: "°C"
-
-    - name: Lotta humidity MQTT
-      default_entity_id: sensor.lotta_humidity_mqtt
-      unique_id: ha_test_lotta_humidity_mqtt
-      state_topic: zigbee2mqtt/temp_lotta
-      value_template: "{{ value_json.humidity | float(none) | round(0) }}"
-      availability:
-        - topic: zigbee2mqtt/bridge/state
-          value_template: "{{ value_json.state }}"
-        - topic: zigbee2mqtt/temp_lotta/availability
-          value_template: "{{ value_json.state }}"
-      availability_mode: all
-      payload_available: online
-      payload_not_available: offline
-      device_class: humidity
-      state_class: measurement
-      unit_of_measurement: "%"
-
-    - name: Lotta heating setpoint MQTT
-      default_entity_id: sensor.lotta_heating_setpoint_mqtt
-      unique_id: ha_test_lotta_heating_setpoint_mqtt
-      state_topic: zigbee2mqtt/thermostat_lotta
-      value_template: "{{ value_json.current_heating_setpoint | float(none) }}"
-      availability:
-        - topic: zigbee2mqtt/bridge/state
-          value_template: "{{ value_json.state }}"
-        - topic: zigbee2mqtt/thermostat_lotta/availability
-          value_template: "{{ value_json.state }}"
-      availability_mode: all
-      payload_available: online
-      payload_not_available: offline
-      device_class: temperature
-      state_class: measurement
-      unit_of_measurement: "°C"
-
-    - name: Lotta heating mode MQTT
-      default_entity_id: sensor.lotta_heating_mode_mqtt
-      unique_id: ha_test_lotta_heating_mode_mqtt
-      state_topic: zigbee2mqtt/thermostat_lotta
-      value_template: "{{ value_json.system_mode | default('unknown', true) }}"
-      availability:
-        - topic: zigbee2mqtt/bridge/state
-          value_template: "{{ value_json.state }}"
-        - topic: zigbee2mqtt/thermostat_lotta/availability
-          value_template: "{{ value_json.state }}"
-      availability_mode: all
-      payload_available: online
-      payload_not_available: offline
-
-    - name: Lotta window temperature MQTT
-      default_entity_id: sensor.lotta_window_temperature_mqtt
-      unique_id: ha_test_lotta_window_temperature_mqtt
-      state_topic: zigbee2mqtt/temp_lotta_fenster3
-      value_template: "{{ value_json.temperature | float(none) }}"
-      availability:
-        - topic: zigbee2mqtt/bridge/state
-          value_template: "{{ value_json.state }}"
-        - topic: zigbee2mqtt/temp_lotta_fenster3/availability
-          value_template: "{{ value_json.state }}"
-      availability_mode: all
-      payload_available: online
-      payload_not_available: offline
-      device_class: temperature
-      state_class: measurement
-      unit_of_measurement: "°C"
-
-    - name: Lotta window humidity MQTT
-      default_entity_id: sensor.lotta_window_humidity_mqtt
-      unique_id: ha_test_lotta_window_humidity_mqtt
-      state_topic: zigbee2mqtt/temp_lotta_fenster3
-      value_template: "{{ value_json.humidity | float(none) | round(0) }}"
-      availability:
-        - topic: zigbee2mqtt/bridge/state
-          value_template: "{{ value_json.state }}"
-        - topic: zigbee2mqtt/temp_lotta_fenster3/availability
-          value_template: "{{ value_json.state }}"
-      availability_mode: all
-      payload_available: online
-      payload_not_available: offline
-      device_class: humidity
-      state_class: measurement
-      unit_of_measurement: "%"
-
-    - name: Lotta window 3 temperature MQTT
-      default_entity_id: sensor.lotta_window_3_temperature_mqtt
-      unique_id: ha_test_lotta_window_3_temperature_mqtt
-      state_topic: zigbee2mqtt/temp_lotta_fenster3
-      value_template: "{{ value_json.temperature | float(none) }}"
-      availability:
-        - topic: zigbee2mqtt/bridge/state
-          value_template: "{{ value_json.state }}"
-        - topic: zigbee2mqtt/temp_lotta_fenster3/availability
-          value_template: "{{ value_json.state }}"
-      availability_mode: all
-      payload_available: online
-      payload_not_available: offline
-      device_class: temperature
-      state_class: measurement
-      unit_of_measurement: "°C"
-
-    - name: Lotta window 3 humidity MQTT
-      default_entity_id: sensor.lotta_window_3_humidity_mqtt
-      unique_id: ha_test_lotta_window_3_humidity_mqtt
-      state_topic: zigbee2mqtt/temp_lotta_fenster3
-      value_template: "{{ value_json.humidity | float(none) | round(0) }}"
-      availability:
-        - topic: zigbee2mqtt/bridge/state
-          value_template: "{{ value_json.state }}"
-        - topic: zigbee2mqtt/temp_lotta_fenster3/availability
-          value_template: "{{ value_json.state }}"
-      availability_mode: all
-      payload_available: online
-      payload_not_available: offline
-      device_class: humidity
-      state_class: measurement
-      unit_of_measurement: "%"
+  - name: Lotta temperature MQTT
+    default_entity_id: sensor.lotta_temperature_mqtt
+    unique_id: ha_test_lotta_temperature_mqtt
+    state_topic: zigbee2mqtt/temp_lotta
+    value_template: '{{ value_json.temperature | float(none) }}'
+    availability:
+    - topic: zigbee2mqtt/bridge/state
+      value_template: '{{ value_json.state }}'
+    - topic: zigbee2mqtt/temp_lotta/availability
+      value_template: '{{ value_json.state }}'
+    availability_mode: all
+    payload_available: online
+    payload_not_available: offline
+    device_class: temperature
+    state_class: measurement
+    unit_of_measurement: °C
+  - name: Lotta humidity MQTT
+    default_entity_id: sensor.lotta_humidity_mqtt
+    unique_id: ha_test_lotta_humidity_mqtt
+    state_topic: zigbee2mqtt/temp_lotta
+    value_template: '{{ value_json.humidity | float(none) | round(0) }}'
+    availability:
+    - topic: zigbee2mqtt/bridge/state
+      value_template: '{{ value_json.state }}'
+    - topic: zigbee2mqtt/temp_lotta/availability
+      value_template: '{{ value_json.state }}'
+    availability_mode: all
+    payload_available: online
+    payload_not_available: offline
+    device_class: humidity
+    state_class: measurement
+    unit_of_measurement: '%'
+  - name: Lotta heating setpoint MQTT
+    default_entity_id: sensor.lotta_heating_setpoint_mqtt
+    unique_id: ha_test_lotta_heating_setpoint_mqtt
+    state_topic: zigbee2mqtt/thermostat_lotta
+    value_template: '{{ value_json.current_heating_setpoint | float(none) }}'
+    availability:
+    - topic: zigbee2mqtt/bridge/state
+      value_template: '{{ value_json.state }}'
+    - topic: zigbee2mqtt/thermostat_lotta/availability
+      value_template: '{{ value_json.state }}'
+    availability_mode: all
+    payload_available: online
+    payload_not_available: offline
+    device_class: temperature
+    state_class: measurement
+    unit_of_measurement: °C
+  - name: Lotta heating mode MQTT
+    default_entity_id: sensor.lotta_heating_mode_mqtt
+    unique_id: ha_test_lotta_heating_mode_mqtt
+    state_topic: zigbee2mqtt/thermostat_lotta
+    value_template: '{{ value_json.system_mode | default(''unknown'', true) }}'
+    availability:
+    - topic: zigbee2mqtt/bridge/state
+      value_template: '{{ value_json.state }}'
+    - topic: zigbee2mqtt/thermostat_lotta/availability
+      value_template: '{{ value_json.state }}'
+    availability_mode: all
+    payload_available: online
+    payload_not_available: offline
+  - name: Lotta window temperature MQTT
+    default_entity_id: sensor.lotta_window_temperature_mqtt
+    unique_id: ha_test_lotta_window_temperature_mqtt
+    state_topic: zigbee2mqtt/temp_lotta_fenster3
+    value_template: '{{ value_json.temperature | float(none) }}'
+    availability:
+    - topic: zigbee2mqtt/bridge/state
+      value_template: '{{ value_json.state }}'
+    - topic: zigbee2mqtt/temp_lotta_fenster3/availability
+      value_template: '{{ value_json.state }}'
+    availability_mode: all
+    payload_available: online
+    payload_not_available: offline
+    device_class: temperature
+    state_class: measurement
+    unit_of_measurement: °C
+  - name: Lotta window humidity MQTT
+    default_entity_id: sensor.lotta_window_humidity_mqtt
+    unique_id: ha_test_lotta_window_humidity_mqtt
+    state_topic: zigbee2mqtt/temp_lotta_fenster3
+    value_template: '{{ value_json.humidity | float(none) | round(0) }}'
+    availability:
+    - topic: zigbee2mqtt/bridge/state
+      value_template: '{{ value_json.state }}'
+    - topic: zigbee2mqtt/temp_lotta_fenster3/availability
+      value_template: '{{ value_json.state }}'
+    availability_mode: all
+    payload_available: online
+    payload_not_available: offline
+    device_class: humidity
+    state_class: measurement
+    unit_of_measurement: '%'

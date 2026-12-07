@@ -120,3 +120,5 @@ Patch 0027 validates the broker, bridge, and two nearby temperature sensors with
 - Replace hall and guest-room simulations with real lighting and read-only climate telemetry.
 - Gate the hall wall switch and guest-room remote logic off by default for attended cutover from production.
 - Keep Tuya Local credentials UI-managed and outside Git.
+## Patch 0062
+Phase 3 is closed. Phase 4 floor-heating and shared-pump work is active. Only Kitchen/Living Room floor-heating previews remain.

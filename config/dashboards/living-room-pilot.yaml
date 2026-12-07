@@ -972,9 +972,9 @@ views:
               action: more-info
             card_mod:
               style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; min-width: 0; --card-primary-font-size: 12px; --card-secondary-font-size: 9px; } mushroom-state-item { min-height: 38px; }'
-            icon_color: '{% set t = states(''sensor.lotta_window_temperature_mqtt'') %}{% if t in [''unknown'',''unavailable'',''none'',''''] %}red{% elif is_state(entity, ''off'') %}grey{% elif state_attr(entity, ''hvac_action'') == ''heating'' %}amber{% else %}blue{% endif %}'
+            icon_color: '{% set t = states(''sensor.lotta_window_temperature_mqtt'') %}{% if t in [''unknown'',''unavailable'',''none'',''''] %}red{% elif is_state(entity, ''off'') %}grey{% elif state_attr(entity, ''hvac_action'') == ''heating'' %}var(--state-light-active-color){% else %}blue{% endif %}'
             badge_icon: '{% set t = states(''sensor.lotta_window_temperature_mqtt'') %}{% if t in [''unknown'',''unavailable'',''none'',''''] %}mdi:alert{% elif is_state(entity, ''off'') %}{% elif state_attr(entity, ''hvac_action'') == ''heating'' %}mdi:fire{% else %}mdi:clock-outline{% endif %}'
-            badge_color: '{% set t = states(''sensor.lotta_window_temperature_mqtt'') %}{% if t in [''unknown'',''unavailable'',''none'',''''] %}red{% elif is_state(entity, ''off'') %}grey{% elif state_attr(entity, ''hvac_action'') == ''heating'' %}amber{% else %}blue{% endif %}'
+            badge_color: '{% set t = states(''sensor.lotta_window_temperature_mqtt'') %}{% if t in [''unknown'',''unavailable'',''none'',''''] %}red{% elif is_state(entity, ''off'') %}grey{% elif state_attr(entity, ''hvac_action'') == ''heating'' %}var(--state-light-active-color){% else %}blue{% endif %}'
           - type: custom:mushroom-chips-card
             alignment: end
             chips:

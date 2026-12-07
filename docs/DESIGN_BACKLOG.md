@@ -160,3 +160,7 @@ Short working list for accepted design debt and later validation.
 - After local Tuya migrations are stable, assign fixed DHCP leases and block outbound internet access per Tuya device while preserving local access from `ha-test`; test restart and state recovery before making the block permanent.
 - Never store Tuya device IDs, local keys, or account credentials in Git.
 - Verify the perceived 600 ms office/bedroom OFF delay with an automation trace; do not alter the accepted selection state machine without timestamp evidence.
+## Patch 0062 backlog
+- Add richer Laundry status icons/colors later.
+- Replace persistent completion messages with mobile-app notifications.
+- Remove final floor-heating previews only after Phase 4 acceptance.
