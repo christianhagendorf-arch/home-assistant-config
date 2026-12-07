@@ -963,14 +963,18 @@ views:
           - type: custom:mushroom-template-card
             entity: climate.lotta_window_heating
             primary: Fensterheizung
-            secondary: '{{ state_attr(entity, "temperature") | float(17) }} °C'
-            icon: mdi:window-closed-variant
+            secondary: '{% set t = states(''sensor.lotta_window_temperature_mqtt'') %}{% set h = states(''sensor.lotta_window_humidity_mqtt'') %}{% set valid_t = t not in [''unknown'',''unavailable'',''none'',''''] %}{% set valid_h = h not in [''unknown'',''unavailable'',''none'',''''] %}{% if not valid_t %}– °C{% else %}{{ t | float | round(1) }} °C{% endif %} · {% if not valid_h %}– %{% else %}{{ h | float | round(0) }} %{% endif %} · {% if not valid_t %}FEHLER{% elif is_state(entity, ''off'') %}AUS{% elif state_attr(entity, ''hvac_action'') == ''heating'' %}HEIZT{% else %}AUTO{% endif %}'
+            icon: mdi:window-closed
             tap_action:
-              action: more-info
+              action: perform-action
+              perform_action: script.lotta_window_heating_toggle_hvac
             hold_action:
               action: more-info
             card_mod:
               style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; min-width: 0; --card-primary-font-size: 12px; --card-secondary-font-size: 9px; } mushroom-state-item { min-height: 38px; }'
+            icon_color: '{% set t = states(''sensor.lotta_window_temperature_mqtt'') %}{% if t in [''unknown'',''unavailable'',''none'',''''] %}red{% elif is_state(entity, ''off'') %}grey{% elif state_attr(entity, ''hvac_action'') == ''heating'' %}amber{% else %}blue{% endif %}'
+            badge_icon: '{% set t = states(''sensor.lotta_window_temperature_mqtt'') %}{% if t in [''unknown'',''unavailable'',''none'',''''] %}mdi:alert{% elif is_state(entity, ''off'') %}{% elif state_attr(entity, ''hvac_action'') == ''heating'' %}mdi:fire{% else %}mdi:clock-outline{% endif %}'
+            badge_color: '{% set t = states(''sensor.lotta_window_temperature_mqtt'') %}{% if t in [''unknown'',''unavailable'',''none'',''''] %}red{% elif is_state(entity, ''off'') %}grey{% elif state_attr(entity, ''hvac_action'') == ''heating'' %}amber{% else %}blue{% endif %}'
           - type: custom:mushroom-chips-card
             alignment: end
             chips:

@@ -100,3 +100,10 @@ Required action list before final production handover:
 - Lotta window-heating `-` and `+` buttons call server-side scripts that provide a numeric float to `climate.set_temperature`; dashboard templates no longer pass an untyped string.
 - Temperature bounds remain 16-24 °C, step 0.5 °C, fallback/default 17 °C.
 - Phase 3 remains open until HWR and Guest Bathroom motion auto-off behavior is accepted.
+### Patch 0060 Lotta regular-heating presentation correction
+- Lotta window heating keeps the window main icon but follows the regular-heating information hierarchy.
+- Short tap toggles `off` and `heat` (shown as AUS/AUTO); long press opens More Info.
+- Badge: no badge while off, clock while automatic/idle, flame while heating, warning on invalid temperature input.
+- Main icon/badge colors: grey off, blue automatic/idle, amber heating, red fault.
+- Secondary shows window temperature, window humidity, and AUS/AUTO/HEIZT/FEHLER.
+- Target controls remain `- | target | +`, with server-side numeric scripts and 16-24 °C bounds.

@@ -75,3 +75,21 @@ script:
         entity_id: climate.lotta_window_heating
       data:
         temperature: '{{ next_target | float }}'
+  lotta_window_heating_toggle_hvac:
+    alias: Lotta window heating toggle HVAC
+    mode: single
+    sequence:
+    - choose:
+      - conditions: '{{ is_state("climate.lotta_window_heating", "off") }}'
+        sequence:
+        - action: climate.set_hvac_mode
+          target:
+            entity_id: climate.lotta_window_heating
+          data:
+            hvac_mode: heat
+      default:
+      - action: climate.set_hvac_mode
+        target:
+          entity_id: climate.lotta_window_heating
+        data:
+          hvac_mode: 'off'
