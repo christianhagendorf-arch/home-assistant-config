@@ -18,6 +18,7 @@ param(
         'tools/deploy_ha_test.py',
         'tools/apply_deploy_patch.ps1',
         'tools/finalize_patch_transform.ps1',
+        'tools/invoke_patch_file_transform.ps1',
         'docs/README.md',
         'docs/DESIGN_BACKLOG.md',
         'docs/ROADMAP.md',
