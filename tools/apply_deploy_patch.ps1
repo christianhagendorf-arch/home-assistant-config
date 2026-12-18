@@ -88,7 +88,7 @@ function Invoke-Native {
     $nativeOutput | ForEach-Object { Write-Host $_ }
     if ($nativeExitCode -ne 0) {
         throw "Command failed (exit code $nativeExitCode): $FilePath $($Arguments -join ' ')"
-    }"
+    }
 }
 
 function Get-TrackedStatus {
