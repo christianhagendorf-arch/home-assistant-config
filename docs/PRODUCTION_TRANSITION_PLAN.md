@@ -19,3 +19,12 @@ Map sensors, actuators, shared pump, hysteresis, minimum times, lead/lag, failur
 - Rollback: disable the test gate and restore the production controller under attended supervision; do not assume turning off the gate de-energizes physical outputs.
 - OPEN / BLOCKING before real enable: verify actual switch entity IDs and on/off polarity; enumerate and disable every production writer; prove pump hydraulics (minimum on/off, pump lead/lag, anti-short-cycle, valve travel and flow protection); confirm HA restart/network/MQTT loss behavior, actuator availability, manual overrides, physical fail states, and rollback. The 10 s and 60 s durations are **provisional design values**, not validated requirements.
 - Do not run live actuator tests, enable the gate, or treat this as production-cutover acceptance until the open items are resolved.
+
+## Patch 0069 - valve-first timing and pump coordination
+- Source baseline: 0067, bd63140563c7. Thermoelectric normally-closed valves; shared pump; bypass confirmed by owner. Physical mapping confirmed by owner.
+- Valves follow shadow room demand immediately; pump starts after 120 s of uninterrupted shared demand, stops 5 s after final demand clears. Both durations are adjustable via helpers (0-300 s / 0-60 s). A new room demand during the stop delay cancels pump shutdown. A demand shorter than the start delay does not start the pump.
+- No additional minimum ON/OFF time is imposed. Pump flow and relay switching remain to be verified during attended cutover.
+- Current shadow design conservatively requires both room temperature inputs to be valid; if either is invalid, both outputs are closed while gate is ON. This limitation is intentional pending independently validated per-room fail-safe behavior.
+- On restart the real-control gate is OFF. While OFF, this package sends no physical commands. Turning gate OFF does not stop already energized outputs: a coordinated owner handover and rollback remain mandatory.
+- Live pump-state sensing is used for phase indication, not proof of hydraulic flow. The HA automation engine is not a safety-rated controller.
+- BLOCKED: live actuator switching, production-writer exclusion, relay failure tests, pump hydraulic proof, and rollback drill.

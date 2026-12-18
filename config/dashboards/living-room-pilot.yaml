@@ -1255,6 +1255,23 @@ views:
             action: none
           card_mod:
             style: 'ha-card { border: 0 !important; border-bottom: 1px solid var(--divider-color) !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; --card-primary-font-size: 12px; --card-secondary-font-size: 9px; } mushroom-state-item { min-height: 32px; padding: 2px 8px !important; }'
+        - type: entities
+          title: Heizungsdiagnose (Testsystem)
+          show_header_toggle: false
+          entities:
+          - entity: sensor.heating_control_phase
+            name: Steuerungsphase
+          - entity: input_boolean.heating_control_enabled
+            name: Reale Steuerung (nur Status)
+            type: simple-entity
+          - entity: binary_sensor.heating_shadow_inputs_ready
+            name: Sensoren bereit
+          - entity: binary_sensor.heating_shadow_raw_pump_demand
+            name: Pumpenanforderung
+          - entity: input_number.heating_pump_start_delay
+            name: Pumpenstart nach
+          - entity: input_number.heating_pump_stop_delay
+            name: Pumpenstopp nach
         - type: custom:mushroom-chips-card
           alignment: start
           chips:

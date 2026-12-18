@@ -1,13 +1,49 @@
-# Phase 4 real control candidate. Disabled until separately approved ownership handover.
-# NEVER add heating_control_enabled to shared bulk cutover scripts.
+# Phase 4 real heating controller candidate. NEVER enable before exclusive handover.
+# All actuator service calls are gated. Bulk cutover does not include this gate.
 input_boolean:
   heating_control_enabled:
     name: Heating control cutover
     initial: false
 
-# This is a provisional control sequence, not a certified production safety controller.
-# The production system remains authoritative until the attended handover gate is approved.
+input_number:
+  heating_pump_start_delay:
+    name: Heating pump start delay
+    min: 0
+    max: 300
+    step: 5
+    initial: 120
+    unit_of_measurement: s
+    mode: box
+  heating_pump_stop_delay:
+    name: Heating pump stop delay
+    min: 0
+    max: 60
+    step: 1
+    initial: 5
+    unit_of_measurement: s
+    mode: box
+
+template:
+  - sensor:
+      - name: Heating control phase
+        unique_id: ha_test_heating_control_phase
+        state: >-
+          {% if not is_state('input_boolean.heating_control_enabled', 'on') %}
+            disabled
+          {% elif not is_state('binary_sensor.heating_shadow_inputs_ready', 'on') %}
+            fault
+          {% elif is_state('binary_sensor.heating_shadow_raw_pump_demand', 'on') %}
+            {{ 'heating' if is_state('switch.lsc_1_heizung_pumpe', 'on') else 'pump_wait' }}
+          {% else %}
+            {{ 'pump_stop_wait' if is_state('switch.lsc_1_heizung_pumpe', 'on') else 'ready' }}
+          {% endif %}
+        attributes:
+          mode: candidate_not_commissioned
+          start_delay_seconds: "{{ states('input_number.heating_pump_start_delay') | int(120) }}"
+          stop_delay_seconds: "{{ states('input_number.heating_pump_stop_delay') | int(5) }}"
+
 automation:
+  # Valve outputs follow individual demand without an extra delay.
   - id: heating_control_reconcile
     alias: Heating control reconcile
     mode: restart
@@ -30,21 +66,7 @@ automation:
               - condition: state
                 entity_id: binary_sensor.heating_shadow_inputs_ready
                 state: "on"
-              - condition: state
-                entity_id: binary_sensor.heating_shadow_raw_pump_demand
-                state: "on"
             sequence:
-              # Pump lead: do not energize a room valve before pump has been requested.
-              - action: switch.turn_on
-                target:
-                  entity_id: switch.lsc_1_heizung_pumpe
-              - delay: "00:00:10"
-              - condition: state
-                entity_id: input_boolean.heating_control_enabled
-                state: "on"
-              - condition: state
-                entity_id: binary_sensor.heating_shadow_inputs_ready
-                state: "on"
               - choose:
                   - conditions:
                       - condition: state
@@ -72,19 +94,69 @@ automation:
                     target:
                       entity_id: switch.sonoff_11
         default:
-          # No valid demand: close valves, then allow a provisional 60 s pump overrun.
           - action: switch.turn_off
             target:
               entity_id:
                 - switch.sonoff_12
                 - switch.sonoff_11
-          - delay: "00:01:00"
+
+  # Demand changes cancel a pending timer; a running pump stays ON across room handovers.
+  - id: heating_control_pump_reconcile
+    alias: Heating control pump reconcile
+    mode: restart
+    triggers:
+      - trigger: state
+        entity_id:
+          - input_boolean.heating_control_enabled
+          - binary_sensor.heating_shadow_raw_pump_demand
+          - binary_sensor.heating_shadow_inputs_ready
+          - input_number.heating_pump_start_delay
+          - input_number.heating_pump_stop_delay
+      - trigger: homeassistant
+        event: start
+    conditions:
+      - condition: state
+        entity_id: input_boolean.heating_control_enabled
+        state: "on"
+    actions:
+      - choose:
+          - conditions:
+              - condition: state
+                entity_id: binary_sensor.heating_shadow_inputs_ready
+                state: "on"
+              - condition: state
+                entity_id: binary_sensor.heating_shadow_raw_pump_demand
+                state: "on"
+            sequence:
+              - if:
+                  - condition: state
+                    entity_id: switch.lsc_1_heizung_pumpe
+                    state: "off"
+                then:
+                  - delay:
+                      seconds: "{{ states('input_number.heating_pump_start_delay') | int(120) }}"
+                  - condition: state
+                    entity_id: input_boolean.heating_control_enabled
+                    state: "on"
+                  - condition: state
+                    entity_id: binary_sensor.heating_shadow_inputs_ready
+                    state: "on"
+                  - condition: state
+                    entity_id: binary_sensor.heating_shadow_raw_pump_demand
+                    state: "on"
+                  - action: switch.turn_on
+                    target:
+                      entity_id: switch.lsc_1_heizung_pumpe
+        default:
+          - delay:
+              seconds: "{{ states('input_number.heating_pump_stop_delay') | int(5) }}"
           - condition: state
             entity_id: input_boolean.heating_control_enabled
             state: "on"
-          - condition: state
-            entity_id: binary_sensor.heating_shadow_raw_pump_demand
-            state: "off"
+          - condition: template
+            value_template: >-
+              {{ not is_state('binary_sensor.heating_shadow_inputs_ready', 'on')
+                 or not is_state('binary_sensor.heating_shadow_raw_pump_demand', 'on') }}
           - action: switch.turn_off
             target:
               entity_id: switch.lsc_1_heizung_pumpe
