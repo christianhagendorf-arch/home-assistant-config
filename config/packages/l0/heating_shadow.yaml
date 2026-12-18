@@ -83,6 +83,37 @@ template:
           production_pump: switch.lsc_1_heizung_pumpe
           mode: shadow_only
 
+  # Read-only diagnostics for Phase 4 acceptance and future cutover planning.
+  - binary_sensor:
+      - name: Heating shadow inputs ready
+        unique_id: ha_test_heating_shadow_inputs_ready
+        state: >-
+          {{ is_number(states('sensor.kitchen_temperature_mqtt'))
+             and is_number(states('sensor.living_room_temperature_mqtt')) }}
+        attributes:
+          mode: shadow_only
+  - sensor:
+      - name: Kitchen heating shadow temperature delta
+        unique_id: ha_test_kitchen_heating_shadow_temperature_delta
+        unit_of_measurement: "°C"
+        state_class: measurement
+        availability: >-
+          {{ is_number(states('sensor.kitchen_temperature_mqtt'))
+             and is_number(states('input_number.kitchen_heating_shadow_target')) }}
+        state: >-
+          {{ (states('input_number.kitchen_heating_shadow_target') | float
+              - states('sensor.kitchen_temperature_mqtt') | float) | round(2) }}
+      - name: Living Room heating shadow temperature delta
+        unique_id: ha_test_living_room_heating_shadow_temperature_delta
+        unit_of_measurement: "°C"
+        state_class: measurement
+        availability: >-
+          {{ is_number(states('sensor.living_room_temperature_mqtt'))
+             and is_number(states('input_number.living_room_heating_shadow_target')) }}
+        state: >-
+          {{ (states('input_number.living_room_heating_shadow_target') | float
+              - states('sensor.living_room_temperature_mqtt') | float) | round(2) }}
+
 automation:
   - id: heating_shadow_pump_on_after_10_seconds
     alias: Heating shadow pump on after 10 seconds
