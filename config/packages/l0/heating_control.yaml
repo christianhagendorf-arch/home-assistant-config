@@ -1,0 +1,90 @@
+# Phase 4 real control candidate. Disabled until separately approved ownership handover.
+# NEVER add heating_control_enabled to shared bulk cutover scripts.
+input_boolean:
+  heating_control_enabled:
+    name: Heating control cutover
+    initial: false
+
+# This is a provisional control sequence, not a certified production safety controller.
+# The production system remains authoritative until the attended handover gate is approved.
+automation:
+  - id: heating_control_reconcile
+    alias: Heating control reconcile
+    mode: restart
+    triggers:
+      - trigger: state
+        entity_id:
+          - input_boolean.heating_control_enabled
+          - binary_sensor.kitchen_heating_shadow_demand
+          - binary_sensor.living_room_heating_shadow_demand
+          - binary_sensor.heating_shadow_inputs_ready
+      - trigger: homeassistant
+        event: start
+    conditions:
+      - condition: state
+        entity_id: input_boolean.heating_control_enabled
+        state: "on"
+    actions:
+      - choose:
+          - conditions:
+              - condition: state
+                entity_id: binary_sensor.heating_shadow_inputs_ready
+                state: "on"
+              - condition: state
+                entity_id: binary_sensor.heating_shadow_raw_pump_demand
+                state: "on"
+            sequence:
+              # Pump lead: do not energize a room valve before pump has been requested.
+              - action: switch.turn_on
+                target:
+                  entity_id: switch.lsc_1_heizung_pumpe
+              - delay: "00:00:10"
+              - condition: state
+                entity_id: input_boolean.heating_control_enabled
+                state: "on"
+              - condition: state
+                entity_id: binary_sensor.heating_shadow_inputs_ready
+                state: "on"
+              - choose:
+                  - conditions:
+                      - condition: state
+                        entity_id: binary_sensor.kitchen_heating_shadow_demand
+                        state: "on"
+                    sequence:
+                      - action: switch.turn_on
+                        target:
+                          entity_id: switch.sonoff_12
+                default:
+                  - action: switch.turn_off
+                    target:
+                      entity_id: switch.sonoff_12
+              - choose:
+                  - conditions:
+                      - condition: state
+                        entity_id: binary_sensor.living_room_heating_shadow_demand
+                        state: "on"
+                    sequence:
+                      - action: switch.turn_on
+                        target:
+                          entity_id: switch.sonoff_11
+                default:
+                  - action: switch.turn_off
+                    target:
+                      entity_id: switch.sonoff_11
+        default:
+          # No valid demand: close valves, then allow a provisional 60 s pump overrun.
+          - action: switch.turn_off
+            target:
+              entity_id:
+                - switch.sonoff_12
+                - switch.sonoff_11
+          - delay: "00:01:00"
+          - condition: state
+            entity_id: input_boolean.heating_control_enabled
+            state: "on"
+          - condition: state
+            entity_id: binary_sensor.heating_shadow_raw_pump_demand
+            state: "off"
+          - action: switch.turn_off
+            target:
+              entity_id: switch.lsc_1_heizung_pumpe

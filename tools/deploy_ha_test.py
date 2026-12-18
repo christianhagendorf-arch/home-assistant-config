@@ -25,6 +25,7 @@ PAYLOAD = (
     Path('packages/l0/ground_floor_controls.yaml'),
     Path('packages/l0/laundry_appliances.yaml'),
     Path('packages/l0/heating_shadow.yaml'),
+    Path('packages/l0/heating_control.yaml'),
     Path('packages/shared/cutover_bulk_controls.yaml'),
     Path('packages/l2/lotta_window_heating.yaml'),
     Path('packages/l1/pilot_l1.yaml'),
