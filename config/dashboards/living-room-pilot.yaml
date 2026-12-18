@@ -1259,6 +1259,38 @@ views:
           alignment: start
           chips:
           - type: template
+            entity: input_boolean.cutover_bulk_enable_armed
+            content: Freigabe
+            icon: mdi:shield-key-outline
+            icon_color: '{{ "amber" if is_state(entity, "on") else "grey" }}'
+            tap_action:
+              action: toggle
+              confirmation:
+                text: Nur freigeben, wenn alle 14 Funktionen von ha-test übernommen werden dürfen. Produktionsautomationen vorher abschalten!
+          - type: template
+            content: Alle aktivieren
+            icon: mdi:toggle-switch
+            icon_color: amber
+            tap_action:
+              action: perform-action
+              perform_action: script.cutover_bulk_enable_all
+              confirmation:
+                text: Wirklich alle 14 Cutover-Helfer aktivieren? Nur nach bestätigter Steuerungsübergabe von Produktion zu ha-test. Zuerst Freigabe einschalten.
+          - type: template
+            content: Alle deaktivieren
+            icon: mdi:toggle-switch-off-outline
+            icon_color: red
+            tap_action:
+              action: perform-action
+              perform_action: script.cutover_bulk_disable_all
+              confirmation:
+                text: Alle 14 Cutover-Helfer deaktivieren? Dies kann laufende Automationen und Benachrichtigungen beeinflussen.
+          card_mod:
+            style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 4px 8px !important; --chip-height: 30px; --chip-spacing: 4px; }'
+        - type: custom:mushroom-chips-card
+          alignment: start
+          chips:
+          - type: template
             entity: input_boolean.office_bedroom_wall_switch_enabled
             content: AZ/SZ
             icon: mdi:toggle-switch-variant

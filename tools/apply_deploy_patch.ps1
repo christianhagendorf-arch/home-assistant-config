@@ -49,6 +49,7 @@ $PackageFiles = @(
     'config/packages/l0/ground_floor_controls.yaml',
     'config/packages/l0/laundry_appliances.yaml',
     'config/packages/l0/heating_shadow.yaml',
+    'config/packages/shared/cutover_bulk_controls.yaml',
     'config/packages/l2/lotta_window_heating.yaml',
     'config/packages/l1/pilot_l1.yaml',
     'config/packages/l1/office.yaml',
@@ -82,8 +83,12 @@ function Invoke-Native {
         [Parameter(Mandatory = $true)][string]$FilePath,
         [Parameter(ValueFromRemainingArguments = $true)][string[]]$Arguments
     )
-    & $FilePath @Arguments
-    Assert-LastExitCode "$FilePath failed"
+    $nativeOutput = @(& $FilePath @Arguments 2>&1)
+    $nativeExitCode = $LASTEXITCODE
+    $nativeOutput | ForEach-Object { Write-Host $_ }
+    if ($nativeExitCode -ne 0) {
+        throw "Command failed (exit code $nativeExitCode): $FilePath $($Arguments -join ' ')"
+    }"
 }
 
 function Get-TrackedStatus {

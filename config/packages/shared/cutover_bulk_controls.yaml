@@ -1,0 +1,59 @@
+# Manual-only bulk cutover controls. No automation enables cutover helpers on restart.
+input_boolean:
+  cutover_bulk_enable_armed:
+    name: Cutover bulk enable armed
+    initial: false
+
+script:
+  cutover_bulk_disable_all:
+    alias: Cutover bulk disable all
+    mode: single
+    sequence:
+      - action: input_boolean.turn_off
+        target:
+          entity_id:
+            - input_boolean.dryer_auto_off_enabled
+            - input_boolean.dryer_monitoring_enabled
+            - input_boolean.guest_bathroom_motion_auto_off_enabled
+            - input_boolean.guest_room_remote_enabled
+            - input_boolean.kitchen_wall_switch_enabled
+            - input_boolean.l1_hall_wall_switch_enabled
+            - input_boolean.lene_wall_switch_enabled
+            - input_boolean.living_room_tv_board_button_enabled
+            - input_boolean.lotta_table_lamp_remote_enabled
+            - input_boolean.lotta_wall_switch_enabled
+            - input_boolean.lotta_window_heating_enabled
+            - input_boolean.office_bedroom_wall_switch_enabled
+            - input_boolean.utility_room_motion_auto_off_enabled
+            - input_boolean.washing_machine_monitoring_enabled
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.cutover_bulk_enable_armed
+
+  cutover_bulk_enable_all:
+    alias: Cutover bulk enable all
+    mode: single
+    sequence:
+      - condition: state
+        entity_id: input_boolean.cutover_bulk_enable_armed
+        state: "on"
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.cutover_bulk_enable_armed
+      - action: input_boolean.turn_on
+        target:
+          entity_id:
+            - input_boolean.dryer_auto_off_enabled
+            - input_boolean.dryer_monitoring_enabled
+            - input_boolean.guest_bathroom_motion_auto_off_enabled
+            - input_boolean.guest_room_remote_enabled
+            - input_boolean.kitchen_wall_switch_enabled
+            - input_boolean.l1_hall_wall_switch_enabled
+            - input_boolean.lene_wall_switch_enabled
+            - input_boolean.living_room_tv_board_button_enabled
+            - input_boolean.lotta_table_lamp_remote_enabled
+            - input_boolean.lotta_wall_switch_enabled
+            - input_boolean.lotta_window_heating_enabled
+            - input_boolean.office_bedroom_wall_switch_enabled
+            - input_boolean.utility_room_motion_auto_off_enabled
+            - input_boolean.washing_machine_monitoring_enabled
