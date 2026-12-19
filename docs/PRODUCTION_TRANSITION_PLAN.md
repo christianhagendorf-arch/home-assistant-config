@@ -37,3 +37,10 @@ Map sensors, actuators, shared pump, hysteresis, minimum times, lead/lag, failur
 - Disabling either interlock prevents further new commands from these automations, including OFF commands. It is **not** an emergency stop and may leave physical outputs in their last state. Production handover and rollback require supervised manual control.
 - Pending timers are cancelled when either interlock changes; the automation re-evaluates only while both are ON. Existing 120 s start and 5 s stop timing is unchanged.
 - CUTOVER BLOCKED until a live inventory confirms no additional production writers, production thermostats are switched OFF and verified (including periodic keep-alive), both pump automations are disabled, the three actuator states are checked, and a rollback operator is present. No remote or automatic cutover is authorized by this patch.
+
+## Patch 0071 - heating actuator entity staging
+- Tasmota Sonoff-11 and Sonoff-12 are defined as MQTT switch entities on ha-test using verified inventory state topics and command topics, `optimistic: false` and `retain: false`. The entities are **writable**, even while both heating-control gates are OFF: a manual Home Assistant switch service call bypasses the heating automation gates. Do not manually toggle them while production owns the valves.
+- LSC-1 pump is a UI-managed LocalTuya device. Device ID, local key, IP address, protocol version, and switch datapoint are NOT present in the source export. Configure it only through the installed LocalTuya integration on ha-test; never commit secrets or invent datapoint IDs. LocalTuya setup is a separate operator step, not completed by applying this patch.
+- Confirm whether the production LocalTuya instance and ha-test can both maintain local connections without disrupting pump control. Do not force a second connection during heating operation if the device only supports one client.
+- The technical-ready binary sensor remains OFF until all three entities are available; readiness does not prove exclusive ownership.
+- Both heating gates remain initialized OFF; no automatic control, no production modifications and no live actuator test are authorized.

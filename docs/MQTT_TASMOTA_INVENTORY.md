@@ -334,10 +334,10 @@ Tasmota devices: **31**
 - FullTopic: `%topic%/%prefix%/`
 - Observed responses: `stat/POWER; stat/RESULT; stat/STATUS; tele/LWT`
 - Command topics (documented, not used): `sonoff-11/cmnd/POWER`
-- Room: unknown
-- Function: unknown
+- Room: living room
+- Function: living room floor-heating valve
 - Migration owner: production
-- ha-test status: inventory only
+- ha-test status: MQTT switch entity in Patch 0071; writable commands remain production-owned until cutover
 - Review notes:
 
 ## Sonoff-12
@@ -348,10 +348,10 @@ Tasmota devices: **31**
 - FullTopic: `%topic%/%prefix%/`
 - Observed responses: `stat/POWER; stat/RESULT; stat/STATUS; tele/LWT`
 - Command topics (documented, not used): `sonoff-12/cmnd/POWER`
-- Room: unknown
-- Function: unknown
+- Room: kitchen
+- Function: kitchen floor-heating valve
 - Migration owner: production
-- ha-test status: inventory only
+- ha-test status: MQTT switch entity in Patch 0071; writable commands remain production-owned until cutover
 - Review notes:
 
 ## Sonoff-14

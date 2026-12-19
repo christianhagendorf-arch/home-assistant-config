@@ -8,6 +8,39 @@ input_boolean:
     name: Heating handover verified (manual)
     initial: false
 
+# The following MQTT entities expose writable commands. Production remains owner.
+# Do not use UI switch controls or enable either heating gate before handover.
+mqtt:
+  switch:
+    - name: Sonoff 11
+      default_entity_id: switch.sonoff_11
+      unique_id: ha_test_heating_sonoff_11
+      command_topic: sonoff-11/cmnd/POWER
+      state_topic: sonoff-11/stat/POWER
+      availability_topic: sonoff-11/tele/LWT
+      payload_on: "ON"
+      payload_off: "OFF"
+      state_on: "ON"
+      state_off: "OFF"
+      payload_available: Online
+      payload_not_available: Offline
+      optimistic: false
+      retain: false
+    - name: Sonoff 12
+      default_entity_id: switch.sonoff_12
+      unique_id: ha_test_heating_sonoff_12
+      command_topic: sonoff-12/cmnd/POWER
+      state_topic: sonoff-12/stat/POWER
+      availability_topic: sonoff-12/tele/LWT
+      payload_on: "ON"
+      payload_off: "OFF"
+      state_on: "ON"
+      state_off: "OFF"
+      payload_available: Online
+      payload_not_available: Offline
+      optimistic: false
+      retain: false
+
 input_number:
   heating_pump_start_delay:
     name: Heating pump start delay
