@@ -4,6 +4,9 @@ input_boolean:
   heating_control_enabled:
     name: Heating control cutover
     initial: false
+  heating_handover_verified:
+    name: Heating handover verified (manual)
+    initial: false
 
 input_number:
   heating_pump_start_delay:
@@ -24,12 +27,24 @@ input_number:
     mode: box
 
 template:
+  - binary_sensor:
+      - name: Heating cutover technical ready
+        unique_id: ha_test_heating_cutover_technical_ready
+        state: >-
+          {{ is_state('binary_sensor.heating_shadow_inputs_ready', 'on')
+             and states('switch.sonoff_11') in ['on', 'off']
+             and states('switch.sonoff_12') in ['on', 'off']
+             and states('switch.lsc_1_heizung_pumpe') in ['on', 'off'] }}
+        attributes:
+          note: Readiness does not verify exclusive ownership or hydraulic flow
   - sensor:
       - name: Heating control phase
         unique_id: ha_test_heating_control_phase
         state: >-
           {% if not is_state('input_boolean.heating_control_enabled', 'on') %}
             disabled
+          {% elif not is_state('input_boolean.heating_handover_verified', 'on') %}
+            handover_blocked
           {% elif not is_state('binary_sensor.heating_shadow_inputs_ready', 'on') %}
             fault
           {% elif is_state('binary_sensor.heating_shadow_raw_pump_demand', 'on') %}
@@ -51,6 +66,7 @@ automation:
       - trigger: state
         entity_id:
           - input_boolean.heating_control_enabled
+          - input_boolean.heating_handover_verified
           - binary_sensor.kitchen_heating_shadow_demand
           - binary_sensor.living_room_heating_shadow_demand
           - binary_sensor.heating_shadow_inputs_ready
@@ -59,6 +75,9 @@ automation:
     conditions:
       - condition: state
         entity_id: input_boolean.heating_control_enabled
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.heating_handover_verified
         state: "on"
     actions:
       - choose:
@@ -108,6 +127,7 @@ automation:
       - trigger: state
         entity_id:
           - input_boolean.heating_control_enabled
+          - input_boolean.heating_handover_verified
           - binary_sensor.heating_shadow_raw_pump_demand
           - binary_sensor.heating_shadow_inputs_ready
           - input_number.heating_pump_start_delay
@@ -117,6 +137,9 @@ automation:
     conditions:
       - condition: state
         entity_id: input_boolean.heating_control_enabled
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.heating_handover_verified
         state: "on"
     actions:
       - choose:
@@ -139,6 +162,9 @@ automation:
                     entity_id: input_boolean.heating_control_enabled
                     state: "on"
                   - condition: state
+                    entity_id: input_boolean.heating_handover_verified
+                    state: "on"
+                  - condition: state
                     entity_id: binary_sensor.heating_shadow_inputs_ready
                     state: "on"
                   - condition: state
@@ -152,6 +178,9 @@ automation:
               seconds: "{{ states('input_number.heating_pump_stop_delay') | int(5) }}"
           - condition: state
             entity_id: input_boolean.heating_control_enabled
+            state: "on"
+          - condition: state
+            entity_id: input_boolean.heating_handover_verified
             state: "on"
           - condition: template
             value_template: >-

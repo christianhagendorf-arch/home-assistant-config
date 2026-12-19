@@ -1266,6 +1266,11 @@ views:
             type: simple-entity
           - entity: binary_sensor.heating_shadow_inputs_ready
             name: Sensoren bereit
+          - entity: binary_sensor.heating_cutover_technical_ready
+            name: Technische Bereitschaft
+          - entity: input_boolean.heating_handover_verified
+            name: Übergabe bestätigt (nur Status)
+            type: simple-entity
           - entity: binary_sensor.heating_shadow_raw_pump_demand
             name: Pumpenanforderung
           - entity: input_number.heating_pump_start_delay
