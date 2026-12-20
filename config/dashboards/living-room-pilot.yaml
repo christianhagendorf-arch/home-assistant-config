@@ -1263,6 +1263,14 @@ views:
             name: Steuerungsphase
           - entity: sensor.heating_commissioning_status
             name: Inbetriebnahmestatus
+          - entity: sensor.heating_runtime_safety_summary
+            name: Laufzeit-Sicherheitsstatus
+          - entity: binary_sensor.heating_runtime_input_fault
+            name: Temperaturfehler
+          - entity: binary_sensor.heating_runtime_actuator_fault
+            name: Aktor nicht erreichbar
+          - entity: binary_sensor.heating_runtime_pump_feedback_fault
+            name: Pumpenabweichung
           - entity: binary_sensor.heating_kitchen_valve_feedback_mismatch
             name: Küche Schalterabweichung
           - entity: binary_sensor.heating_living_room_valve_feedback_mismatch

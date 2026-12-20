@@ -97,6 +97,58 @@ template:
              and actual != expected }}
         attributes:
           note: Electrical switch state only; not valve position or flow
+  # Passive runtime watchdog: never commands valves, pump, or cutover gates.
+  - binary_sensor:
+      - name: Heating runtime input fault
+        unique_id: ha_test_heating_runtime_input_fault
+        state: >-
+          {{ is_state('input_boolean.heating_control_enabled', 'on')
+             and is_state('input_boolean.heating_handover_verified', 'on')
+             and not is_state('binary_sensor.heating_shadow_inputs_ready', 'on') }}
+      - name: Heating runtime actuator fault
+        unique_id: ha_test_heating_runtime_actuator_fault
+        state: >-
+          {{ is_state('input_boolean.heating_control_enabled', 'on')
+             and is_state('input_boolean.heating_handover_verified', 'on')
+             and (states('switch.sonoff_11') not in ['on', 'off']
+                  or states('switch.sonoff_12') not in ['on', 'off']
+                  or states('switch.lsc_1_heating_pump') not in ['on', 'off']) }}
+      - name: Heating runtime pump feedback fault
+        unique_id: ha_test_heating_runtime_pump_feedback_fault
+        state: >-
+          {% set enabled = is_state('input_boolean.heating_control_enabled', 'on')
+             and is_state('input_boolean.heating_handover_verified', 'on') %}
+          {% set demand = states('binary_sensor.heating_shadow_raw_pump_demand') %}
+          {% set actual = states('switch.lsc_1_heating_pump') %}
+          {% set since = as_timestamp(now()) - as_timestamp(states.binary_sensor.heating_shadow_raw_pump_demand.last_changed, as_timestamp(now())) %}
+          {% set start = states('input_number.heating_pump_start_delay') | int(120) %}
+          {% set stop = states('input_number.heating_pump_stop_delay') | int(5) %}
+          {{ enabled and demand in ['on', 'off'] and actual in ['on', 'off']
+             and ((demand == 'on' and actual == 'off' and since > start + 45)
+                  or (demand == 'off' and actual == 'on' and since > stop + 45)) }}
+        attributes:
+          note: State comparison only; not a measurement of flow or actual valve travel
+  - sensor:
+      - name: Heating runtime safety summary
+        unique_id: ha_test_heating_runtime_safety_summary
+        state: >-
+          {% if not is_state('input_boolean.heating_control_enabled', 'on')
+             or not is_state('input_boolean.heating_handover_verified', 'on') %}
+            not_controlling
+          {% elif is_state('binary_sensor.heating_runtime_input_fault', 'on') %}
+            input_fault
+          {% elif is_state('binary_sensor.heating_runtime_actuator_fault', 'on') %}
+            actuator_unavailable
+          {% elif is_state('binary_sensor.heating_runtime_pump_feedback_fault', 'on') %}
+            pump_feedback_fault
+          {% elif is_state('binary_sensor.heating_kitchen_valve_feedback_mismatch', 'on')
+             or is_state('binary_sensor.heating_living_room_valve_feedback_mismatch', 'on') %}
+            valve_feedback_fault
+          {% else %}
+            no_detected_fault
+          {% endif %}
+        attributes:
+          note: Diagnostic only; no automatic recovery or safety-rated shutoff
   - sensor:
       - name: Heating commissioning status
         unique_id: ha_test_heating_commissioning_status
@@ -266,3 +318,44 @@ automation:
           - action: switch.turn_off
             target:
               entity_id: switch.lsc_1_heating_pump
+
+  - id: heating_runtime_fault_notification
+    alias: Heating runtime fault notification
+    mode: restart
+    triggers:
+      - trigger: state
+        entity_id:
+          - binary_sensor.heating_runtime_input_fault
+          - binary_sensor.heating_runtime_actuator_fault
+          - binary_sensor.heating_runtime_pump_feedback_fault
+          - binary_sensor.heating_kitchen_valve_feedback_mismatch
+          - binary_sensor.heating_living_room_valve_feedback_mismatch
+        to: "on"
+      - trigger: homeassistant
+        event: start
+    conditions:
+      - condition: state
+        entity_id: input_boolean.heating_control_enabled
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.heating_handover_verified
+        state: "on"
+      - condition: template
+        value_template: >-
+          {{ is_state('binary_sensor.heating_runtime_input_fault', 'on')
+             or is_state('binary_sensor.heating_runtime_actuator_fault', 'on')
+             or is_state('binary_sensor.heating_runtime_pump_feedback_fault', 'on')
+             or is_state('binary_sensor.heating_kitchen_valve_feedback_mismatch', 'on')
+             or is_state('binary_sensor.heating_living_room_valve_feedback_mismatch', 'on') }}
+    actions:
+      - action: persistent_notification.create
+        data:
+          notification_id: heating_runtime_fault
+          title: Heating runtime fault - manual action required
+          message: >-
+            {{ states('sensor.heating_runtime_safety_summary') }}.
+            Inspect the heating plant and controller traces. This alert does not
+            stop the pump or valves; follow the supervised rollback procedure.
+
+# Alert only. Does not disable the live controller or issue switch commands.
+# Re-evaluates on restart so persistent faults are not silently missed.
