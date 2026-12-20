@@ -1273,6 +1273,14 @@ views:
             type: simple-entity
           - entity: binary_sensor.heating_shadow_raw_pump_demand
             name: Pumpenanforderung
+          - entity: input_boolean.heating_shadow_pump_demand
+            name: Shadow-Pumpenbedarf
+            type: simple-entity
+          - entity: binary_sensor.heating_shadow_pump_mismatch
+            name: Shadow-Abweichung (>45 s)
+          - entity: switch.lsc_1_heating_pump
+            name: LSC-1 Pumpenstatus (nur Anzeige)
+            type: simple-entity
           - entity: input_number.heating_pump_start_delay
             name: Pumpenstart nach
           - entity: input_number.heating_pump_stop_delay

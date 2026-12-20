@@ -114,51 +114,80 @@ template:
           {{ (states('input_number.living_room_heating_shadow_target') | float
               - states('sensor.living_room_temperature_mqtt') | float) | round(2) }}
 
-automation:
-  - id: heating_shadow_pump_on_after_10_seconds
-    alias: Heating shadow pump on after 10 seconds
-    mode: restart
-    triggers:
-      - trigger: state
-        entity_id: binary_sensor.heating_shadow_raw_pump_demand
-        to: "on"
-        for: "00:00:10"
-    actions:
-      - condition: state
-        entity_id: binary_sensor.heating_shadow_inputs_ready
-        state: "on"
-      - action: input_boolean.turn_on
-        target:
-          entity_id: input_boolean.heating_shadow_pump_demand
-  - id: heating_shadow_pump_off_after_10_seconds
-    alias: Heating shadow pump off after 10 seconds
-    mode: restart
-    triggers:
-      - trigger: state
-        entity_id: binary_sensor.heating_shadow_raw_pump_demand
-        to: "off"
-        for: "00:00:10"
-    actions:
-      - action: input_boolean.turn_off
-        target:
-          entity_id: input_boolean.heating_shadow_pump_demand
+  # Independent diagnostics; a persistent mismatch is an error, not a command.
+  - binary_sensor:
+      - name: Heating shadow pump mismatch
+        unique_id: ha_test_heating_shadow_pump_mismatch
+        state: >-
+          {% set raw = states('binary_sensor.heating_shadow_raw_pump_demand') %}
+          {% set pump = states('input_boolean.heating_shadow_pump_demand') %}
+          {% set stable = (as_timestamp(now()) - as_timestamp(states.binary_sensor.heating_shadow_raw_pump_demand.last_changed, as_timestamp(now()))) > 45 %}
+          {{ stable and raw in ['on', 'off'] and pump in ['on', 'off'] and raw != pump }}
+        attributes:
+          note: Read-only; sustained mismatch beyond 45 seconds
 
-  - id: heating_shadow_pump_fail_closed_on_input_loss
-    alias: Heating shadow pump fail closed on input loss
+# One reconciler replaces the two edge-only automations and the old loss handler.
+# Periodic trigger repairs missed MQTT edges and restart races; it never targets hardware.
+automation:
+  - id: heating_shadow_pump_reconcile
+    alias: Heating shadow pump reconcile
     mode: restart
     triggers:
       - trigger: state
-        entity_id: binary_sensor.heating_shadow_inputs_ready
-        to: "off"
+        entity_id:
+          - binary_sensor.heating_shadow_raw_pump_demand
+          - binary_sensor.heating_shadow_inputs_ready
       - trigger: homeassistant
         event: start
-    conditions:
-      - condition: state
-        entity_id: binary_sensor.heating_shadow_inputs_ready
-        state: "off"
+      - trigger: time_pattern
+        seconds: "/30"
     actions:
-      - action: input_boolean.turn_off
-        target:
-          entity_id: input_boolean.heating_shadow_pump_demand
+      - choose:
+          - conditions:
+              - condition: template
+                value_template: >-
+                  {{ not is_state('binary_sensor.heating_shadow_inputs_ready', 'on') }}
+            sequence:
+              - if:
+                  - condition: state
+                    entity_id: input_boolean.heating_shadow_pump_demand
+                    state: "on"
+                then:
+                  - action: input_boolean.turn_off
+                    target:
+                      entity_id: input_boolean.heating_shadow_pump_demand
+          - conditions:
+              - condition: state
+                entity_id: binary_sensor.heating_shadow_raw_pump_demand
+                state: "on"
+            sequence:
+              - if:
+                  - condition: state
+                    entity_id: input_boolean.heating_shadow_pump_demand
+                    state: "off"
+                then:
+                  - delay: "00:00:10"
+                  - condition: state
+                    entity_id: binary_sensor.heating_shadow_inputs_ready
+                    state: "on"
+                  - condition: state
+                    entity_id: binary_sensor.heating_shadow_raw_pump_demand
+                    state: "on"
+                  - action: input_boolean.turn_on
+                    target:
+                      entity_id: input_boolean.heating_shadow_pump_demand
+        default:
+          - if:
+              - condition: state
+                entity_id: input_boolean.heating_shadow_pump_demand
+                state: "on"
+            then:
+              - delay: "00:00:10"
+              - condition: state
+                entity_id: binary_sensor.heating_shadow_raw_pump_demand
+                state: "off"
+              - action: input_boolean.turn_off
+                target:
+                  entity_id: input_boolean.heating_shadow_pump_demand
 
-# Safety invariant: no switch.*, climate.*, MQTT command topic, or device action is targeted.
+# Safety invariant: this package commands only the shadow input_boolean.

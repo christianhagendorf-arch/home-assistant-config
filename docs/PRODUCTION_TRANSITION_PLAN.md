@@ -52,3 +52,10 @@ Map sensors, actuators, shared pump, hysteresis, minimum times, lead/lag, failur
 - Historical references in the existing shadow package (`production_pump` metadata) and transition documentation intentionally continue to identify the production pump ID. These are not ha-test command targets.
 - The Tuya Local device is configured in the HA UI, not provisioned by this patch. Its ON state alone does not prove long-term dual-connection stability with production LocalTuya. Observe both integrations for reconnects before any attended cutover.
 - Both real-control gates remain OFF; no automatic or manual actuator switching is authorized by this patch.
+
+## Patch 0073 - shadow reconciliation and pump monitoring
+- The 0064 edge-only shadow pump ON/OFF automations and 0066 fail-close automation are replaced by **one** `heating_shadow_pump_reconcile` automation, triggered on raw-demand/input-readiness changes, HA start and every 30 seconds. This corrects the observed raw=ON / shadow=OFF state after restart or a missed edge.
+- If sensor readiness is OFF, shadow pump demand is forced OFF without waiting. Otherwise shadow demand follows stable raw demand after 10 seconds in either direction. An interrupted timer is re-evaluated on the next periodic trigger; maximum recovery latency is roughly 40 seconds in normal HA scheduling.
+- `binary_sensor.heating_shadow_pump_mismatch` flags a discrepancy lasting more than 45 seconds after the last raw-demand change; diagnostic only. The status card also shows the real LSC-1 pump state as read-only.
+- **No physical actuator, Tasmota command, Tuya Local command, or cutover-gate change** is introduced. The existing real-control 120/5-second logic is untouched.
+- Acceptance includes a restart with raw demand ON, loss-of-input fail-closed behavior if naturally observed, mismatch monitoring, and a read-only review of Tuya Local vs production LocalTuya connection stability.
