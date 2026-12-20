@@ -59,3 +59,11 @@ Map sensors, actuators, shared pump, hysteresis, minimum times, lead/lag, failur
 - `binary_sensor.heating_shadow_pump_mismatch` flags a discrepancy lasting more than 45 seconds after the last raw-demand change; diagnostic only. The status card also shows the real LSC-1 pump state as read-only.
 - **No physical actuator, Tasmota command, Tuya Local command, or cutover-gate change** is introduced. The existing real-control 120/5-second logic is untouched.
 - Acceptance includes a restart with raw demand ON, loss-of-input fail-closed behavior if naturally observed, mismatch monitoring, and a read-only review of Tuya Local vs production LocalTuya connection stability.
+
+## Patch 0074 - commissioning diagnostic package
+- Source 0073, commit 3a54ee705b6e. The test system retains valve-first demand and pump 120 s start / 5 s stop delay; both real-output gates default OFF. No physical actuator command or real automation sequence is changed in this patch.
+- Added read-only `sensor.heating_commissioning_status` and two valve switch-state mismatch binary sensors. Mismatch is checked only when both gates are ON and a demand has been stable for more than 30 s. It compares Tasmota electrical relay state, **not** physical valve travel, heating-water flow or pump hydraulic feedback.
+- The diagnostic dashboard displays these status sensors but no new cutover controls. The existing `binary_sensor.heating_cutover_technical_ready` checks entity availability only, not ownership.
+- **Cutover is not authorized by deployment or diagnostic PASS.** Productive generic thermostats have a 3-minute keep-alive, and pump automations depend on `switch.heizung_stellregler`. The operator must verify all writers are stopped and remain stopped for more than one keep-alive interval before handover.
+- Tuya Local on ha-test and LocalTuya on production may contend for the same LSC-1 connection. Verify stable production control and have a manual recovery path before any physical test.
+- Existing real controller limitations remain: no physical emergency stop on gate OFF, no guaranteed valve motion feedback, no safety-rated controller, no verified automatic recovery from actuator failures, and pump delays are not a hydraulic safety interlock. Physical commissioning requires attended observation and a separate GO decision.

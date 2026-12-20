@@ -70,7 +70,51 @@ template:
              and states('switch.lsc_1_heating_pump') in ['on', 'off'] }}
         attributes:
           note: Readiness does not verify exclusive ownership or hydraulic flow
+  - binary_sensor:
+      - name: Heating kitchen valve feedback mismatch
+        unique_id: ha_test_heating_kitchen_valve_feedback_mismatch
+        state: >-
+          {% set active = is_state('input_boolean.heating_control_enabled', 'on')
+             and is_state('input_boolean.heating_handover_verified', 'on') %}
+          {% set actual = states('switch.sonoff_12') %}
+          {% set expected = states('binary_sensor.kitchen_heating_shadow_demand') %}
+          {% set valid = actual in ['on', 'off'] and expected in ['on', 'off'] %}
+          {% set last = states.binary_sensor.kitchen_heating_shadow_demand.last_changed %}
+          {{ active and valid and (as_timestamp(now()) - as_timestamp(last, as_timestamp(now()))) > 30
+             and actual != expected }}
+        attributes:
+          note: Electrical switch state only; not valve position or flow
+      - name: Heating living room valve feedback mismatch
+        unique_id: ha_test_heating_living_room_valve_feedback_mismatch
+        state: >-
+          {% set active = is_state('input_boolean.heating_control_enabled', 'on')
+             and is_state('input_boolean.heating_handover_verified', 'on') %}
+          {% set actual = states('switch.sonoff_11') %}
+          {% set expected = states('binary_sensor.living_room_heating_shadow_demand') %}
+          {% set valid = actual in ['on', 'off'] and expected in ['on', 'off'] %}
+          {% set last = states.binary_sensor.living_room_heating_shadow_demand.last_changed %}
+          {{ active and valid and (as_timestamp(now()) - as_timestamp(last, as_timestamp(now()))) > 30
+             and actual != expected }}
+        attributes:
+          note: Electrical switch state only; not valve position or flow
   - sensor:
+      - name: Heating commissioning status
+        unique_id: ha_test_heating_commissioning_status
+        state: >-
+          {% if not is_state('input_boolean.heating_control_enabled', 'on') %}
+            disabled
+          {% elif not is_state('input_boolean.heating_handover_verified', 'on') %}
+            handover_not_verified
+          {% elif not is_state('binary_sensor.heating_cutover_technical_ready', 'on') %}
+            technical_not_ready
+          {% elif is_state('binary_sensor.heating_kitchen_valve_feedback_mismatch', 'on')
+               or is_state('binary_sensor.heating_living_room_valve_feedback_mismatch', 'on') %}
+            valve_feedback_mismatch
+          {% else %}
+            enabled_unverified_physical
+          {% endif %}
+        attributes:
+          note: This status does not prove exclusive controller ownership or hydraulic flow
       - name: Heating control phase
         unique_id: ha_test_heating_control_phase
         state: >-

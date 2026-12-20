@@ -1261,6 +1261,12 @@ views:
           entities:
           - entity: sensor.heating_control_phase
             name: Steuerungsphase
+          - entity: sensor.heating_commissioning_status
+            name: Inbetriebnahmestatus
+          - entity: binary_sensor.heating_kitchen_valve_feedback_mismatch
+            name: Küche Schalterabweichung
+          - entity: binary_sensor.heating_living_room_valve_feedback_mismatch
+            name: Wohnzimmer Schalterabweichung
           - entity: input_boolean.heating_control_enabled
             name: Reale Steuerung (nur Status)
             type: simple-entity
