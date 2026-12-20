@@ -44,3 +44,11 @@ Map sensors, actuators, shared pump, hysteresis, minimum times, lead/lag, failur
 - Confirm whether the production LocalTuya instance and ha-test can both maintain local connections without disrupting pump control. Do not force a second connection during heating operation if the device only supports one client.
 - The technical-ready binary sensor remains OFF until all three entities are available; readiness does not prove exclusive ownership.
 - Both heating gates remain initialized OFF; no automatic control, no production modifications and no live actuator test are authorized.
+
+## Patch 0072 - ha-test pump entity naming and Tuya Local integration
+- The test-system pump entity is `switch.lsc_1_heating_pump`, supplied by the UI-managed **Tuya Local** (`make-all/tuya-local`) integration. Its device name is `Heating pump switch`, and the operator confirmed an ON state, protocol 3.3 and switch DP1. Device ID, local key and IP are not stored in Git.
+- The production pump entity **remains** `switch.lsc_1_heizung_pumpe` and is managed by production LocalTuya (`rospogrigio/localtuya`). Never rename it or use the test-system ID on production.
+- All six references to the old pump ID in `config/packages/l0/heating_control.yaml` are replaced with the new test-system ID: real pump ON/OFF actions, state checks, technical readiness, and phase diagnostics.
+- Historical references in the existing shadow package (`production_pump` metadata) and transition documentation intentionally continue to identify the production pump ID. These are not ha-test command targets.
+- The Tuya Local device is configured in the HA UI, not provisioned by this patch. Its ON state alone does not prove long-term dual-connection stability with production LocalTuya. Observe both integrations for reconnects before any attended cutover.
+- Both real-control gates remain OFF; no automatic or manual actuator switching is authorized by this patch.

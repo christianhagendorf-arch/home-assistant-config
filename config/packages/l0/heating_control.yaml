@@ -67,7 +67,7 @@ template:
           {{ is_state('binary_sensor.heating_shadow_inputs_ready', 'on')
              and states('switch.sonoff_11') in ['on', 'off']
              and states('switch.sonoff_12') in ['on', 'off']
-             and states('switch.lsc_1_heizung_pumpe') in ['on', 'off'] }}
+             and states('switch.lsc_1_heating_pump') in ['on', 'off'] }}
         attributes:
           note: Readiness does not verify exclusive ownership or hydraulic flow
   - sensor:
@@ -81,9 +81,9 @@ template:
           {% elif not is_state('binary_sensor.heating_shadow_inputs_ready', 'on') %}
             fault
           {% elif is_state('binary_sensor.heating_shadow_raw_pump_demand', 'on') %}
-            {{ 'heating' if is_state('switch.lsc_1_heizung_pumpe', 'on') else 'pump_wait' }}
+            {{ 'heating' if is_state('switch.lsc_1_heating_pump', 'on') else 'pump_wait' }}
           {% else %}
-            {{ 'pump_stop_wait' if is_state('switch.lsc_1_heizung_pumpe', 'on') else 'ready' }}
+            {{ 'pump_stop_wait' if is_state('switch.lsc_1_heating_pump', 'on') else 'ready' }}
           {% endif %}
         attributes:
           mode: candidate_not_commissioned
@@ -186,7 +186,7 @@ automation:
             sequence:
               - if:
                   - condition: state
-                    entity_id: switch.lsc_1_heizung_pumpe
+                    entity_id: switch.lsc_1_heating_pump
                     state: "off"
                 then:
                   - delay:
@@ -205,7 +205,7 @@ automation:
                     state: "on"
                   - action: switch.turn_on
                     target:
-                      entity_id: switch.lsc_1_heizung_pumpe
+                      entity_id: switch.lsc_1_heating_pump
         default:
           - delay:
               seconds: "{{ states('input_number.heating_pump_stop_delay') | int(5) }}"
@@ -221,4 +221,4 @@ automation:
                  or not is_state('binary_sensor.heating_shadow_raw_pump_demand', 'on') }}
           - action: switch.turn_off
             target:
-              entity_id: switch.lsc_1_heizung_pumpe
+              entity_id: switch.lsc_1_heating_pump
