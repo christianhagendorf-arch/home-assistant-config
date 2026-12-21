@@ -47,7 +47,7 @@ input_number:
     min: 0
     max: 300
     step: 5
-    initial: 120
+    initial: 12
     unit_of_measurement: s
     mode: box
   heating_pump_stop_delay:
@@ -120,7 +120,11 @@ template:
              and is_state('input_boolean.heating_handover_verified', 'on') %}
           {% set demand = states('binary_sensor.heating_shadow_raw_pump_demand') %}
           {% set actual = states('switch.lsc_1_heating_pump') %}
-          {% set since = as_timestamp(now()) - as_timestamp(states.binary_sensor.heating_shadow_raw_pump_demand.last_changed, as_timestamp(now())) %}
+          {% set reference = [
+               as_timestamp(states.binary_sensor.heating_shadow_raw_pump_demand.last_changed, 0),
+               as_timestamp(states.input_boolean.heating_control_enabled.last_changed, 0),
+               as_timestamp(states.input_boolean.heating_handover_verified.last_changed, 0)] | max %}
+          {% set since = as_timestamp(now()) - reference %}
           {% set start = states('input_number.heating_pump_start_delay') | int(120) %}
           {% set stop = states('input_number.heating_pump_stop_delay') | int(5) %}
           {{ enabled and demand in ['on', 'off'] and actual in ['on', 'off']
@@ -353,9 +357,13 @@ automation:
           notification_id: heating_runtime_fault
           title: Heating runtime fault - manual action required
           message: >-
-            {{ states('sensor.heating_runtime_safety_summary') }}.
-            Inspect the heating plant and controller traces. This alert does not
-            stop the pump or valves; follow the supervised rollback procedure.
+            Trigger: {{ trigger.entity_id if trigger.platform == 'state' else 'HA startup' }}.
+            Current faults: input={{ states('binary_sensor.heating_runtime_input_fault') }},
+            actuator={{ states('binary_sensor.heating_runtime_actuator_fault') }},
+            pump={{ states('binary_sensor.heating_runtime_pump_feedback_fault') }},
+            kitchen={{ states('binary_sensor.heating_kitchen_valve_feedback_mismatch') }},
+            living={{ states('binary_sensor.heating_living_room_valve_feedback_mismatch') }}.
+            Inspect traces and physical outputs. This alert does not stop hardware.
 
 # Alert only. Does not disable the live controller or issue switch commands.
 # Re-evaluates on restart so persistent faults are not silently missed.
