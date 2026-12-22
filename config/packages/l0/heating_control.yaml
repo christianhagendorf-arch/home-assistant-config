@@ -140,8 +140,9 @@ template:
       - name: Heating runtime safety summary
         unique_id: ha_test_heating_runtime_safety_summary
         state: >-
-          {% if not is_state('input_boolean.heating_control_enabled', 'on')
-             or not is_state('input_boolean.heating_handover_verified', 'on') and is_state('input_boolean.heating_maintenance_mode', 'off') %}
+          {% if is_state('input_boolean.heating_maintenance_mode', 'on')
+             or not is_state('input_boolean.heating_control_enabled', 'on')
+             or not is_state('input_boolean.heating_handover_verified', 'on') %}
             not_controlling
           {% elif is_state('binary_sensor.heating_runtime_input_fault', 'on') %}
             input_fault
@@ -217,6 +218,9 @@ automation:
       - trigger: homeassistant
         event: start
     conditions:
+      - condition: state
+        entity_id: input_boolean.heating_maintenance_mode
+        state: "off"
       - condition: state
         entity_id: input_boolean.heating_control_enabled
         state: "on"
