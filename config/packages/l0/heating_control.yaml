@@ -1,23 +1,17 @@
-# Phase 4 real heating controller candidate. NEVER enable before exclusive handover.
-# All actuator service calls are gated. Bulk cutover does not include this gate.
+# EG heating controller on ha-test. Only one physical controller may own these actuators.
+# Maintenance mode is the only heating service interlock; not a hardware safety switch.
 input_boolean:
-  heating_control_enabled:
-    name: Heating control compatibility gate
-    initial: false
-  heating_handover_verified:
-    name: Heating handover compatibility gate
-    initial: false
   heating_maintenance_mode:
     name: Heating maintenance mode
     # No initial: HA restores last state. Set ON before deploying.
 
 
-# The following MQTT entities expose writable commands. Production remains owner.
-# Do not use UI switch controls or enable either heating gate before handover.
+# The following MQTT entities expose writable commands; ha-test owns heating after handover.
+# Do not enable competing production automations.
 mqtt:
   switch:
-    - name: Sonoff 11
-      default_entity_id: switch.sonoff_11
+    - name: Sonoff 11 living room heating valve
+      default_entity_id: switch.sonoff_11_living_room_heating_valve
       unique_id: ha_test_heating_sonoff_11
       command_topic: sonoff-11/cmnd/POWER
       state_topic: sonoff-11/stat/POWER
@@ -30,8 +24,8 @@ mqtt:
       payload_not_available: Offline
       optimistic: false
       retain: false
-    - name: Sonoff 12
-      default_entity_id: switch.sonoff_12
+    - name: Sonoff 12 kitchen heating valve
+      default_entity_id: switch.sonoff_12_kitchen_heating_valve
       unique_id: ha_test_heating_sonoff_12
       command_topic: sonoff-12/cmnd/POWER
       state_topic: sonoff-12/stat/POWER
@@ -68,9 +62,9 @@ template:
       - name: Heating cutover technical ready
         unique_id: ha_test_heating_cutover_technical_ready
         state: >-
-          {{ is_state('binary_sensor.heating_shadow_inputs_ready', 'on')
-             and states('switch.sonoff_11') in ['on', 'off']
-             and states('switch.sonoff_12') in ['on', 'off']
+          {{ is_state('binary_sensor.heating_inputs_ready', 'on')
+             and states('switch.sonoff_11_living_room_heating_valve') in ['on', 'off']
+             and states('switch.sonoff_12_kitchen_heating_valve') in ['on', 'off']
              and states('switch.lsc_1_heating_pump') in ['on', 'off'] }}
         attributes:
           note: Readiness does not verify exclusive ownership or hydraulic flow
@@ -78,12 +72,11 @@ template:
       - name: Heating kitchen valve feedback mismatch
         unique_id: ha_test_heating_kitchen_valve_feedback_mismatch
         state: >-
-          {% set active = is_state('input_boolean.heating_control_enabled', 'on')
-             and is_state('input_boolean.heating_handover_verified', 'on') and is_state('input_boolean.heating_maintenance_mode', 'off') %}
-          {% set actual = states('switch.sonoff_12') %}
-          {% set expected = states('binary_sensor.kitchen_heating_shadow_demand') %}
+          {% set active = is_state('input_boolean.heating_maintenance_mode', 'off') %}
+          {% set actual = states('switch.sonoff_12_kitchen_heating_valve') %}
+          {% set expected = states('binary_sensor.kitchen_heating_demand') %}
           {% set valid = actual in ['on', 'off'] and expected in ['on', 'off'] %}
-          {% set last = states.binary_sensor.kitchen_heating_shadow_demand.last_changed %}
+          {% set last = states.binary_sensor.kitchen_heating_demand.last_changed %}
           {{ active and valid and (as_timestamp(now()) - as_timestamp(last, as_timestamp(now()))) > 30
              and actual != expected }}
         attributes:
@@ -91,12 +84,11 @@ template:
       - name: Heating living room valve feedback mismatch
         unique_id: ha_test_heating_living_room_valve_feedback_mismatch
         state: >-
-          {% set active = is_state('input_boolean.heating_control_enabled', 'on')
-             and is_state('input_boolean.heating_handover_verified', 'on') and is_state('input_boolean.heating_maintenance_mode', 'off') %}
-          {% set actual = states('switch.sonoff_11') %}
-          {% set expected = states('binary_sensor.living_room_heating_shadow_demand') %}
+          {% set active = is_state('input_boolean.heating_maintenance_mode', 'off') %}
+          {% set actual = states('switch.sonoff_11_living_room_heating_valve') %}
+          {% set expected = states('binary_sensor.living_room_heating_demand') %}
           {% set valid = actual in ['on', 'off'] and expected in ['on', 'off'] %}
-          {% set last = states.binary_sensor.living_room_heating_shadow_demand.last_changed %}
+          {% set last = states.binary_sensor.living_room_heating_demand.last_changed %}
           {{ active and valid and (as_timestamp(now()) - as_timestamp(last, as_timestamp(now()))) > 30
              and actual != expected }}
         attributes:
@@ -106,28 +98,24 @@ template:
       - name: Heating runtime input fault
         unique_id: ha_test_heating_runtime_input_fault
         state: >-
-          {{ is_state('input_boolean.heating_control_enabled', 'on')
-             and is_state('input_boolean.heating_handover_verified', 'on') and is_state('input_boolean.heating_maintenance_mode', 'off')
-             and not is_state('binary_sensor.heating_shadow_inputs_ready', 'on') }}
+          {{ is_state('input_boolean.heating_maintenance_mode', 'off')
+             and not is_state('binary_sensor.heating_inputs_ready', 'on') }}
       - name: Heating runtime actuator fault
         unique_id: ha_test_heating_runtime_actuator_fault
         state: >-
-          {{ is_state('input_boolean.heating_control_enabled', 'on')
-             and is_state('input_boolean.heating_handover_verified', 'on') and is_state('input_boolean.heating_maintenance_mode', 'off')
-             and (states('switch.sonoff_11') not in ['on', 'off']
-                  or states('switch.sonoff_12') not in ['on', 'off']
+          {{ is_state('input_boolean.heating_maintenance_mode', 'off')
+             and (states('switch.sonoff_11_living_room_heating_valve') not in ['on', 'off']
+                  or states('switch.sonoff_12_kitchen_heating_valve') not in ['on', 'off']
                   or states('switch.lsc_1_heating_pump') not in ['on', 'off']) }}
       - name: Heating runtime pump feedback fault
         unique_id: ha_test_heating_runtime_pump_feedback_fault
         state: >-
-          {% set enabled = is_state('input_boolean.heating_control_enabled', 'on')
-             and is_state('input_boolean.heating_handover_verified', 'on') and is_state('input_boolean.heating_maintenance_mode', 'off') %}
-          {% set demand = states('binary_sensor.heating_shadow_raw_pump_demand') %}
+          {% set enabled = is_state('input_boolean.heating_maintenance_mode', 'off') %}
+          {% set demand = states('binary_sensor.heating_pump_demand') %}
           {% set actual = states('switch.lsc_1_heating_pump') %}
           {% set reference = [
-               as_timestamp(states.binary_sensor.heating_shadow_raw_pump_demand.last_changed, 0),
-               as_timestamp(states.input_boolean.heating_control_enabled.last_changed, 0),
-               as_timestamp(states.input_boolean.heating_handover_verified.last_changed, 0)] | max %}
+               as_timestamp(states.binary_sensor.heating_pump_demand.last_changed, 0),
+               as_timestamp(states.input_boolean.heating_maintenance_mode.last_changed, 0)] | max %}
           {% set since = as_timestamp(now()) - reference %}
           {% set start = states('input_number.heating_pump_start_delay') | int(120) %}
           {% set stop = states('input_number.heating_pump_stop_delay') | int(5) %}
@@ -140,9 +128,7 @@ template:
       - name: Heating runtime safety summary
         unique_id: ha_test_heating_runtime_safety_summary
         state: >-
-          {% if is_state('input_boolean.heating_maintenance_mode', 'on')
-             or not is_state('input_boolean.heating_control_enabled', 'on')
-             or not is_state('input_boolean.heating_handover_verified', 'on') %}
+          {% if is_state('input_boolean.heating_maintenance_mode', 'on') %}
             not_controlling
           {% elif is_state('binary_sensor.heating_runtime_input_fault', 'on') %}
             input_fault
@@ -162,10 +148,8 @@ template:
       - name: Heating commissioning status
         unique_id: ha_test_heating_commissioning_status
         state: >-
-          {% if not is_state('input_boolean.heating_control_enabled', 'on') %}
+          {% if is_state('input_boolean.heating_maintenance_mode', 'on') %}
             disabled
-          {% elif not is_state('input_boolean.heating_handover_verified', 'on') and is_state('input_boolean.heating_maintenance_mode', 'off') %}
-            handover_not_verified
           {% elif not is_state('binary_sensor.heating_cutover_technical_ready', 'on') %}
             technical_not_ready
           {% elif is_state('binary_sensor.heating_kitchen_valve_feedback_mismatch', 'on')
@@ -179,13 +163,11 @@ template:
       - name: Heating control phase
         unique_id: ha_test_heating_control_phase
         state: >-
-          {% if not is_state('input_boolean.heating_control_enabled', 'on') %}
+          {% if is_state('input_boolean.heating_maintenance_mode', 'on') %}
             disabled
-          {% elif not is_state('input_boolean.heating_handover_verified', 'on') and is_state('input_boolean.heating_maintenance_mode', 'off') %}
-            handover_blocked
-          {% elif not is_state('binary_sensor.heating_shadow_inputs_ready', 'on') %}
+          {% elif not is_state('binary_sensor.heating_inputs_ready', 'on') %}
             fault
-          {% elif is_state('binary_sensor.heating_shadow_raw_pump_demand', 'on') %}
+          {% elif is_state('binary_sensor.heating_pump_demand', 'on') %}
             {{ 'heating' if is_state('switch.lsc_1_heating_pump', 'on') else 'pump_wait' }}
           {% else %}
             {{ 'pump_stop_wait' if is_state('switch.lsc_1_heating_pump', 'on') else 'ready' }}
@@ -203,15 +185,13 @@ automation:
     triggers:
       - trigger: state
         entity_id:
-          - input_boolean.heating_control_enabled
-          - input_boolean.heating_handover_verified
-          - binary_sensor.kitchen_heating_shadow_demand
-          - binary_sensor.living_room_heating_shadow_demand
-          - binary_sensor.heating_shadow_inputs_ready
+          - binary_sensor.kitchen_heating_demand
+          - binary_sensor.living_room_heating_demand
+          - binary_sensor.heating_inputs_ready
       - trigger: state
         entity_id:
-          - switch.sonoff_11
-          - switch.sonoff_12
+          - switch.sonoff_11_living_room_heating_valve
+          - switch.sonoff_12_kitchen_heating_valve
           - input_boolean.heating_maintenance_mode
       - trigger: time_pattern
         minutes: "/2"
@@ -221,51 +201,65 @@ automation:
       - condition: state
         entity_id: input_boolean.heating_maintenance_mode
         state: "off"
-      - condition: state
-        entity_id: input_boolean.heating_control_enabled
-        state: "on"
-      - condition: state
-        entity_id: input_boolean.heating_handover_verified
-        state: "on"
     actions:
       - choose:
           - conditions:
               - condition: state
-                entity_id: binary_sensor.heating_shadow_inputs_ready
+                entity_id: binary_sensor.heating_inputs_ready
                 state: "on"
             sequence:
               - choose:
                   - conditions:
                       - condition: state
-                        entity_id: binary_sensor.kitchen_heating_shadow_demand
+                        entity_id: binary_sensor.kitchen_heating_demand
                         state: "on"
                     sequence:
-                      - action: switch.turn_on
-                        target:
-                          entity_id: switch.sonoff_12
+                      - if:
+                          - condition: state
+                            entity_id: switch.sonoff_12_kitchen_heating_valve
+                            state: "off"
+                        then:
+                          - action: switch.turn_on
+                            target:
+                              entity_id: switch.sonoff_12_kitchen_heating_valve
                 default:
-                  - action: switch.turn_off
-                    target:
-                      entity_id: switch.sonoff_12
+                  - if:
+                      - condition: state
+                        entity_id: switch.sonoff_12_kitchen_heating_valve
+                        state: "on"
+                    then:
+                      - action: switch.turn_off
+                        target:
+                          entity_id: switch.sonoff_12_kitchen_heating_valve
               - choose:
                   - conditions:
                       - condition: state
-                        entity_id: binary_sensor.living_room_heating_shadow_demand
+                        entity_id: binary_sensor.living_room_heating_demand
                         state: "on"
                     sequence:
-                      - action: switch.turn_on
-                        target:
-                          entity_id: switch.sonoff_11
+                      - if:
+                          - condition: state
+                            entity_id: switch.sonoff_11_living_room_heating_valve
+                            state: "off"
+                        then:
+                          - action: switch.turn_on
+                            target:
+                              entity_id: switch.sonoff_11_living_room_heating_valve
                 default:
-                  - action: switch.turn_off
-                    target:
-                      entity_id: switch.sonoff_11
+                  - if:
+                      - condition: state
+                        entity_id: switch.sonoff_11_living_room_heating_valve
+                        state: "on"
+                    then:
+                      - action: switch.turn_off
+                        target:
+                          entity_id: switch.sonoff_11_living_room_heating_valve
         default:
           - action: switch.turn_off
             target:
               entity_id:
-                - switch.sonoff_12
-                - switch.sonoff_11
+                - switch.sonoff_12_kitchen_heating_valve
+                - switch.sonoff_11_living_room_heating_valve
 
   # Demand changes cancel a pending timer; a running pump stays ON across room handovers.
   - id: heating_control_pump_reconcile
@@ -275,20 +269,18 @@ automation:
     triggers:
       - trigger: state
         entity_id:
-          - input_boolean.heating_control_enabled
-          - input_boolean.heating_handover_verified
           - input_boolean.heating_maintenance_mode
-          - binary_sensor.heating_shadow_raw_pump_demand
-          - binary_sensor.heating_shadow_inputs_ready
+          - binary_sensor.heating_pump_demand
+          - binary_sensor.heating_inputs_ready
           - switch.lsc_1_heating_pump
           - input_number.heating_pump_start_delay
           - input_number.heating_pump_stop_delay
       - trigger: state
-        entity_id: binary_sensor.heating_shadow_raw_pump_demand
+        entity_id: binary_sensor.heating_pump_demand
         to: "off"
         for: "00:00:05"
       - trigger: state
-        entity_id: binary_sensor.heating_shadow_raw_pump_demand
+        entity_id: binary_sensor.heating_pump_demand
         to: "on"
         for: "00:02:00"
       - trigger: time_pattern
@@ -299,24 +291,16 @@ automation:
       - condition: state
         entity_id: input_boolean.heating_maintenance_mode
         state: "off"
-      - condition: state
-        entity_id: input_boolean.heating_control_enabled
-        state: "on"
-      - condition: state
-        entity_id: input_boolean.heating_handover_verified
-        state: "on"
     actions:
       - variables:
-          demand_on: "{{ is_state('binary_sensor.heating_shadow_inputs_ready', 'on') and is_state('binary_sensor.heating_shadow_raw_pump_demand', 'on') }}"
-          demand_valid: "{{ is_state('binary_sensor.heating_shadow_inputs_ready', 'on') }}"
+          demand_on: "{{ is_state('binary_sensor.heating_inputs_ready', 'on') and is_state('binary_sensor.heating_pump_demand', 'on') }}"
+          demand_valid: "{{ is_state('binary_sensor.heating_inputs_ready', 'on') }}"
           start_elapsed: >-
             {{ as_timestamp(now()) - ([
-              as_timestamp(states.binary_sensor.heating_shadow_raw_pump_demand.last_changed, 0),
-              as_timestamp(states.input_boolean.heating_control_enabled.last_changed, 0),
-              as_timestamp(states.input_boolean.heating_handover_verified.last_changed, 0),
+              as_timestamp(states.binary_sensor.heating_pump_demand.last_changed, 0),
               as_timestamp(states.input_boolean.heating_maintenance_mode.last_changed, 0)] | max) }}
           stop_elapsed: >-
-            {{ as_timestamp(now()) - as_timestamp(states.binary_sensor.heating_shadow_raw_pump_demand.last_changed, as_timestamp(now())) }}
+            {{ as_timestamp(now()) - as_timestamp(states.binary_sensor.heating_pump_demand.last_changed, as_timestamp(now())) }}
       - choose:
           - conditions:
               - condition: template
@@ -353,12 +337,6 @@ automation:
       - trigger: homeassistant
         event: start
     conditions:
-      - condition: state
-        entity_id: input_boolean.heating_control_enabled
-        state: "on"
-      - condition: state
-        entity_id: input_boolean.heating_handover_verified
-        state: "on"
       - condition: template
         value_template: >-
           {{ is_state('binary_sensor.heating_runtime_input_fault', 'on')
@@ -401,8 +379,8 @@ automation:
     actions:
       - repeat:
           for_each:
-            - switch.sonoff_11
-            - switch.sonoff_12
+            - switch.sonoff_11_living_room_heating_valve
+            - switch.sonoff_12_kitchen_heating_valve
             - switch.lsc_1_heating_pump
           sequence:
             - if:

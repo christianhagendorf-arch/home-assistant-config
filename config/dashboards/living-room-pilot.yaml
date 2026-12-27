@@ -281,11 +281,11 @@ views:
             style: 'ha-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: rgba(var(--rgb-primary-text-color), 0.035) !important; --card-secondary-font-size: 9px; min-height: 38px; }'
           cards:
           - type: custom:mushroom-template-card
-            entity: input_number.kitchen_heating_shadow_target
+            entity: input_number.kitchen_heating_target
             primary: Heizung
             secondary: '{{ states(entity) }} °C · Solltemperatur'
             icon: mdi:radiator
-            icon_color: '{{ "orange" if is_state("binary_sensor.kitchen_heating_shadow_demand", "on") else "grey" }}'
+            icon_color: '{{ "orange" if is_state("binary_sensor.kitchen_heating_demand", "on") else "grey" }}'
             tap_action:
               action: none
             hold_action:
@@ -296,26 +296,26 @@ views:
             alignment: end
             chips:
             - type: template
-              entity: input_number.kitchen_heating_shadow_target
+              entity: input_number.kitchen_heating_target
               icon: mdi:minus
               tap_action:
                 action: perform-action
                 perform_action: input_number.decrement
                 target:
-                  entity_id: input_number.kitchen_heating_shadow_target
+                  entity_id: input_number.kitchen_heating_target
             - type: template
-              entity: input_number.kitchen_heating_shadow_target
+              entity: input_number.kitchen_heating_target
               content: '{{ states(entity) }} °C'
               tap_action:
                 action: none
             - type: template
-              entity: input_number.kitchen_heating_shadow_target
+              entity: input_number.kitchen_heating_target
               icon: mdi:plus
               tap_action:
                 action: perform-action
                 perform_action: input_number.increment
                 target:
-                  entity_id: input_number.kitchen_heating_shadow_target
+                  entity_id: input_number.kitchen_heating_target
             card_mod:
               style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 8px 0 0 !important; display: flex; align-items: center; justify-content: flex-end; width: 100%; height: 100%; --chip-height: 28px; --chip-icon-size: 14px; --chip-border-radius: 6px; --chip-spacing: 3px; } opacity: 0.72;'
       - type: custom:stack-in-card
@@ -384,11 +384,11 @@ views:
             style: 'ha-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: rgba(var(--rgb-primary-text-color), 0.035) !important; --card-secondary-font-size: 9px; min-height: 38px; }'
           cards:
           - type: custom:mushroom-template-card
-            entity: input_number.living_room_heating_shadow_target
+            entity: input_number.living_room_heating_target
             primary: Heizung
             secondary: '{{ states(entity) }} °C · Solltemperatur'
             icon: mdi:radiator
-            icon_color: '{{ "orange" if is_state("binary_sensor.living_room_heating_shadow_demand", "on") else "grey" }}'
+            icon_color: '{{ "orange" if is_state("binary_sensor.living_room_heating_demand", "on") else "grey" }}'
             tap_action:
               action: none
             hold_action:
@@ -399,26 +399,26 @@ views:
             alignment: end
             chips:
             - type: template
-              entity: input_number.living_room_heating_shadow_target
+              entity: input_number.living_room_heating_target
               icon: mdi:minus
               tap_action:
                 action: perform-action
                 perform_action: input_number.decrement
                 target:
-                  entity_id: input_number.living_room_heating_shadow_target
+                  entity_id: input_number.living_room_heating_target
             - type: template
-              entity: input_number.living_room_heating_shadow_target
+              entity: input_number.living_room_heating_target
               content: '{{ states(entity) }} °C'
               tap_action:
                 action: none
             - type: template
-              entity: input_number.living_room_heating_shadow_target
+              entity: input_number.living_room_heating_target
               icon: mdi:plus
               tap_action:
                 action: perform-action
                 perform_action: input_number.increment
                 target:
-                  entity_id: input_number.living_room_heating_shadow_target
+                  entity_id: input_number.living_room_heating_target
             card_mod:
               style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 8px 0 0 !important; display: flex; align-items: center; justify-content: flex-end; width: 100%; height: 100%; --chip-height: 28px; --chip-icon-size: 14px; --chip-border-radius: 6px; --chip-spacing: 3px; } opacity: 0.72;'
 - title: OG
@@ -1296,14 +1296,14 @@ views:
           - entity: input_boolean.heating_control_enabled
             name: Reale Steuerung (nur Status)
             type: simple-entity
-          - entity: binary_sensor.heating_shadow_inputs_ready
+          - entity: binary_sensor.heating_inputs_ready
             name: Sensoren bereit
           - entity: binary_sensor.heating_cutover_technical_ready
             name: Technische Bereitschaft
           - entity: input_boolean.heating_handover_verified
             name: Übergabe bestätigt (nur Status)
             type: simple-entity
-          - entity: binary_sensor.heating_shadow_raw_pump_demand
+          - entity: binary_sensor.heating_pump_demand
             name: Pumpenanforderung
           - entity: input_boolean.heating_shadow_pump_demand
             name: Shadow-Pumpenbedarf
