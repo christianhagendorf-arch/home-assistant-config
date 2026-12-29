@@ -131,10 +131,6 @@ automation:
         entity_id: binary_sensor.office_bedroom_wall_switch
         from: "off"
         to: "on"
-    conditions:
-      - condition: state
-        entity_id: input_boolean.office_bedroom_wall_switch_enabled
-        state: "on"
     actions:
       - action: timer.cancel
         target:
@@ -170,10 +166,6 @@ automation:
         entity_id: binary_sensor.office_bedroom_wall_switch
         from: "on"
         to: "off"
-    conditions:
-      - condition: state
-        entity_id: input_boolean.office_bedroom_wall_switch_enabled
-        state: "on"
     actions:
       - action: timer.start
         target:
@@ -203,9 +195,6 @@ automation:
         event_data:
           entity_id: timer.office_bedroom_wall_switch_off_delay
     conditions:
-      - condition: state
-        entity_id: input_boolean.office_bedroom_wall_switch_enabled
-        state: "on"
       - condition: state
         entity_id: binary_sensor.office_bedroom_wall_switch
         state: "off"

@@ -94,3 +94,9 @@ Map sensors, actuators, shared pump, hysteresis, minimum times, lead/lag, failur
 - The historical Phase 4 shadow/candidate descriptions above are retained as implementation history, not current operating instructions.
 - Patch 0080 removes obsolete shadow pump comparison and HMI gate references without modifying physical control automations.
 - Subsequent patches prioritize productive control of remaining functions on `ha-test`. Complete `raspberrypi` host/service replacement is separate.
+
+## Patch 0081 attended ownership handover
+- Disable duplicate production wall-switch/remote/motion automations before deploying the ungated ha-test equivalents. Do not disable Zigbee2MQTT broker or shared telemetry.
+- Configure five Better Thermostat rooms only after six MQTT TRV entities are confirmed writable and available; set HMI entity IDs explicitly in HA Registry.
+- Keep native bathroom TRV with its internal sensor; do not add Better Thermostat without an external sensor.
+- Verify all shutter directions and stop command physically; restore production automation ownership on rollback before re-enabling production automations.

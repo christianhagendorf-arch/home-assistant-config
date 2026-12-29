@@ -497,9 +497,9 @@ views:
             style: 'ha-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: rgba(var(--rgb-primary-text-color), 0.035) !important; --card-secondary-font-size: 9px; min-height: 38px; }'
           cards:
           - type: custom:mushroom-template-card
-            entity: sensor.l1_hall_heating_setpoint_mqtt
+            entity: climate.l1_hall_heating
             primary: Heizung
-            secondary: '{{ states(entity) }} °C · Solltemperatur'
+            secondary: '{{ state_attr(entity, "temperature") | float(0) }} °C · Solltemperatur'
             icon: mdi:radiator
             tap_action:
               action: more-info
@@ -511,11 +511,21 @@ views:
             - type: template
               icon: mdi:minus
               tap_action:
-                action: none
+                action: perform-action
+                perform_action: climate.set_temperature
+                target:
+                  entity_id: climate.l1_hall_heating
+                  data:
+                    temperature: '{{ [5, (state_attr("climate.l1_hall_heating", "temperature") | float(20)) - 0.5] | max }}'
             - type: template
-              icon: mdi:lock-outline
+              icon: mdi:thermometer
               tap_action:
-                action: none
+                action: perform-action
+                perform_action: climate.set_temperature
+                target:
+                  entity_id: climate.l1_hall_heating
+                  data:
+                    temperature: '{{ [30, (state_attr("climate.l1_hall_heating", "temperature") | float(20)) + 0.5] | min }}'
             - type: template
               icon: mdi:plus
               tap_action:
@@ -593,7 +603,7 @@ views:
           - type: custom:mushroom-template-card
             entity: cover.office_shutter
             primary: Rollladen
-            secondary: '{{ state_attr(entity, ''current_position'') | int(0) }} % · Nur Anzeige'
+            secondary: '{{ state_attr(entity, ''current_position'') | int(0) }} % · Position'
             icon: mdi:window-shutter
             tap_action:
               action: more-info
@@ -605,15 +615,24 @@ views:
             - type: template
               icon: mdi:minus
               tap_action:
-                action: none
+                action: perform-action
+                perform_action: cover.close_cover
+                target:
+                  entity_id: cover.office_shutter
             - type: template
               icon: mdi:lock-outline
               tap_action:
-                action: none
+                action: perform-action
+                perform_action: cover.stop_cover
+                target:
+                  entity_id: cover.office_shutter
             - type: template
               icon: mdi:plus
               tap_action:
-                action: none
+                action: perform-action
+                perform_action: cover.open_cover
+                target:
+                  entity_id: cover.office_shutter
             card_mod:
               style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 8px 0 0 !important; display: flex; align-items: center; justify-content: flex-end; width: 100%; height: 100%; --chip-height: 28px; --chip-icon-size: 14px; --chip-border-radius: 6px; --chip-spacing: 3px; opacity: 0.72; }'
         - type: custom:stack-in-card
@@ -622,9 +641,9 @@ views:
             style: 'ha-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: rgba(var(--rgb-primary-text-color), 0.035) !important; --card-secondary-font-size: 9px; min-height: 38px; }'
           cards:
           - type: custom:mushroom-template-card
-            entity: sensor.office_heating_setpoint_mqtt
+            entity: climate.office_heating
             primary: Heizung
-            secondary: '{{ states(entity) }} °C · Solltemperatur'
+            secondary: '{{ state_attr(entity, "temperature") | float(0) }} °C · Solltemperatur'
             icon: mdi:radiator
             tap_action:
               action: more-info
@@ -636,11 +655,21 @@ views:
             - type: template
               icon: mdi:minus
               tap_action:
-                action: none
+                action: perform-action
+                perform_action: climate.set_temperature
+                target:
+                  entity_id: climate.office_heating
+                  data:
+                    temperature: '{{ [5, (state_attr("climate.office_heating", "temperature") | float(20)) - 0.5] | max }}'
             - type: template
-              icon: mdi:lock-outline
+              icon: mdi:thermometer
               tap_action:
-                action: none
+                action: perform-action
+                perform_action: climate.set_temperature
+                target:
+                  entity_id: climate.office_heating
+                  data:
+                    temperature: '{{ [30, (state_attr("climate.office_heating", "temperature") | float(20)) + 0.5] | min }}'
             - type: template
               icon: mdi:plus
               tap_action:
@@ -706,7 +735,7 @@ views:
           - type: custom:mushroom-template-card
             entity: cover.bedroom_shutter
             primary: Rollladen
-            secondary: '{{ state_attr(entity, ''current_position'') | int(0) }} % · Nur Anzeige'
+            secondary: '{{ state_attr(entity, ''current_position'') | int(0) }} % · Position'
             icon: mdi:window-shutter
             tap_action:
               action: more-info
@@ -718,15 +747,24 @@ views:
             - type: template
               icon: mdi:minus
               tap_action:
-                action: none
+                action: perform-action
+                perform_action: cover.close_cover
+                target:
+                  entity_id: cover.bedroom_shutter
             - type: template
               icon: mdi:lock-outline
               tap_action:
-                action: none
+                action: perform-action
+                perform_action: cover.stop_cover
+                target:
+                  entity_id: cover.bedroom_shutter
             - type: template
               icon: mdi:plus
               tap_action:
-                action: none
+                action: perform-action
+                perform_action: cover.open_cover
+                target:
+                  entity_id: cover.bedroom_shutter
             card_mod:
               style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 8px 0 0 !important; display: flex; align-items: center; justify-content: flex-end; width: 100%; height: 100%; --chip-height: 28px; --chip-icon-size: 14px; --chip-border-radius: 6px; --chip-spacing: 3px; opacity: 0.72; }'
       - type: custom:stack-in-card
@@ -786,9 +824,9 @@ views:
             style: 'ha-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: rgba(var(--rgb-primary-text-color), 0.035) !important; --card-secondary-font-size: 9px; min-height: 38px; }'
           cards:
           - type: custom:mushroom-template-card
-            entity: sensor.guest_room_heating_setpoint_mqtt
+            entity: climate.guest_room_heating
             primary: Heizung
-            secondary: '{{ states(entity) }} °C · Solltemperatur'
+            secondary: '{{ state_attr(entity, "temperature") | float(0) }} °C · Solltemperatur'
             icon: mdi:radiator
             tap_action:
               action: more-info
@@ -800,11 +838,21 @@ views:
             - type: template
               icon: mdi:minus
               tap_action:
-                action: none
+                action: perform-action
+                perform_action: climate.set_temperature
+                target:
+                  entity_id: climate.guest_room_heating
+                  data:
+                    temperature: '{{ [5, (state_attr("climate.guest_room_heating", "temperature") | float(20)) - 0.5] | max }}'
             - type: template
-              icon: mdi:lock-outline
+              icon: mdi:thermometer
               tap_action:
-                action: none
+                action: perform-action
+                perform_action: climate.set_temperature
+                target:
+                  entity_id: climate.guest_room_heating
+                  data:
+                    temperature: '{{ [30, (state_attr("climate.guest_room_heating", "temperature") | float(20)) + 0.5] | min }}'
             - type: template
               icon: mdi:plus
               tap_action:
@@ -948,9 +996,9 @@ views:
             style: 'ha-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: rgba(var(--rgb-primary-text-color), 0.035) !important; --card-secondary-font-size: 9px; min-height: 38px; }'
           cards:
           - type: custom:mushroom-template-card
-            entity: sensor.lotta_heating_setpoint_mqtt
+            entity: climate.lotta_heating
             primary: Heizung
-            secondary: '{{ states(entity) }} °C · Solltemperatur'
+            secondary: '{{ state_attr(entity, "temperature") | float(0) }} °C · Solltemperatur'
             icon: mdi:radiator
             tap_action:
               action: more-info
@@ -962,11 +1010,21 @@ views:
             - type: template
               icon: mdi:minus
               tap_action:
-                action: none
+                action: perform-action
+                perform_action: climate.set_temperature
+                target:
+                  entity_id: climate.lotta_heating
+                  data:
+                    temperature: '{{ [5, (state_attr("climate.lotta_heating", "temperature") | float(20)) - 0.5] | max }}'
             - type: template
-              icon: mdi:lock-outline
+              icon: mdi:thermometer
               tap_action:
-                action: none
+                action: perform-action
+                perform_action: climate.set_temperature
+                target:
+                  entity_id: climate.lotta_heating
+                  data:
+                    temperature: '{{ [30, (state_attr("climate.lotta_heating", "temperature") | float(20)) + 0.5] | min }}'
             - type: template
               icon: mdi:plus
               tap_action:
@@ -1069,9 +1127,9 @@ views:
             style: 'ha-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: rgba(var(--rgb-primary-text-color), 0.035) !important; --card-secondary-font-size: 9px; min-height: 38px; }'
           cards:
           - type: custom:mushroom-template-card
-            entity: sensor.lene_heating_setpoint_mqtt
+            entity: climate.lene_heating
             primary: Heizung
-            secondary: '{{ states(entity) }} °C · Solltemperatur'
+            secondary: '{{ state_attr(entity, "temperature") | float(0) }} °C · Solltemperatur'
             icon: mdi:radiator
             tap_action:
               action: more-info
@@ -1083,11 +1141,21 @@ views:
             - type: template
               icon: mdi:minus
               tap_action:
-                action: none
+                action: perform-action
+                perform_action: climate.set_temperature
+                target:
+                  entity_id: climate.lene_heating
+                  data:
+                    temperature: '{{ [5, (state_attr("climate.lene_heating", "temperature") | float(20)) - 0.5] | max }}'
             - type: template
-              icon: mdi:lock-outline
+              icon: mdi:thermometer
               tap_action:
-                action: none
+                action: perform-action
+                perform_action: climate.set_temperature
+                target:
+                  entity_id: climate.lene_heating
+                  data:
+                    temperature: '{{ [30, (state_attr("climate.lene_heating", "temperature") | float(20)) + 0.5] | min }}'
             - type: template
               icon: mdi:plus
               tap_action:
@@ -1113,9 +1181,9 @@ views:
             style: 'ha-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: rgba(var(--rgb-primary-text-color), 0.035) !important; --card-secondary-font-size: 9px; min-height: 38px; }'
           cards:
           - type: custom:mushroom-template-card
-            entity: sensor.second_floor_bathroom_heating_setpoint_mqtt
+            entity: climate.second_floor_bathroom_heating
             primary: Heizung
-            secondary: '{{ states(entity) }} °C · Solltemperatur'
+            secondary: '{{ state_attr(entity, "temperature") | float(0) }} °C · Solltemperatur'
             icon: mdi:radiator
             tap_action:
               action: more-info
@@ -1127,11 +1195,21 @@ views:
             - type: template
               icon: mdi:minus
               tap_action:
-                action: none
+                action: perform-action
+                perform_action: climate.set_temperature
+                target:
+                  entity_id: climate.second_floor_bathroom_heating
+                  data:
+                    temperature: '{{ [5, (state_attr("climate.second_floor_bathroom_heating", "temperature") | float(20)) - 0.5] | max }}'
             - type: template
-              icon: mdi:lock-outline
+              icon: mdi:thermometer
               tap_action:
-                action: none
+                action: perform-action
+                perform_action: climate.set_temperature
+                target:
+                  entity_id: climate.second_floor_bathroom_heating
+                  data:
+                    temperature: '{{ [30, (state_attr("climate.second_floor_bathroom_heating", "temperature") | float(20)) + 0.5] | min }}'
             - type: template
               icon: mdi:plus
               tap_action:

@@ -63,10 +63,6 @@ automation:
         entity_id: binary_sensor.lotta_wall_switch_input
         from: "on"
         to: "off"
-    conditions:
-      - condition: state
-        entity_id: input_boolean.lotta_wall_switch_enabled
-        state: "on"
     actions:
       - action: light.toggle
         target:
@@ -84,10 +80,6 @@ automation:
         entity_id: binary_sensor.lene_wall_switch_input
         from: "on"
         to: "off"
-    conditions:
-      - condition: state
-        entity_id: input_boolean.lene_wall_switch_enabled
-        state: "on"
     actions:
       - action: light.toggle
         target:
@@ -117,10 +109,6 @@ automation:
         topic: zigbee2mqtt/osram_switch_1/action
         payload: "off"
         id: darker
-    conditions:
-      - condition: state
-        entity_id: input_boolean.lotta_table_lamp_remote_enabled
-        state: "on"
     actions:
       - choose:
           - conditions: "{{ trigger.id == 'toggle' }}"

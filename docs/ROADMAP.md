@@ -129,3 +129,10 @@ Patch 0027 validates the broker, bridge, and two nearby temperature sensors with
 - Keep Tuya Local credentials UI-managed and outside Git.
 ## Patch 0062
 Phase 3 is closed. Phase 4 floor-heating and shared-pump work is active. Only Kitchen/Living Room floor-heating previews remain.
+
+## Patch 0081 grouped control migration
+- Existing accepted wall-switch, motion and remote automations become ungated on ha-test; production duplicates must be disabled before deployment.
+- Six Siterwell TRVs receive writable MQTT climate entities; five rooms use UI-managed Better Thermostat with external sensors. Bathroom DG uses native TRV control.
+- Office/bedroom Overkiz covers become writable via existing UI-managed entities.
+- Better Thermostat config entries are created after deployment with fixed IDs; dashboard will show unavailable climate rows until this is completed.
+- Complete Raspberry Pi host/service replacement remains separate.

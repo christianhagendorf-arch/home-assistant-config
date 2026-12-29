@@ -138,10 +138,6 @@ automation:
   triggers:
   - trigger: state
     entity_id: binary_sensor.kitchen_wall_switch_input
-  conditions:
-  - condition: state
-    entity_id: input_boolean.kitchen_wall_switch_enabled
-    state: 'on'
   actions:
   - action: light.toggle
     target:
@@ -167,9 +163,6 @@ automation:
     payload: 'on'
   conditions:
   - condition: state
-    entity_id: input_boolean.living_room_tv_board_button_enabled
-    state: 'on'
-  - condition: state
     entity_id: switch.living_room_tv_board
     state: 'off'
   actions:
@@ -184,10 +177,6 @@ automation:
     entity_id: binary_sensor.utility_room_motion
     from: 'on'
     to: 'off'
-  conditions:
-  - condition: state
-    entity_id: input_boolean.utility_room_motion_auto_off_enabled
-    state: 'on'
   actions:
   - action: light.turn_off
     target:
@@ -201,10 +190,6 @@ automation:
     from: 'on'
     to: 'off'
     for: 00:07:00
-  conditions:
-  - condition: state
-    entity_id: input_boolean.guest_bathroom_motion_auto_off_enabled
-    state: 'on'
   actions:
   - action: light.turn_off
     target:

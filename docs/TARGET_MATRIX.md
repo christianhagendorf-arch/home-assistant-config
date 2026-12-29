@@ -14,3 +14,10 @@ Real heating control candidate is deployed **disabled** on ha-test. Ownership an
 - Template entity registry was manually reconciled to `binary_sensor.kitchen_heating_demand`, `binary_sensor.living_room_heating_demand`, `binary_sensor.heating_pump_demand`, `binary_sensor.heating_inputs_ready`.
 - Normal operation observed: kitchen demand on, living room off, Sonoff 12 on, Sonoff 11 off, pump on, runtime `no_detected_fault`.
 - HA restart/recovery remains to be accepted. Other control ownership must be verified per function before removing cutover gates.
+
+## Patch 0081 migration target entities
+- Native TRVs: `climate.office_trv`, `climate.l1_hall_trv`, `climate.guest_room_trv`, `climate.lotta_trv`, `climate.lene_trv`, `climate.second_floor_bathroom_heating`.
+- Better Thermostat: `climate.office_heating`, `climate.l1_hall_heating`, `climate.guest_room_heating`, `climate.lotta_heating`, `climate.lene_heating` (UI-managed, create after deployment).
+- Native bathroom control: `climate.second_floor_bathroom_heating` is created directly in YAML; no registry rename required.
+- Overkiz: `cover.office_shutter`, `cover.bedroom_shutter` writable.
+- Wall-switch and remote automations: gates bypassed, existing logic retained. Physical owner exclusion must precede deployment.

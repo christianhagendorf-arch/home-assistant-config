@@ -4,6 +4,35 @@ input_boolean:
     initial: false
 
 mqtt:
+  climate:
+    - name: Guest room radiator TRV
+      default_entity_id: climate.guest_room_trv
+      unique_id: ha_test_guest_room_radiator_trv
+      modes: ["off", "heat"]
+      min_temp: 5
+      max_temp: 30
+      temp_step: 0.5
+      temperature_unit: C
+      optimistic: false
+      retain: false
+      current_temperature_topic: zigbee2mqtt/thermostat_gaeste
+      current_temperature_template: "{{ value_json.local_temperature | float(none) }}"
+      temperature_state_topic: zigbee2mqtt/thermostat_gaeste
+      temperature_state_template: "{{ value_json.current_heating_setpoint | float(none) }}"
+      temperature_command_topic: zigbee2mqtt/thermostat_gaeste/set
+      temperature_command_template: '{{ {"current_heating_setpoint": value | float} | to_json }}'
+      mode_state_topic: zigbee2mqtt/thermostat_gaeste
+      mode_state_template: "{{ 'off' if value_json.system_mode | default(value_json.preset | default('manual')) == 'off' else 'heat' }}"
+      mode_command_topic: zigbee2mqtt/thermostat_gaeste/set
+      mode_command_template: '{{ {"system_mode": "off" if value == "off" else "manual"} | to_json }}'
+      availability:
+        - topic: zigbee2mqtt/bridge/state
+          value_template: "{{ value_json.state }}"
+        - topic: zigbee2mqtt/thermostat_gaeste/availability
+          value_template: "{{ value_json.state }}"
+      availability_mode: all
+      payload_available: online
+      payload_not_available: offline
   sensor:
     - name: Guest room temperature MQTT
       default_entity_id: sensor.guest_room_temperature_mqtt
@@ -105,10 +134,6 @@ automation:
         topic: zigbee2mqtt/ikea_switch_2/action
         payload: "brightness_move_down"
         id: darker
-    conditions:
-      - condition: state
-        entity_id: input_boolean.guest_room_remote_enabled
-        state: "on"
     actions:
       - choose:
           - conditions: "{{ trigger.id == 'toggle' }}"
