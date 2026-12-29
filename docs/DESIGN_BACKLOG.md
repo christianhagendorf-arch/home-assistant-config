@@ -172,3 +172,8 @@ Short working list for accepted design debt and later validation.
 - Remove obsolete simulation packages and helpers after confirming no live consumers; do not confuse historical baselines with runtime code.
 - Smartphone-first HMI pass across EG, OG, DG, Garden and Technik: consistent state colors for lights, heating, washer/dryer, errors; spacing, touch targets, typography and detail views.
 - Treat complete `raspberrypi` replacement as a separate infrastructure milestone.
+
+## Patch 0082 UI follow-up
+- Check compact right-aligned climate controls on a real smartphone; maintain original row height and 28px visible chips.
+- Badge indicates off, idle/wait or heating only from available HVAC action; EG floor-heating uses demand, not a fabricated climate action.
+- Consider further spacing/color adjustments only after visual acceptance; simplify appliance color semantics in a later focused pass.

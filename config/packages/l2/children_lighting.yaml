@@ -1,14 +1,3 @@
-input_boolean:
-  lotta_wall_switch_enabled:
-    name: Lotta wall switch cutover
-    initial: false
-  lotta_table_lamp_remote_enabled:
-    name: Lotta table lamp remote cutover
-    initial: false
-  lene_wall_switch_enabled:
-    name: Lene wall switch cutover
-    initial: false
-
 mqtt:
   binary_sensor:
     - name: Lotta wall switch input

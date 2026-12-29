@@ -1,16 +1,9 @@
-input_boolean:
-  lotta_window_heating_enabled:
-    name: Lotta window heating cutover
-    initial: false
 template:
 - switch:
   - name: Lotta window heating gate
     unique_id: ha_test_lotta_window_heating_gate
     state: '{{ is_state(''light.shellydimmer2_lotta_window_heating'', ''on'') }}'
     turn_on:
-    - condition: state
-      entity_id: input_boolean.lotta_window_heating_enabled
-      state: 'on'
     - action: light.turn_on
       target:
         entity_id: light.shellydimmer2_lotta_window_heating
@@ -37,9 +30,6 @@ automation:
 - id: lotta_window_heating_fail_safe
   alias: Lotta window heating fail safe
   triggers:
-  - trigger: state
-    entity_id: input_boolean.lotta_window_heating_enabled
-    to: 'off'
   - trigger: state
     entity_id: sensor.lotta_window_temperature_mqtt
     to: unavailable

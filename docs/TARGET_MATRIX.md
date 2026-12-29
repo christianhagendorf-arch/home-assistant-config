@@ -21,3 +21,8 @@ Real heating control candidate is deployed **disabled** on ha-test. Ownership an
 - Native bathroom control: `climate.second_floor_bathroom_heating` is created directly in YAML; no registry rename required.
 - Overkiz: `cover.office_shutter`, `cover.bedroom_shutter` writable.
 - Wall-switch and remote automations: gates bypassed, existing logic retained. Physical owner exclusion must precede deployment.
+
+## Patch 0082 current controls
+- All listed physical wall controls, appliance monitoring and Lotta window heating are owned by ha-test without temporary cutover gates.
+- Five Better Thermostat climate IDs are UI-managed; bathroom DG native TRV.
+- EG floor-heating uses shared maintenance and demand; no individual climate heat/off mode is fabricated.

@@ -136,3 +136,8 @@ Phase 3 is closed. Phase 4 floor-heating and shared-pump work is active. Only Ki
 - Office/bedroom Overkiz covers become writable via existing UI-managed entities.
 - Better Thermostat config entries are created after deployment with fixed IDs; dashboard will show unavailable climate rows until this is completed.
 - Complete Raspberry Pi host/service replacement remains separate.
+
+## Patch 0082: HMI and cutover cleanup
+- Compact climate island on each heating row: status badge, minus/target/plus, no repeated actual room temperature; no taller rows.
+- Legacy cutover helper layer removed. EG heating maintenance remains a real service function.
+- Lotta window heating and laundry monitoring no longer depend on cutover gates. Production host replacement remains separate.

@@ -278,25 +278,25 @@ views:
         - type: custom:stack-in-card
           mode: horizontal
           card_mod:
-            style: 'ha-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: rgba(var(--rgb-primary-text-color), 0.035) !important; --card-secondary-font-size: 9px; min-height: 38px; }'
+            style: 'ha-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: rgba(var(--rgb-primary-text-color), 0.035) !important; min-height: 38px; display: flex; justify-content: flex-end; align-items: center; }'
           cards:
           - type: custom:mushroom-template-card
             entity: input_number.kitchen_heating_target
-            primary: Heizung
-            secondary: '{{ states(entity) }} °C · Solltemperatur'
+            primary: ''
             icon: mdi:radiator
-            icon_color: '{{ "orange" if is_state("binary_sensor.kitchen_heating_demand", "on") else "grey" }}'
+            icon_color: "{{ 'grey' if ('off' if is_state('input_boolean.heating_maintenance_mode','on') else ('heating' if is_state('binary_sensor.kitchen_heating_demand','on') else 'idle')) == 'off' else 'var(--state-light-active-color)' }}"
+            badge_icon: "{{ 'mdi:power' if ('off' if is_state('input_boolean.heating_maintenance_mode','on') else ('heating' if is_state('binary_sensor.kitchen_heating_demand','on') else 'idle')) == 'off' else ('mdi:fire' if ('off' if is_state('input_boolean.heating_maintenance_mode','on') else ('heating' if is_state('binary_sensor.kitchen_heating_demand','on') else 'idle')) == 'heating' else 'mdi:clock-outline') }}"
+            badge_color: "{{ 'grey' if ('off' if is_state('input_boolean.heating_maintenance_mode','on') else ('heating' if is_state('binary_sensor.kitchen_heating_demand','on') else 'idle')) == 'off' else ('red' if ('off' if is_state('input_boolean.heating_maintenance_mode','on') else ('heating' if is_state('binary_sensor.kitchen_heating_demand','on') else 'idle')) == 'heating' else 'var(--state-light-active-color)') }}"
             tap_action:
-              action: none
+            action: more-info
             hold_action:
               action: more-info
             card_mod:
-              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; min-width: 0; --card-primary-font-size: 12px; --card-secondary-font-size: 9px; } mushroom-state-item { min-height: 38px; }'
+              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; width: 44px; min-width: 44px; --card-primary-font-size: 0px; } mushroom-state-item { min-height: 38px; padding: 0 !important; }'
           - type: custom:mushroom-chips-card
             alignment: end
             chips:
             - type: template
-              entity: input_number.kitchen_heating_target
               icon: mdi:minus
               tap_action:
                 action: perform-action
@@ -304,12 +304,10 @@ views:
                 target:
                   entity_id: input_number.kitchen_heating_target
             - type: template
-              entity: input_number.kitchen_heating_target
-              content: '{{ states(entity) }} °C'
+              content: "{{ states('input_number.kitchen_heating_target') }} °C"
               tap_action:
                 action: none
             - type: template
-              entity: input_number.kitchen_heating_target
               icon: mdi:plus
               tap_action:
                 action: perform-action
@@ -317,13 +315,7 @@ views:
                 target:
                   entity_id: input_number.kitchen_heating_target
             card_mod:
-              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 8px 0 0 !important; display: flex; align-items: center; justify-content: flex-end; width: 100%; height: 100%; --chip-height: 28px; --chip-icon-size: 14px; --chip-border-radius: 6px; --chip-spacing: 3px; } opacity: 0.72;'
-      - type: custom:stack-in-card
-        grid_options:
-          columns: 12
-        card_mod:
-          style: 'ha-card { border: 1px solid rgba(var(--rgb-primary-text-color), 0.17); border-radius: 12px; box-shadow: none; overflow: hidden; --mush-icon-border-radius: 8px; --mush-control-border-radius: 8px; --mush-chip-border-radius: 8px; margin: 5px; }'
-        cards:
+              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 8px 0 0 !important; --chip-height: 28px; --chip-icon-size: 14px; --chip-border-radius: 6px; --chip-spacing: 3px; }'
         - type: custom:mushroom-template-card
           primary: Wohnzimmer
           secondary: '{{ states(''sensor.living_room_temperature_mqtt'') }} °C · {{ states(''sensor.living_room_humidity_mqtt'') | float(0) | round(0) }} %'
@@ -381,25 +373,25 @@ views:
         - type: custom:stack-in-card
           mode: horizontal
           card_mod:
-            style: 'ha-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: rgba(var(--rgb-primary-text-color), 0.035) !important; --card-secondary-font-size: 9px; min-height: 38px; }'
+            style: 'ha-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: rgba(var(--rgb-primary-text-color), 0.035) !important; min-height: 38px; display: flex; justify-content: flex-end; align-items: center; }'
           cards:
           - type: custom:mushroom-template-card
             entity: input_number.living_room_heating_target
-            primary: Heizung
-            secondary: '{{ states(entity) }} °C · Solltemperatur'
+            primary: ''
             icon: mdi:radiator
-            icon_color: '{{ "orange" if is_state("binary_sensor.living_room_heating_demand", "on") else "grey" }}'
+            icon_color: "{{ 'grey' if ('off' if is_state('input_boolean.heating_maintenance_mode','on') else ('heating' if is_state('binary_sensor.living_room_heating_demand','on') else 'idle')) == 'off' else 'var(--state-light-active-color)' }}"
+            badge_icon: "{{ 'mdi:power' if ('off' if is_state('input_boolean.heating_maintenance_mode','on') else ('heating' if is_state('binary_sensor.living_room_heating_demand','on') else 'idle')) == 'off' else ('mdi:fire' if ('off' if is_state('input_boolean.heating_maintenance_mode','on') else ('heating' if is_state('binary_sensor.living_room_heating_demand','on') else 'idle')) == 'heating' else 'mdi:clock-outline') }}"
+            badge_color: "{{ 'grey' if ('off' if is_state('input_boolean.heating_maintenance_mode','on') else ('heating' if is_state('binary_sensor.living_room_heating_demand','on') else 'idle')) == 'off' else ('red' if ('off' if is_state('input_boolean.heating_maintenance_mode','on') else ('heating' if is_state('binary_sensor.living_room_heating_demand','on') else 'idle')) == 'heating' else 'var(--state-light-active-color)') }}"
             tap_action:
-              action: none
+            action: more-info
             hold_action:
               action: more-info
             card_mod:
-              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; min-width: 0; --card-primary-font-size: 12px; --card-secondary-font-size: 9px; } mushroom-state-item { min-height: 38px; }'
+              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; width: 44px; min-width: 44px; --card-primary-font-size: 0px; } mushroom-state-item { min-height: 38px; padding: 0 !important; }'
           - type: custom:mushroom-chips-card
             alignment: end
             chips:
             - type: template
-              entity: input_number.living_room_heating_target
               icon: mdi:minus
               tap_action:
                 action: perform-action
@@ -407,12 +399,10 @@ views:
                 target:
                   entity_id: input_number.living_room_heating_target
             - type: template
-              entity: input_number.living_room_heating_target
-              content: '{{ states(entity) }} °C'
+              content: "{{ states('input_number.living_room_heating_target') }} °C"
               tap_action:
                 action: none
             - type: template
-              entity: input_number.living_room_heating_target
               icon: mdi:plus
               tap_action:
                 action: perform-action
@@ -420,32 +410,7 @@ views:
                 target:
                   entity_id: input_number.living_room_heating_target
             card_mod:
-              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 8px 0 0 !important; display: flex; align-items: center; justify-content: flex-end; width: 100%; height: 100%; --chip-height: 28px; --chip-icon-size: 14px; --chip-border-radius: 6px; --chip-spacing: 3px; } opacity: 0.72;'
-- title: OG
-  path: l1
-  type: sections
-  max_columns: 1
-  sections:
-  - type: grid
-    cards:
-    - type: custom:stack-in-card
-      grid_options:
-        columns: 12
-      card_mod:
-        style: 'ha-card { border: 1px solid var(--divider-color); border-top: 4px solid #14b8a6; border-radius: 14px; box-shadow: none; overflow: hidden; background: transparent; }'
-      cards:
-      - type: custom:mushroom-template-card
-        primary: Obergeschoss
-        tap_action:
-          action: none
-        card_mod:
-          style: 'ha-card { border: 0 !important; border-bottom: 1px solid var(--divider-color) !important; border-radius: 0 !important; box-shadow: none !important; background: rgba(20, 184, 166, 0.08) !important; --card-primary-font-size: 14px; --card-secondary-font-size: 9px; } mushroom-state-item { min-height: 40px; padding: 4px 10px !important; }'
-      - type: custom:stack-in-card
-        grid_options:
-          columns: 12
-        card_mod:
-          style: 'ha-card { border: 1px solid rgba(var(--rgb-primary-text-color), 0.17); border-radius: 12px; box-shadow: none; overflow: hidden; --mush-icon-border-radius: 8px; --mush-control-border-radius: 8px; --mush-chip-border-radius: 8px; margin: 5px 5px 0; }'
-        cards:
+              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 8px 0 0 !important; --chip-height: 28px; --chip-icon-size: 14px; --chip-border-radius: 6px; --chip-spacing: 3px; }'
         - type: custom:mushroom-template-card
           primary: Flur
           secondary: '{{ states(''sensor.l1_hall_temperature_mqtt'') }} °C · {{ states(''sensor.l1_hall_humidity_mqtt'') | float(0) | round(0) }} %'
@@ -494,17 +459,24 @@ views:
         - type: custom:stack-in-card
           mode: horizontal
           card_mod:
-            style: 'ha-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: rgba(var(--rgb-primary-text-color), 0.035) !important; --card-secondary-font-size: 9px; min-height: 38px; }'
+            style: 'ha-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: rgba(var(--rgb-primary-text-color), 0.035) !important; min-height: 38px; display: flex; justify-content: flex-end; align-items: center; }'
           cards:
           - type: custom:mushroom-template-card
             entity: climate.l1_hall_heating
-            primary: Heizung
-            secondary: '{{ state_attr(entity, "temperature") | float(0) }} °C · Solltemperatur'
+            primary: ''
             icon: mdi:radiator
+            icon_color: "{{ 'grey' if ('off' if is_state('climate.l1_hall_heating','off') else (state_attr('climate.l1_hall_heating','hvac_action') or 'idle')) == 'off' else 'var(--state-light-active-color)' }}"
+            badge_icon: "{{ 'mdi:power' if ('off' if is_state('climate.l1_hall_heating','off') else (state_attr('climate.l1_hall_heating','hvac_action') or 'idle')) == 'off' else ('mdi:fire' if ('off' if is_state('climate.l1_hall_heating','off') else (state_attr('climate.l1_hall_heating','hvac_action') or 'idle')) == 'heating' else 'mdi:clock-outline') }}"
+            badge_color: "{{ 'grey' if ('off' if is_state('climate.l1_hall_heating','off') else (state_attr('climate.l1_hall_heating','hvac_action') or 'idle')) == 'off' else ('red' if ('off' if is_state('climate.l1_hall_heating','off') else (state_attr('climate.l1_hall_heating','hvac_action') or 'idle')) == 'heating' else 'var(--state-light-active-color)') }}"
             tap_action:
+            action: perform-action
+            perform_action: script.heating_hvac_toggle
+            data:
+              climate_entity: climate.l1_hall_heating
+            hold_action:
               action: more-info
             card_mod:
-              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; min-width: 0; --card-primary-font-size: 12px; --card-secondary-font-size: 9px; } mushroom-state-item { min-height: 38px; }'
+              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; width: 44px; min-width: 44px; --card-primary-font-size: 0px; } mushroom-state-item { min-height: 38px; padding: 0 !important; }'
           - type: custom:mushroom-chips-card
             alignment: end
             chips:
@@ -515,29 +487,23 @@ views:
                 perform_action: climate.set_temperature
                 target:
                   entity_id: climate.l1_hall_heating
-                  data:
-                    temperature: '{{ [5, (state_attr("climate.l1_hall_heating", "temperature") | float(20)) - 0.5] | max }}'
+                data:
+                  temperature: "{{ [5, (state_attr('climate.l1_hall_heating', 'temperature') | float(20)) - 0.5] | max }}"
             - type: template
-              icon: mdi:thermometer
+              content: "{{ state_attr('climate.l1_hall_heating', 'temperature') | float(0) }} °C"
+              tap_action:
+                action: none
+            - type: template
+              icon: mdi:plus
               tap_action:
                 action: perform-action
                 perform_action: climate.set_temperature
                 target:
                   entity_id: climate.l1_hall_heating
-                  data:
-                    temperature: '{{ [30, (state_attr("climate.l1_hall_heating", "temperature") | float(20)) + 0.5] | min }}'
-            - type: template
-              icon: mdi:plus
-              tap_action:
-                action: none
+                data:
+                  temperature: "{{ [30, (state_attr('climate.l1_hall_heating', 'temperature') | float(20)) + 0.5] | min }}"
             card_mod:
-              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 8px 0 0 !important; display: flex; align-items: center; justify-content: flex-end; width: 100%; height: 100%; --chip-height: 28px; --chip-icon-size: 14px; --chip-border-radius: 6px; --chip-spacing: 3px; opacity: 0.72; }'
-      - type: custom:stack-in-card
-        grid_options:
-          columns: 12
-        card_mod:
-          style: 'ha-card { border: 1px solid rgba(var(--rgb-primary-text-color), 0.17); border-radius: 12px; box-shadow: none; overflow: hidden; --mush-icon-border-radius: 8px; --mush-control-border-radius: 8px; --mush-chip-border-radius: 8px; margin: 5px 5px 0; }'
-        cards:
+              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 8px 0 0 !important; --chip-height: 28px; --chip-icon-size: 14px; --chip-border-radius: 6px; --chip-spacing: 3px; }'
         - type: custom:mushroom-template-card
           primary: Arbeitszimmer
           secondary: '{{ states(''sensor.office_temperature_mqtt'') }} °C · {{ states(''sensor.office_humidity_mqtt'') | float(0) | round(0) }} %'
@@ -613,21 +579,21 @@ views:
             alignment: end
             chips:
             - type: template
-              icon: mdi:minus
+              icon: mdi:arrow-down
               tap_action:
                 action: perform-action
                 perform_action: cover.close_cover
                 target:
                   entity_id: cover.office_shutter
             - type: template
-              icon: mdi:lock-outline
+              icon: mdi:stop
               tap_action:
                 action: perform-action
                 perform_action: cover.stop_cover
                 target:
                   entity_id: cover.office_shutter
             - type: template
-              icon: mdi:plus
+              icon: mdi:arrow-up
               tap_action:
                 action: perform-action
                 perform_action: cover.open_cover
@@ -638,17 +604,24 @@ views:
         - type: custom:stack-in-card
           mode: horizontal
           card_mod:
-            style: 'ha-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: rgba(var(--rgb-primary-text-color), 0.035) !important; --card-secondary-font-size: 9px; min-height: 38px; }'
+            style: 'ha-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: rgba(var(--rgb-primary-text-color), 0.035) !important; min-height: 38px; display: flex; justify-content: flex-end; align-items: center; }'
           cards:
           - type: custom:mushroom-template-card
             entity: climate.office_heating
-            primary: Heizung
-            secondary: '{{ state_attr(entity, "temperature") | float(0) }} °C · Solltemperatur'
+            primary: ''
             icon: mdi:radiator
+            icon_color: "{{ 'grey' if ('off' if is_state('climate.office_heating','off') else (state_attr('climate.office_heating','hvac_action') or 'idle')) == 'off' else 'var(--state-light-active-color)' }}"
+            badge_icon: "{{ 'mdi:power' if ('off' if is_state('climate.office_heating','off') else (state_attr('climate.office_heating','hvac_action') or 'idle')) == 'off' else ('mdi:fire' if ('off' if is_state('climate.office_heating','off') else (state_attr('climate.office_heating','hvac_action') or 'idle')) == 'heating' else 'mdi:clock-outline') }}"
+            badge_color: "{{ 'grey' if ('off' if is_state('climate.office_heating','off') else (state_attr('climate.office_heating','hvac_action') or 'idle')) == 'off' else ('red' if ('off' if is_state('climate.office_heating','off') else (state_attr('climate.office_heating','hvac_action') or 'idle')) == 'heating' else 'var(--state-light-active-color)') }}"
             tap_action:
+            action: perform-action
+            perform_action: script.heating_hvac_toggle
+            data:
+              climate_entity: climate.office_heating
+            hold_action:
               action: more-info
             card_mod:
-              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; min-width: 0; --card-primary-font-size: 12px; --card-secondary-font-size: 9px; } mushroom-state-item { min-height: 38px; }'
+              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; width: 44px; min-width: 44px; --card-primary-font-size: 0px; } mushroom-state-item { min-height: 38px; padding: 0 !important; }'
           - type: custom:mushroom-chips-card
             alignment: end
             chips:
@@ -659,29 +632,23 @@ views:
                 perform_action: climate.set_temperature
                 target:
                   entity_id: climate.office_heating
-                  data:
-                    temperature: '{{ [5, (state_attr("climate.office_heating", "temperature") | float(20)) - 0.5] | max }}'
+                data:
+                  temperature: "{{ [5, (state_attr('climate.office_heating', 'temperature') | float(20)) - 0.5] | max }}"
             - type: template
-              icon: mdi:thermometer
+              content: "{{ state_attr('climate.office_heating', 'temperature') | float(0) }} °C"
+              tap_action:
+                action: none
+            - type: template
+              icon: mdi:plus
               tap_action:
                 action: perform-action
                 perform_action: climate.set_temperature
                 target:
                   entity_id: climate.office_heating
-                  data:
-                    temperature: '{{ [30, (state_attr("climate.office_heating", "temperature") | float(20)) + 0.5] | min }}'
-            - type: template
-              icon: mdi:plus
-              tap_action:
-                action: none
+                data:
+                  temperature: "{{ [30, (state_attr('climate.office_heating', 'temperature') | float(20)) + 0.5] | min }}"
             card_mod:
-              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 8px 0 0 !important; display: flex; align-items: center; justify-content: flex-end; width: 100%; height: 100%; --chip-height: 28px; --chip-icon-size: 14px; --chip-border-radius: 6px; --chip-spacing: 3px; opacity: 0.72; }'
-      - type: custom:stack-in-card
-        grid_options:
-          columns: 12
-        card_mod:
-          style: 'ha-card { border: 1px solid rgba(var(--rgb-primary-text-color), 0.17); border-radius: 12px; box-shadow: none; overflow: hidden; --mush-icon-border-radius: 8px; --mush-control-border-radius: 8px; --mush-chip-border-radius: 8px; margin: 5px 5px 0; }'
-        cards:
+              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 8px 0 0 !important; --chip-height: 28px; --chip-icon-size: 14px; --chip-border-radius: 6px; --chip-spacing: 3px; }'
         - type: custom:mushroom-template-card
           primary: Schlafzimmer
           secondary: '{{ states(''sensor.bedroom_temperature_mqtt'') }} °C · {{ states(''sensor.bedroom_humidity_mqtt'') | float(0) | round(0) }} %'
@@ -745,21 +712,21 @@ views:
             alignment: end
             chips:
             - type: template
-              icon: mdi:minus
+              icon: mdi:arrow-down
               tap_action:
                 action: perform-action
                 perform_action: cover.close_cover
                 target:
                   entity_id: cover.bedroom_shutter
             - type: template
-              icon: mdi:lock-outline
+              icon: mdi:stop
               tap_action:
                 action: perform-action
                 perform_action: cover.stop_cover
                 target:
                   entity_id: cover.bedroom_shutter
             - type: template
-              icon: mdi:plus
+              icon: mdi:arrow-up
               tap_action:
                 action: perform-action
                 perform_action: cover.open_cover
@@ -821,17 +788,24 @@ views:
         - type: custom:stack-in-card
           mode: horizontal
           card_mod:
-            style: 'ha-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: rgba(var(--rgb-primary-text-color), 0.035) !important; --card-secondary-font-size: 9px; min-height: 38px; }'
+            style: 'ha-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: rgba(var(--rgb-primary-text-color), 0.035) !important; min-height: 38px; display: flex; justify-content: flex-end; align-items: center; }'
           cards:
           - type: custom:mushroom-template-card
             entity: climate.guest_room_heating
-            primary: Heizung
-            secondary: '{{ state_attr(entity, "temperature") | float(0) }} °C · Solltemperatur'
+            primary: ''
             icon: mdi:radiator
+            icon_color: "{{ 'grey' if ('off' if is_state('climate.guest_room_heating','off') else (state_attr('climate.guest_room_heating','hvac_action') or 'idle')) == 'off' else 'var(--state-light-active-color)' }}"
+            badge_icon: "{{ 'mdi:power' if ('off' if is_state('climate.guest_room_heating','off') else (state_attr('climate.guest_room_heating','hvac_action') or 'idle')) == 'off' else ('mdi:fire' if ('off' if is_state('climate.guest_room_heating','off') else (state_attr('climate.guest_room_heating','hvac_action') or 'idle')) == 'heating' else 'mdi:clock-outline') }}"
+            badge_color: "{{ 'grey' if ('off' if is_state('climate.guest_room_heating','off') else (state_attr('climate.guest_room_heating','hvac_action') or 'idle')) == 'off' else ('red' if ('off' if is_state('climate.guest_room_heating','off') else (state_attr('climate.guest_room_heating','hvac_action') or 'idle')) == 'heating' else 'var(--state-light-active-color)') }}"
             tap_action:
+            action: perform-action
+            perform_action: script.heating_hvac_toggle
+            data:
+              climate_entity: climate.guest_room_heating
+            hold_action:
               action: more-info
             card_mod:
-              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; min-width: 0; --card-primary-font-size: 12px; --card-secondary-font-size: 9px; } mushroom-state-item { min-height: 38px; }'
+              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; width: 44px; min-width: 44px; --card-primary-font-size: 0px; } mushroom-state-item { min-height: 38px; padding: 0 !important; }'
           - type: custom:mushroom-chips-card
             alignment: end
             chips:
@@ -842,48 +816,23 @@ views:
                 perform_action: climate.set_temperature
                 target:
                   entity_id: climate.guest_room_heating
-                  data:
-                    temperature: '{{ [5, (state_attr("climate.guest_room_heating", "temperature") | float(20)) - 0.5] | max }}'
+                data:
+                  temperature: "{{ [5, (state_attr('climate.guest_room_heating', 'temperature') | float(20)) - 0.5] | max }}"
             - type: template
-              icon: mdi:thermometer
+              content: "{{ state_attr('climate.guest_room_heating', 'temperature') | float(0) }} °C"
+              tap_action:
+                action: none
+            - type: template
+              icon: mdi:plus
               tap_action:
                 action: perform-action
                 perform_action: climate.set_temperature
                 target:
                   entity_id: climate.guest_room_heating
-                  data:
-                    temperature: '{{ [30, (state_attr("climate.guest_room_heating", "temperature") | float(20)) + 0.5] | min }}'
-            - type: template
-              icon: mdi:plus
-              tap_action:
-                action: none
+                data:
+                  temperature: "{{ [30, (state_attr('climate.guest_room_heating', 'temperature') | float(20)) + 0.5] | min }}"
             card_mod:
-              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 8px 0 0 !important; display: flex; align-items: center; justify-content: flex-end; width: 100%; height: 100%; --chip-height: 28px; --chip-icon-size: 14px; --chip-border-radius: 6px; --chip-spacing: 3px; opacity: 0.72; }'
-- title: DG
-  path: l2
-  type: sections
-  max_columns: 1
-  sections:
-  - type: grid
-    cards:
-    - type: custom:stack-in-card
-      grid_options:
-        columns: 12
-      card_mod:
-        style: 'ha-card { border: 1px solid var(--divider-color); border-top: 4px solid #8b5cf6; border-radius: 14px; box-shadow: none; overflow: hidden; background: transparent; }'
-      cards:
-      - type: custom:mushroom-template-card
-        primary: Dachgeschoss
-        tap_action:
-          action: none
-        card_mod:
-          style: 'ha-card { border: 0 !important; border-bottom: 1px solid var(--divider-color) !important; border-radius: 0 !important; box-shadow: none !important; background: rgba(139, 92, 246, 0.08) !important; --card-primary-font-size: 13px; --card-secondary-font-size: 9px; } mushroom-state-item { min-height: 34px; padding: 2px 8px !important; }'
-      - type: custom:stack-in-card
-        grid_options:
-          columns: 12
-        card_mod:
-          style: 'ha-card { border: 1px solid rgba(var(--rgb-primary-text-color), 0.17); border-radius: 12px; box-shadow: none; overflow: hidden; --mush-icon-border-radius: 8px; --mush-control-border-radius: 8px; --mush-chip-border-radius: 8px; margin: 5px 5px 0; }'
-        cards:
+              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 8px 0 0 !important; --chip-height: 28px; --chip-icon-size: 14px; --chip-border-radius: 6px; --chip-spacing: 3px; }'
         - type: custom:mushroom-template-card
           primary: Flur
           secondary: '{{ states(''sensor.l2_hall_temperature_mqtt'') }} °C · {{ states(''sensor.l2_hall_humidity_mqtt'') | float(0) | round(0) }} %'
@@ -993,64 +942,24 @@ views:
         - type: custom:stack-in-card
           mode: horizontal
           card_mod:
-            style: 'ha-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: rgba(var(--rgb-primary-text-color), 0.035) !important; --card-secondary-font-size: 9px; min-height: 38px; }'
+            style: 'ha-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: rgba(var(--rgb-primary-text-color), 0.035) !important; min-height: 38px; display: flex; justify-content: flex-end; align-items: center; }'
           cards:
           - type: custom:mushroom-template-card
             entity: climate.lotta_heating
-            primary: Heizung
-            secondary: '{{ state_attr(entity, "temperature") | float(0) }} °C · Solltemperatur'
+            primary: ''
             icon: mdi:radiator
+            icon_color: "{{ 'grey' if ('off' if is_state('climate.lotta_heating','off') else (state_attr('climate.lotta_heating','hvac_action') or 'idle')) == 'off' else 'var(--state-light-active-color)' }}"
+            badge_icon: "{{ 'mdi:power' if ('off' if is_state('climate.lotta_heating','off') else (state_attr('climate.lotta_heating','hvac_action') or 'idle')) == 'off' else ('mdi:fire' if ('off' if is_state('climate.lotta_heating','off') else (state_attr('climate.lotta_heating','hvac_action') or 'idle')) == 'heating' else 'mdi:clock-outline') }}"
+            badge_color: "{{ 'grey' if ('off' if is_state('climate.lotta_heating','off') else (state_attr('climate.lotta_heating','hvac_action') or 'idle')) == 'off' else ('red' if ('off' if is_state('climate.lotta_heating','off') else (state_attr('climate.lotta_heating','hvac_action') or 'idle')) == 'heating' else 'var(--state-light-active-color)') }}"
             tap_action:
-              action: more-info
-            card_mod:
-              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; min-width: 0; --card-primary-font-size: 12px; --card-secondary-font-size: 9px; } mushroom-state-item { min-height: 38px; }'
-          - type: custom:mushroom-chips-card
-            alignment: end
-            chips:
-            - type: template
-              icon: mdi:minus
-              tap_action:
-                action: perform-action
-                perform_action: climate.set_temperature
-                target:
-                  entity_id: climate.lotta_heating
-                  data:
-                    temperature: '{{ [5, (state_attr("climate.lotta_heating", "temperature") | float(20)) - 0.5] | max }}'
-            - type: template
-              icon: mdi:thermometer
-              tap_action:
-                action: perform-action
-                perform_action: climate.set_temperature
-                target:
-                  entity_id: climate.lotta_heating
-                  data:
-                    temperature: '{{ [30, (state_attr("climate.lotta_heating", "temperature") | float(20)) + 0.5] | min }}'
-            - type: template
-              icon: mdi:plus
-              tap_action:
-                action: none
-            card_mod:
-              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 8px 0 0 !important; display: flex; align-items: center; justify-content: flex-end; width: 100%; height: 100%; --chip-height: 28px; --chip-icon-size: 14px; --chip-border-radius: 6px; --chip-spacing: 3px; opacity: 0.72; }'
-        - type: custom:stack-in-card
-          mode: horizontal
-          card_mod:
-            style: 'ha-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: rgba(var(--rgb-primary-text-color), 0.035) !important; --card-secondary-font-size: 9px; min-height: 38px; }'
-          cards:
-          - type: custom:mushroom-template-card
-            entity: climate.lotta_window_heating
-            primary: Fensterheizung
-            secondary: '{% set t = states(''sensor.lotta_window_temperature_mqtt'') %}{% set h = states(''sensor.lotta_window_humidity_mqtt'') %}{% set valid_t = t not in [''unknown'',''unavailable'',''none'',''''] %}{% set valid_h = h not in [''unknown'',''unavailable'',''none'',''''] %}{% if not valid_t %}– °C{% else %}{{ t | float | round(1) }} °C{% endif %} · {% if not valid_h %}– %{% else %}{{ h | float | round(0) }} %{% endif %} · {% if not valid_t %}FEHLER{% elif is_state(entity, ''off'') %}AUS{% elif state_attr(entity, ''hvac_action'') == ''heating'' %}HEIZT{% else %}AUTO{% endif %}'
-            icon: mdi:window-closed
-            tap_action:
-              action: perform-action
-              perform_action: script.lotta_window_heating_toggle_hvac
+            action: perform-action
+            perform_action: script.heating_hvac_toggle
+            data:
+              climate_entity: climate.lotta_heating
             hold_action:
               action: more-info
             card_mod:
-              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; min-width: 0; --card-primary-font-size: 12px; --card-secondary-font-size: 9px; } mushroom-state-item { min-height: 38px; }'
-            icon_color: '{% set t = states(''sensor.lotta_window_temperature_mqtt'') %}{% if t in [''unknown'',''unavailable'',''none'',''''] %}red{% elif is_state(entity, ''off'') %}grey{% elif state_attr(entity, ''hvac_action'') == ''heating'' %}var(--state-light-active-color){% else %}blue{% endif %}'
-            badge_icon: '{% set t = states(''sensor.lotta_window_temperature_mqtt'') %}{% if t in [''unknown'',''unavailable'',''none'',''''] %}mdi:alert{% elif is_state(entity, ''off'') %}{% elif state_attr(entity, ''hvac_action'') == ''heating'' %}mdi:fire{% else %}mdi:clock-outline{% endif %}'
-            badge_color: '{% set t = states(''sensor.lotta_window_temperature_mqtt'') %}{% if t in [''unknown'',''unavailable'',''none'',''''] %}red{% elif is_state(entity, ''off'') %}grey{% elif state_attr(entity, ''hvac_action'') == ''heating'' %}var(--state-light-active-color){% else %}blue{% endif %}'
+              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; width: 44px; min-width: 44px; --card-primary-font-size: 0px; } mushroom-state-item { min-height: 38px; padding: 0 !important; }'
           - type: custom:mushroom-chips-card
             alignment: end
             chips:
@@ -1058,24 +967,74 @@ views:
               icon: mdi:minus
               tap_action:
                 action: perform-action
-                perform_action: script.lotta_window_heating_decrease_temperature
+                perform_action: climate.set_temperature
+                target:
+                  entity_id: climate.lotta_heating
+                data:
+                  temperature: "{{ [5, (state_attr('climate.lotta_heating', 'temperature') | float(20)) - 0.5] | max }}"
             - type: template
-              content: '{{ state_attr("climate.lotta_window_heating", "temperature") | float(17) }}'
+              content: "{{ state_attr('climate.lotta_heating', 'temperature') | float(0) }} °C"
               tap_action:
                 action: none
             - type: template
               icon: mdi:plus
               tap_action:
                 action: perform-action
-                perform_action: script.lotta_window_heating_increase_temperature
+                perform_action: climate.set_temperature
+                target:
+                  entity_id: climate.lotta_heating
+                data:
+                  temperature: "{{ [30, (state_attr('climate.lotta_heating', 'temperature') | float(20)) + 0.5] | min }}"
             card_mod:
-              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 8px 0 0 !important; display: flex; align-items: center; justify-content: flex-end; width: 100%; height: 100%; --chip-height: 28px; --chip-icon-size: 14px; --chip-border-radius: 6px; --chip-spacing: 3px; }'
-      - type: custom:stack-in-card
-        grid_options:
-          columns: 12
-        card_mod:
-          style: 'ha-card { border: 1px solid rgba(var(--rgb-primary-text-color), 0.17); border-radius: 12px; box-shadow: none; overflow: hidden; --mush-icon-border-radius: 8px; --mush-control-border-radius: 8px; --mush-chip-border-radius: 8px; margin: 5px 5px 0; }'
-        cards:
+              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 8px 0 0 !important; --chip-height: 28px; --chip-icon-size: 14px; --chip-border-radius: 6px; --chip-spacing: 3px; }'
+        - type: custom:stack-in-card
+          mode: horizontal
+          card_mod:
+            style: 'ha-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: rgba(var(--rgb-primary-text-color), 0.035) !important; min-height: 38px; display: flex; justify-content: flex-end; align-items: center; }'
+          cards:
+          - type: custom:mushroom-template-card
+            entity: climate.lotta_window_heating
+            primary: ''
+            icon: mdi:radiator
+            icon_color: "{{ 'grey' if ('off' if is_state('climate.lotta_window_heating','off') else (state_attr('climate.lotta_window_heating','hvac_action') or 'idle')) == 'off' else 'var(--state-light-active-color)' }}"
+            badge_icon: "{{ 'mdi:power' if ('off' if is_state('climate.lotta_window_heating','off') else (state_attr('climate.lotta_window_heating','hvac_action') or 'idle')) == 'off' else ('mdi:fire' if ('off' if is_state('climate.lotta_window_heating','off') else (state_attr('climate.lotta_window_heating','hvac_action') or 'idle')) == 'heating' else 'mdi:clock-outline') }}"
+            badge_color: "{{ 'grey' if ('off' if is_state('climate.lotta_window_heating','off') else (state_attr('climate.lotta_window_heating','hvac_action') or 'idle')) == 'off' else ('red' if ('off' if is_state('climate.lotta_window_heating','off') else (state_attr('climate.lotta_window_heating','hvac_action') or 'idle')) == 'heating' else 'var(--state-light-active-color)') }}"
+            tap_action:
+            action: perform-action
+            perform_action: script.heating_hvac_toggle
+            data:
+              climate_entity: climate.lotta_window_heating
+            hold_action:
+              action: more-info
+            card_mod:
+              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; width: 44px; min-width: 44px; --card-primary-font-size: 0px; } mushroom-state-item { min-height: 38px; padding: 0 !important; }'
+          - type: custom:mushroom-chips-card
+            alignment: end
+            chips:
+            - type: template
+              icon: mdi:minus
+              tap_action:
+                action: perform-action
+                perform_action: climate.set_temperature
+                target:
+                  entity_id: climate.lotta_window_heating
+                data:
+                  temperature: "{{ [5, (state_attr('climate.lotta_window_heating', 'temperature') | float(20)) - 0.5] | max }}"
+            - type: template
+              content: "{{ state_attr('climate.lotta_window_heating', 'temperature') | float(0) }} °C"
+              tap_action:
+                action: none
+            - type: template
+              icon: mdi:plus
+              tap_action:
+                action: perform-action
+                perform_action: climate.set_temperature
+                target:
+                  entity_id: climate.lotta_window_heating
+                data:
+                  temperature: "{{ [30, (state_attr('climate.lotta_window_heating', 'temperature') | float(20)) + 0.5] | min }}"
+            card_mod:
+              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 8px 0 0 !important; --chip-height: 28px; --chip-icon-size: 14px; --chip-border-radius: 6px; --chip-spacing: 3px; }'
         - type: custom:mushroom-template-card
           primary: Lene
           secondary: '{{ states(''sensor.lene_temperature_mqtt'') }} °C · {{ states(''sensor.lene_humidity_mqtt'') | float(0) | round(0) }} %'
@@ -1124,17 +1083,24 @@ views:
         - type: custom:stack-in-card
           mode: horizontal
           card_mod:
-            style: 'ha-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: rgba(var(--rgb-primary-text-color), 0.035) !important; --card-secondary-font-size: 9px; min-height: 38px; }'
+            style: 'ha-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: rgba(var(--rgb-primary-text-color), 0.035) !important; min-height: 38px; display: flex; justify-content: flex-end; align-items: center; }'
           cards:
           - type: custom:mushroom-template-card
             entity: climate.lene_heating
-            primary: Heizung
-            secondary: '{{ state_attr(entity, "temperature") | float(0) }} °C · Solltemperatur'
+            primary: ''
             icon: mdi:radiator
+            icon_color: "{{ 'grey' if ('off' if is_state('climate.lene_heating','off') else (state_attr('climate.lene_heating','hvac_action') or 'idle')) == 'off' else 'var(--state-light-active-color)' }}"
+            badge_icon: "{{ 'mdi:power' if ('off' if is_state('climate.lene_heating','off') else (state_attr('climate.lene_heating','hvac_action') or 'idle')) == 'off' else ('mdi:fire' if ('off' if is_state('climate.lene_heating','off') else (state_attr('climate.lene_heating','hvac_action') or 'idle')) == 'heating' else 'mdi:clock-outline') }}"
+            badge_color: "{{ 'grey' if ('off' if is_state('climate.lene_heating','off') else (state_attr('climate.lene_heating','hvac_action') or 'idle')) == 'off' else ('red' if ('off' if is_state('climate.lene_heating','off') else (state_attr('climate.lene_heating','hvac_action') or 'idle')) == 'heating' else 'var(--state-light-active-color)') }}"
             tap_action:
+            action: perform-action
+            perform_action: script.heating_hvac_toggle
+            data:
+              climate_entity: climate.lene_heating
+            hold_action:
               action: more-info
             card_mod:
-              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; min-width: 0; --card-primary-font-size: 12px; --card-secondary-font-size: 9px; } mushroom-state-item { min-height: 38px; }'
+              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; width: 44px; min-width: 44px; --card-primary-font-size: 0px; } mushroom-state-item { min-height: 38px; padding: 0 !important; }'
           - type: custom:mushroom-chips-card
             alignment: end
             chips:
@@ -1145,29 +1111,23 @@ views:
                 perform_action: climate.set_temperature
                 target:
                   entity_id: climate.lene_heating
-                  data:
-                    temperature: '{{ [5, (state_attr("climate.lene_heating", "temperature") | float(20)) - 0.5] | max }}'
+                data:
+                  temperature: "{{ [5, (state_attr('climate.lene_heating', 'temperature') | float(20)) - 0.5] | max }}"
             - type: template
-              icon: mdi:thermometer
+              content: "{{ state_attr('climate.lene_heating', 'temperature') | float(0) }} °C"
+              tap_action:
+                action: none
+            - type: template
+              icon: mdi:plus
               tap_action:
                 action: perform-action
                 perform_action: climate.set_temperature
                 target:
                   entity_id: climate.lene_heating
-                  data:
-                    temperature: '{{ [30, (state_attr("climate.lene_heating", "temperature") | float(20)) + 0.5] | min }}'
-            - type: template
-              icon: mdi:plus
-              tap_action:
-                action: none
+                data:
+                  temperature: "{{ [30, (state_attr('climate.lene_heating', 'temperature') | float(20)) + 0.5] | min }}"
             card_mod:
-              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 8px 0 0 !important; display: flex; align-items: center; justify-content: flex-end; width: 100%; height: 100%; --chip-height: 28px; --chip-icon-size: 14px; --chip-border-radius: 6px; --chip-spacing: 3px; opacity: 0.72; }'
-      - type: custom:stack-in-card
-        grid_options:
-          columns: 12
-        card_mod:
-          style: 'ha-card { border: 1px solid rgba(var(--rgb-primary-text-color), 0.17); border-radius: 12px; box-shadow: none; overflow: hidden; --mush-icon-border-radius: 8px; --mush-control-border-radius: 8px; --mush-chip-border-radius: 8px; margin: 5px; }'
-        cards:
+              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 8px 0 0 !important; --chip-height: 28px; --chip-icon-size: 14px; --chip-border-radius: 6px; --chip-spacing: 3px; }'
         - type: custom:mushroom-template-card
           primary: Bad
           secondary: '{{ states(''sensor.second_floor_bathroom_temperature_mqtt'') }} °C'
@@ -1178,17 +1138,24 @@ views:
         - type: custom:stack-in-card
           mode: horizontal
           card_mod:
-            style: 'ha-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: rgba(var(--rgb-primary-text-color), 0.035) !important; --card-secondary-font-size: 9px; min-height: 38px; }'
+            style: 'ha-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: rgba(var(--rgb-primary-text-color), 0.035) !important; min-height: 38px; display: flex; justify-content: flex-end; align-items: center; }'
           cards:
           - type: custom:mushroom-template-card
             entity: climate.second_floor_bathroom_heating
-            primary: Heizung
-            secondary: '{{ state_attr(entity, "temperature") | float(0) }} °C · Solltemperatur'
+            primary: ''
             icon: mdi:radiator
+            icon_color: "{{ 'grey' if ('off' if is_state('climate.second_floor_bathroom_heating','off') else (state_attr('climate.second_floor_bathroom_heating','hvac_action') or 'idle')) == 'off' else 'var(--state-light-active-color)' }}"
+            badge_icon: "{{ 'mdi:power' if ('off' if is_state('climate.second_floor_bathroom_heating','off') else (state_attr('climate.second_floor_bathroom_heating','hvac_action') or 'idle')) == 'off' else ('mdi:fire' if ('off' if is_state('climate.second_floor_bathroom_heating','off') else (state_attr('climate.second_floor_bathroom_heating','hvac_action') or 'idle')) == 'heating' else 'mdi:clock-outline') }}"
+            badge_color: "{{ 'grey' if ('off' if is_state('climate.second_floor_bathroom_heating','off') else (state_attr('climate.second_floor_bathroom_heating','hvac_action') or 'idle')) == 'off' else ('red' if ('off' if is_state('climate.second_floor_bathroom_heating','off') else (state_attr('climate.second_floor_bathroom_heating','hvac_action') or 'idle')) == 'heating' else 'var(--state-light-active-color)') }}"
             tap_action:
+            action: perform-action
+            perform_action: script.heating_hvac_toggle
+            data:
+              climate_entity: climate.second_floor_bathroom_heating
+            hold_action:
               action: more-info
             card_mod:
-              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; min-width: 0; --card-primary-font-size: 12px; --card-secondary-font-size: 9px; } mushroom-state-item { min-height: 38px; }'
+              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; width: 44px; min-width: 44px; --card-primary-font-size: 0px; } mushroom-state-item { min-height: 38px; padding: 0 !important; }'
           - type: custom:mushroom-chips-card
             alignment: end
             chips:
@@ -1199,48 +1166,23 @@ views:
                 perform_action: climate.set_temperature
                 target:
                   entity_id: climate.second_floor_bathroom_heating
-                  data:
-                    temperature: '{{ [5, (state_attr("climate.second_floor_bathroom_heating", "temperature") | float(20)) - 0.5] | max }}'
+                data:
+                  temperature: "{{ [5, (state_attr('climate.second_floor_bathroom_heating', 'temperature') | float(20)) - 0.5] | max }}"
             - type: template
-              icon: mdi:thermometer
+              content: "{{ state_attr('climate.second_floor_bathroom_heating', 'temperature') | float(0) }} °C"
+              tap_action:
+                action: none
+            - type: template
+              icon: mdi:plus
               tap_action:
                 action: perform-action
                 perform_action: climate.set_temperature
                 target:
                   entity_id: climate.second_floor_bathroom_heating
-                  data:
-                    temperature: '{{ [30, (state_attr("climate.second_floor_bathroom_heating", "temperature") | float(20)) + 0.5] | min }}'
-            - type: template
-              icon: mdi:plus
-              tap_action:
-                action: none
+                data:
+                  temperature: "{{ [30, (state_attr('climate.second_floor_bathroom_heating', 'temperature') | float(20)) + 0.5] | min }}"
             card_mod:
-              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 8px 0 0 !important; display: flex; align-items: center; justify-content: flex-end; width: 100%; height: 100%; --chip-height: 28px; --chip-icon-size: 14px; --chip-border-radius: 6px; --chip-spacing: 3px; opacity: 0.72; }'
-- title: Garten
-  path: garden
-  type: sections
-  max_columns: 1
-  sections:
-  - type: grid
-    cards:
-    - type: custom:stack-in-card
-      grid_options:
-        columns: 12
-      card_mod:
-        style: 'ha-card { border: 1px solid var(--divider-color); border-top: 4px solid #22c55e; border-radius: 14px; box-shadow: none; overflow: hidden; background: transparent; }'
-      cards:
-      - type: custom:mushroom-template-card
-        primary: Garten
-        tap_action:
-          action: none
-        card_mod:
-          style: 'ha-card { border: 0 !important; border-bottom: 1px solid var(--divider-color) !important; border-radius: 0 !important; box-shadow: none !important; background: rgba(34, 197, 94, 0.08) !important; --card-primary-font-size: 14px; --card-secondary-font-size: 9px; } mushroom-state-item { min-height: 34px; padding: 2px 8px !important; }'
-      - type: custom:stack-in-card
-        grid_options:
-          columns: 12
-        card_mod:
-          style: 'ha-card { border: 1px solid rgba(var(--rgb-primary-text-color), 0.17); border-radius: 12px; box-shadow: none; overflow: hidden; --mush-icon-border-radius: 8px; --mush-control-border-radius: 8px; --mush-chip-border-radius: 8px; margin: 5px 5px 0; }'
-        cards:
+              style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 8px 0 0 !important; --chip-height: 28px; --chip-icon-size: 14px; --chip-border-radius: 6px; --chip-spacing: 3px; }'
         - type: custom:mushroom-template-card
           primary: Garten
           tap_action:
@@ -1345,8 +1287,8 @@ views:
           style: 'ha-card { border: 1px solid var(--divider-color); border-radius: 12px; box-shadow: none; overflow: hidden; margin: 8px 8px 0; }'
         cards:
         - type: custom:mushroom-template-card
-          primary: Cutover-Helfer
-          secondary: Temporär · Grün = aktiv
+          primary: Heizungsdiagnose
+          secondary: EG-Heizung und MQTT
           tap_action:
             action: none
           card_mod:
@@ -1386,166 +1328,6 @@ views:
             name: Pumpenstart nach
           - entity: input_number.heating_pump_stop_delay
             name: Pumpenstopp nach
-        - type: custom:mushroom-chips-card
-          alignment: start
-          chips:
-          - type: template
-            entity: input_boolean.cutover_bulk_enable_armed
-            content: Freigabe
-            icon: mdi:shield-key-outline
-            icon_color: '{{ "amber" if is_state(entity, "on") else "grey" }}'
-            tap_action:
-              action: toggle
-              confirmation:
-                text: Nur freigeben, wenn alle 14 Funktionen von ha-test übernommen werden dürfen. Produktionsautomationen vorher abschalten!
-          - type: template
-            content: Alle aktivieren
-            icon: mdi:toggle-switch
-            icon_color: amber
-            tap_action:
-              action: perform-action
-              perform_action: script.cutover_bulk_enable_all
-              confirmation:
-                text: Wirklich alle 14 Cutover-Helfer aktivieren? Nur nach bestätigter Steuerungsübergabe von Produktion zu ha-test. Zuerst Freigabe einschalten.
-          - type: template
-            content: Alle deaktivieren
-            icon: mdi:toggle-switch-off-outline
-            icon_color: red
-            tap_action:
-              action: perform-action
-              perform_action: script.cutover_bulk_disable_all
-              confirmation:
-                text: Alle 14 Cutover-Helfer deaktivieren? Dies kann laufende Automationen und Benachrichtigungen beeinflussen.
-          card_mod:
-            style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 4px 8px !important; --chip-height: 30px; --chip-spacing: 4px; }'
-        - type: custom:mushroom-chips-card
-          alignment: start
-          chips:
-          - type: template
-            entity: input_boolean.office_bedroom_wall_switch_enabled
-            content: AZ/SZ
-            icon: mdi:toggle-switch-variant
-            icon_color: '{{ "green" if is_state("input_boolean.office_bedroom_wall_switch_enabled", "on") else "grey" }}'
-            tap_action:
-              action: toggle
-            card_mod:
-              style: 'ha-card { border: 1px solid rgba(var(--rgb-primary-text-color), 0.17) !important; border-radius: 6px !important; box-shadow: none !important; background: transparent !important; }'
-          - type: template
-            entity: input_boolean.l1_hall_wall_switch_enabled
-            content: Flur OG
-            icon: mdi:toggle-switch-variant
-            icon_color: '{{ "green" if is_state("input_boolean.l1_hall_wall_switch_enabled", "on") else "grey" }}'
-            tap_action:
-              action: toggle
-            card_mod:
-              style: 'ha-card { border: 1px solid rgba(var(--rgb-primary-text-color), 0.17) !important; border-radius: 6px !important; box-shadow: none !important; background: transparent !important; }'
-          - type: template
-            entity: input_boolean.guest_room_remote_enabled
-            content: Gäste
-            icon: mdi:toggle-switch-variant
-            icon_color: '{{ "green" if is_state("input_boolean.guest_room_remote_enabled", "on") else "grey" }}'
-            tap_action:
-              action: toggle
-            card_mod:
-              style: 'ha-card { border: 1px solid rgba(var(--rgb-primary-text-color), 0.17) !important; border-radius: 6px !important; box-shadow: none !important; background: transparent !important; }'
-          - type: template
-            entity: input_boolean.lotta_wall_switch_enabled
-            content: Lotta Wand
-            icon: mdi:toggle-switch-variant
-            icon_color: '{{ "green" if is_state("input_boolean.lotta_wall_switch_enabled", "on") else "grey" }}'
-            tap_action:
-              action: toggle
-            card_mod:
-              style: 'ha-card { border: 1px solid rgba(var(--rgb-primary-text-color), 0.17) !important; border-radius: 6px !important; box-shadow: none !important; background: transparent !important; }'
-          - type: template
-            entity: input_boolean.utility_room_motion_auto_off_enabled
-            content: HWR Auto
-            icon: mdi:toggle-switch-variant
-            icon_color: '{{ "green" if is_state("input_boolean.utility_room_motion_auto_off_enabled", "on") else "grey" }}'
-            tap_action:
-              action: toggle
-            card_mod:
-              style: 'ha-card { border: 1px solid rgba(var(--rgb-primary-text-color), 0.17) !important; border-radius: 6px !important; box-shadow: none !important; background: transparent !important; }'
-          card_mod:
-            style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 6px 8px 2px !important; --chip-height: 28px; --chip-border-radius: 6px; --chip-spacing: 4px; }'
-        - type: custom:mushroom-chips-card
-          alignment: start
-          chips:
-          - type: template
-            entity: input_boolean.lotta_table_lamp_remote_enabled
-            content: Lotta Tisch
-            icon: mdi:toggle-switch-variant
-            icon_color: '{{ "green" if is_state("input_boolean.lotta_table_lamp_remote_enabled", "on") else "grey" }}'
-            tap_action:
-              action: toggle
-            card_mod:
-              style: 'ha-card { border: 1px solid rgba(var(--rgb-primary-text-color), 0.17) !important; border-radius: 6px !important; box-shadow: none !important; background: transparent !important; }'
-          - type: template
-            entity: input_boolean.lene_wall_switch_enabled
-            content: Lene
-            icon: mdi:toggle-switch-variant
-            icon_color: '{{ "green" if is_state("input_boolean.lene_wall_switch_enabled", "on") else "grey" }}'
-            tap_action:
-              action: toggle
-            card_mod:
-              style: 'ha-card { border: 1px solid rgba(var(--rgb-primary-text-color), 0.17) !important; border-radius: 6px !important; box-shadow: none !important; background: transparent !important; }'
-          - type: template
-            entity: input_boolean.kitchen_wall_switch_enabled
-            content: Küche
-            icon: mdi:toggle-switch-variant
-            icon_color: '{{ "green" if is_state("input_boolean.kitchen_wall_switch_enabled", "on") else "grey" }}'
-            tap_action:
-              action: toggle
-            card_mod:
-              style: 'ha-card { border: 1px solid rgba(var(--rgb-primary-text-color), 0.17) !important; border-radius: 6px !important; box-shadow: none !important; background: transparent !important; }'
-          - type: template
-            entity: input_boolean.living_room_tv_board_button_enabled
-            content: TV-Board
-            icon: mdi:toggle-switch-variant
-            icon_color: '{{ "green" if is_state("input_boolean.living_room_tv_board_button_enabled", "on") else "grey" }}'
-            tap_action:
-              action: toggle
-            card_mod:
-              style: 'ha-card { border: 1px solid rgba(var(--rgb-primary-text-color), 0.17) !important; border-radius: 6px !important; box-shadow: none !important; background: transparent !important; }'
-          - type: template
-            entity: input_boolean.guest_bathroom_motion_auto_off_enabled
-            content: Gästebad Auto
-            icon: mdi:toggle-switch-variant
-            icon_color: '{{ "green" if is_state("input_boolean.guest_bathroom_motion_auto_off_enabled", "on") else "grey" }}'
-            tap_action:
-              action: toggle
-            card_mod:
-              style: 'ha-card { border: 1px solid rgba(var(--rgb-primary-text-color), 0.17) !important; border-radius: 6px !important; box-shadow: none !important; background: transparent !important; }'
-          - type: template
-            entity: input_boolean.washing_machine_monitoring_enabled
-            content: Waschm.
-            icon: mdi:toggle-switch-variant
-            icon_color: '{{ "green" if is_state("input_boolean.washing_machine_monitoring_enabled", "on") else "grey" }}'
-            tap_action:
-              action: toggle
-          - type: template
-            entity: input_boolean.dryer_monitoring_enabled
-            content: Trockner
-            icon: mdi:toggle-switch-variant
-            icon_color: '{{ "green" if is_state("input_boolean.dryer_monitoring_enabled", "on") else "grey" }}'
-            tap_action:
-              action: toggle
-          - type: template
-            entity: input_boolean.dryer_auto_off_enabled
-            content: Trockner Aus
-            icon: mdi:toggle-switch-variant
-            icon_color: '{{ "green" if is_state("input_boolean.dryer_auto_off_enabled", "on") else "grey" }}'
-            tap_action:
-              action: toggle
-          - type: template
-            entity: input_boolean.lotta_window_heating_enabled
-            content: Lotta Fenster
-            icon: mdi:toggle-switch-variant
-            icon_color: '{{ "green" if is_state("input_boolean.lotta_window_heating_enabled", "on") else "grey" }}'
-            tap_action:
-              action: toggle
-          card_mod:
-            style: 'ha-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 2px 8px 8px !important; --chip-height: 28px; --chip-border-radius: 6px; --chip-spacing: 4px; }'
       - type: custom:stack-in-card
         grid_options:
           columns: 12

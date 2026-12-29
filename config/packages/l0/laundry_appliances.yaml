@@ -27,16 +27,6 @@ input_select:
     - 'On'
     - Mute once
     - Always off
-input_boolean:
-  washing_machine_monitoring_enabled:
-    name: Washing machine monitoring cutover
-    initial: false
-  dryer_monitoring_enabled:
-    name: Dryer monitoring cutover
-    initial: false
-  dryer_auto_off_enabled:
-    name: Dryer auto-off acceptance
-    initial: false
 mqtt:
   switch:
   - name: Washing machine power
@@ -85,10 +75,6 @@ automation:
   - trigger: numeric_state
     entity_id: sensor.washing_machine_power
     above: 40
-  conditions:
-  - condition: state
-    entity_id: input_boolean.washing_machine_monitoring_enabled
-    state: 'on'
   actions:
   - action: input_select.select_option
     target:
@@ -113,9 +99,6 @@ automation:
     below: 6
     for: 00:00:05
   conditions:
-  - condition: state
-    entity_id: input_boolean.washing_machine_monitoring_enabled
-    state: 'on'
   - condition: state
     entity_id: input_select.washing_machine_status
     state: Running
@@ -159,10 +142,6 @@ automation:
   - trigger: numeric_state
     entity_id: sensor.dryer_power
     above: 135
-  conditions:
-  - condition: state
-    entity_id: input_boolean.dryer_monitoring_enabled
-    state: 'on'
   actions:
   - action: input_select.select_option
     target:
@@ -187,9 +166,6 @@ automation:
     below: 10
     for: 00:00:05
   conditions:
-  - condition: state
-    entity_id: input_boolean.dryer_monitoring_enabled
-    state: 'on'
   - condition: state
     entity_id: input_select.dryer_status
     state: Running
@@ -231,9 +207,6 @@ automation:
     below: 50
     for: 00:05:00
   conditions:
-  - condition: state
-    entity_id: input_boolean.dryer_auto_off_enabled
-    state: 'on'
   - condition: state
     entity_id: input_select.dryer_status
     state: Clean

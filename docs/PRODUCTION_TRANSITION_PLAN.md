@@ -100,3 +100,8 @@ Map sensors, actuators, shared pump, hysteresis, minimum times, lead/lag, failur
 - Configure five Better Thermostat rooms only after six MQTT TRV entities are confirmed writable and available; set HMI entity IDs explicitly in HA Registry.
 - Keep native bathroom TRV with its internal sensor; do not add Better Thermostat without an external sensor.
 - Verify all shutter directions and stop command physically; restore production automation ownership on rollback before re-enabling production automations.
+
+## Patch 0082 operational handover
+- Cutover bulk arming, scripts and obsolete helper gates removed. All associated automations are permanently active on ha-test.
+- Lotta window heating has direct heater control through its existing template switch; temperature sensor loss still triggers actuator OFF.
+- Production duplicate writers must remain disabled; Raspberry Pi infrastructure migration is separate.

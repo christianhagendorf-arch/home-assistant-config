@@ -1,8 +1,3 @@
-input_boolean:
-  l1_hall_wall_switch_enabled:
-    name: Neue Flur-Lichtschalter-Logik
-    initial: false
-
 mqtt:
   climate:
     - name: L1 hall radiator TRV
