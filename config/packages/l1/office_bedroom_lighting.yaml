@@ -34,6 +34,25 @@ timer:
     duration: "00:00:00.600"
 
 script:
+  heating_temperature_step:
+    alias: Heating temperature step
+    mode: parallel
+    fields:
+      climate_entity:
+        required: true
+      step:
+        required: true
+    sequence:
+    - variables:
+        current_target: "{{ state_attr(climate_entity, 'temperature') | float(20) }}"
+        minimum: "{{ state_attr(climate_entity, 'min_temp') | float(5) }}"
+        maximum: "{{ state_attr(climate_entity, 'max_temp') | float(30) }}"
+        next_target: "{{ [maximum | float, [minimum | float, (current_target | float) + (step | float)] | max] | min | float }}"
+    - action: climate.set_temperature
+      target:
+        entity_id: "{{ climate_entity }}"
+      data:
+        temperature: "{{ next_target | float }}"
   heating_hvac_toggle:
     alias: Heating HVAC toggle
     mode: parallel

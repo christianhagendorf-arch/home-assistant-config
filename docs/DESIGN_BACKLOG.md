@@ -177,3 +177,7 @@ Short working list for accepted design debt and later validation.
 - Check compact right-aligned climate controls on a real smartphone; maintain original row height and 28px visible chips.
 - Badge indicates off, idle/wait or heating only from available HVAC action; EG floor-heating uses demand, not a fabricated climate action.
 - Consider further spacing/color adjustments only after visual acceptance; simplify appliance color semantics in a later focused pass.
+## Patch 0083 mobile correction
+- Climate footer uses fixed-height 38px row, 44px icon column and remaining width for three 28px chips. Verify on physical smartphone.
+- Temperature service values are calculated inside Home Assistant script, not in Lovelace service data.
+- Technical page has concise visual status above detailed diagnostics; no cutover gates return.
