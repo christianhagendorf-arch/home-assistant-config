@@ -3,6 +3,13 @@
 ## Current objective
 Reach a production-cutover candidate through controlled phases: stabilize navigation and HMI, complete the target inventory, migrate remaining everyday entities, implement and shadow-test EG heating and pump control, then execute a reversible production handover.
 
+## Status after Patch 0079 (2026-12-29)
+- EG kitchen/living-room heating and shared pump are actively controlled by `ha-test`; normal-operation diagnostics passed.
+- Heating restart/recovery acceptance is still open. Do not mark Phase 4 fully closed until tested.
+- Remaining room controls, radiator setpoints, covers, physical inputs and appliance automations are migrated to active `ha-test` ownership in grouped, attended patches.
+- Full replacement of `raspberrypi` (services, host and infrastructure) is a separate project step, not a prerequisite for completing individual control migrations.
+- After control migration: remove superseded simulation logic; then perform smartphone-first HMI harmonization (color semantics for lights/heating/laundry, spacing, controls, detail views).
+
 ## Active transition phases
 1. **Phase 1 - HMI and navigation stability:** restore the DG view, align Garden, Lotta window heating, and locked shutter controls, and enforce dashboard structure checks.
 2. **Phase 2 - Target inventory:** maintain a finite production-to-target matrix for every everyday function, integration, automation, and remaining simulation.

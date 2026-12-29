@@ -1274,15 +1274,17 @@ views:
           card_mod:
             style: 'ha-card { border: 0 !important; border-bottom: 1px solid var(--divider-color) !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; --card-primary-font-size: 12px; --card-secondary-font-size: 9px; } mushroom-state-item { min-height: 32px; padding: 2px 8px !important; }'
         - type: entities
-          title: Heizungsdiagnose (Testsystem)
+          title: EG-Heizung · Diagnose
           show_header_toggle: false
           entities:
+          - entity: input_boolean.heating_maintenance_mode
+            name: Wartungsmodus
           - entity: sensor.heating_control_phase
             name: Steuerungsphase
           - entity: sensor.heating_commissioning_status
             name: Inbetriebnahmestatus
           - entity: sensor.heating_runtime_safety_summary
-            name: Laufzeit-Sicherheitsstatus
+            name: Laufzeitdiagnose
           - entity: binary_sensor.heating_runtime_input_fault
             name: Temperaturfehler
           - entity: binary_sensor.heating_runtime_actuator_fault
@@ -1293,25 +1295,14 @@ views:
             name: Küche Schalterabweichung
           - entity: binary_sensor.heating_living_room_valve_feedback_mismatch
             name: Wohnzimmer Schalterabweichung
-          - entity: input_boolean.heating_control_enabled
-            name: Reale Steuerung (nur Status)
-            type: simple-entity
           - entity: binary_sensor.heating_inputs_ready
             name: Sensoren bereit
           - entity: binary_sensor.heating_cutover_technical_ready
             name: Technische Bereitschaft
-          - entity: input_boolean.heating_handover_verified
-            name: Übergabe bestätigt (nur Status)
-            type: simple-entity
           - entity: binary_sensor.heating_pump_demand
-            name: Pumpenanforderung
-          - entity: input_boolean.heating_shadow_pump_demand
-            name: Shadow-Pumpenbedarf
-            type: simple-entity
-          - entity: binary_sensor.heating_shadow_pump_mismatch
-            name: Shadow-Abweichung (>45 s)
+            name: Heizbedarf Pumpe
           - entity: switch.lsc_1_heating_pump
-            name: LSC-1 Pumpenstatus (nur Anzeige)
+            name: LSC-1 Pumpe
             type: simple-entity
           - entity: input_number.heating_pump_start_delay
             name: Pumpenstart nach

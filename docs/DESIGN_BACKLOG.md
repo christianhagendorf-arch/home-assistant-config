@@ -164,3 +164,11 @@ Short working list for accepted design debt and later validation.
 - Add richer Laundry status icons/colors later.
 - Replace persistent completion messages with mobile-app notifications.
 - Remove final floor-heating previews only after Phase 4 acceptance.
+
+## Post-0079 production and HMI backlog
+- Validate EG heating automatic restart and reconciliation with a supervised HA restart.
+- Migrate remaining read-only radiator TRV setpoints and Overkiz shutters to writable control only after per-device ownership review.
+- Close outstanding physical input/remote, laundry and window-heating cutover gates per function; preserve unfinished ones.
+- Remove obsolete simulation packages and helpers after confirming no live consumers; do not confuse historical baselines with runtime code.
+- Smartphone-first HMI pass across EG, OG, DG, Garden and Technik: consistent state colors for lights, heating, washer/dryer, errors; spacing, touch targets, typography and detail views.
+- Treat complete `raspberrypi` replacement as a separate infrastructure milestone.

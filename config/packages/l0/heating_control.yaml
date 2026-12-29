@@ -173,7 +173,7 @@ template:
             {{ 'pump_stop_wait' if is_state('switch.lsc_1_heating_pump', 'on') else 'ready' }}
           {% endif %}
         attributes:
-          mode: candidate_not_commissioned
+          mode: active_control
           start_delay_seconds: "{{ states('input_number.heating_pump_start_delay') | int(120) }}"
           stop_delay_seconds: "{{ states('input_number.heating_pump_stop_delay') | int(5) }}"
 

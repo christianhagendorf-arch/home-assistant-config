@@ -88,3 +88,9 @@ Map sensors, actuators, shared pump, hysteresis, minimum times, lead/lag, failur
 - Do not rename live entity IDs or remove the old gates in this patch. Registry and cross-file migration require a separate supervised step. Tasmota topics remain unchanged.
 - Unknown pump state does not force heating valves closed. No commands can be guaranteed during network failure. MQTT sensor invalidity and device feedback remain limitations. Maintenance shutdown attempts OFF for reachable ON devices every 30 s; unknown states require manual attention.
 - The pump and valve periodic correction cannot prove physical flow or valve travel. Verify restart and fault scenarios before unattended use. Never deploy while the current controller is running physical heating.
+
+## Patch 0079 handover update (2026-12-29)
+- EG heating now runs on `ha-test` with maintenance-only gating and renamed active template entities. Normal operation accepted; controlled HA restart/recovery remains outstanding.
+- The historical Phase 4 shadow/candidate descriptions above are retained as implementation history, not current operating instructions.
+- Patch 0080 removes obsolete shadow pump comparison and HMI gate references without modifying physical control automations.
+- Subsequent patches prioritize productive control of remaining functions on `ha-test`. Complete `raspberrypi` host/service replacement is separate.
