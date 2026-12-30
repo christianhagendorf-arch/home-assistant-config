@@ -5,15 +5,19 @@ input_number:
     min: 16
     max: 24
     step: 0.5
-    initial: 21.5
     unit_of_measurement: °C
   living_room_heating_target:
     name: Living room heating target
     min: 16
     max: 24
     step: 0.5
-    initial: 21.5
     unit_of_measurement: °C
+
+input_boolean:
+  kitchen_heating_enabled:
+    name: Kitchen heating enabled
+  living_room_heating_enabled:
+    name: Living room heating enabled
 
 template:
   - trigger:
@@ -24,7 +28,9 @@ template:
           - sensor.kitchen_temperature_mqtt
           - sensor.living_room_temperature_mqtt
           - input_number.kitchen_heating_target
+          - input_boolean.kitchen_heating_enabled
           - input_number.living_room_heating_target
+          - input_boolean.living_room_heating_enabled
     binary_sensor:
       - name: Kitchen heating demand
         unique_id: ha_test_kitchen_heating_demand
@@ -33,6 +39,9 @@ template:
           {{ is_number(states('sensor.kitchen_temperature_mqtt')) }}
         state: >-
           {% set current = states('sensor.kitchen_temperature_mqtt') | float(0) %}
+          {% if not is_state('input_boolean.kitchen_heating_enabled', 'on') %}
+            false
+          {% else %}
           {% set target = states('input_number.kitchen_heating_target') | float(21.5) %}
           {% if current <= target - 0.1 %}
             true
@@ -40,6 +49,7 @@ template:
             false
           {% else %}
             {{ this.state == 'on' }}
+          {% endif %}
           {% endif %}
         attributes:
           current_temperature: "{{ states('sensor.kitchen_temperature_mqtt') | float(none) }}"
@@ -53,6 +63,9 @@ template:
           {{ is_number(states('sensor.living_room_temperature_mqtt')) }}
         state: >-
           {% set current = states('sensor.living_room_temperature_mqtt') | float(0) %}
+          {% if not is_state('input_boolean.living_room_heating_enabled', 'on') %}
+            false
+          {% else %}
           {% set target = states('input_number.living_room_heating_target') | float(21.5) %}
           {% if current <= target - 0.1 %}
             true
@@ -60,6 +73,7 @@ template:
             false
           {% else %}
             {{ this.state == 'on' }}
+          {% endif %}
           {% endif %}
         attributes:
           current_temperature: "{{ states('sensor.living_room_temperature_mqtt') | float(none) }}"
