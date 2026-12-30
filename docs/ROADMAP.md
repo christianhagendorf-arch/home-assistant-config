@@ -141,3 +141,7 @@ Phase 3 is closed. Phase 4 floor-heating and shared-pump work is active. Only Ki
 - Compact climate island on each heating row: status badge, minus/target/plus, no repeated actual room temperature; no taller rows.
 - Legacy cutover helper layer removed. EG heating maintenance remains a real service function.
 - Lotta window heating and laundry monitoring no longer depend on cutover gates. Production host replacement remains separate.
+
+## Patch 0088 stabilization and mandatory follow-up
+- Restore separate temperature chips and correct washer/dryer bell-state colors without changing runtime automations.
+- REQUIRED later HMI milestone: rebuild Technik diagnostics to the approved visual structure and audit Mushroom versus native light/switch card consistency. Do not mark these as completed by Patch 0088.

@@ -181,3 +181,9 @@ Short working list for accepted design debt and later validation.
 - Climate footer uses fixed-height 38px row, 44px icon column and remaining width for three 28px chips. Verify on physical smartphone.
 - Temperature service values are calculated inside Home Assistant script, not in Lovelace service data.
 - Technical page has concise visual status above detailed diagnostics; no cutover gates return.
+
+## Patch 0088 mandatory HMI follow-up
+- REQUIRED: Rebuild the Technik view to match the accepted visual design: compact status card, separate collapsible groups with left-aligned labels, MDI icons and right-side chevrons; preserve useful diagnostics and avoid double frames.
+- REQUIRED: Audit all light and switch rows across EG/OG/DG/Garden. Select a consistent, minimal Mushroom/native card pattern, unify disabled icon grays, and eliminate unnecessary hover/ripple styling without changing device behavior.
+- Verify laundry notification chips on smartphone for all exact input_select options: On (amber), Mute once (dark gray), Always off (pastel red #D98777). The 0088 template uses Mushroom amber and explicit red/gray; actual rendering remains to be accepted.
+- Keep three independent 28px heating chips until a unified control is proven on the real mobile HMI. Avoid nested borders and CSS-only grouping experiments.
